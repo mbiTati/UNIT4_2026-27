@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construire une application web sur GESCOM, pas à pas | Unit 4</title>
+<meta name="description" content="Connexion, liste des tables, affichage, ajout, modification, suppression et requêtes SQL. Neuf étapes, un test après chacune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+.fname{margin:22px 0 -6px}.fname code{background:#16294D;color:#fff;padding:5px 10px;border-radius:4px 4px 0 0}</style>
+</head>
+<body style="--accent:#8FB4F0" data-page="PHP GESCOM">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO2 · Application guidée · Semaines S19 à S23</div><h1>Construire une application web sur GESCOM, pas à pas</h1><p>Connexion, liste des tables, affichage, ajout, modification, suppression et requêtes SQL. Neuf étapes, un test après chacune.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#but">Ce que tu vas construire</a><a href="#e1">Étape 1 : préparer la base et les comptes</a><a href="#e2">Étape 2 : config.php, le cœur commun</a><a href="#e3">Étape 3 : se connecter</a><a href="#e4">Étape 4 : la liste des tables</a><a href="#e5">Étape 5 : afficher une table</a><a href="#e6">Étape 6 : ajouter, modifier, supprimer</a><a href="#e7">Étape 7 : l'interface de requêtes</a><a href="#e8">Étape 8 : se déconnecter</a><a href="#e9">Étape 9 : la mise en forme</a><a href="#limites">Ce que cette application ne fait pas encore</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="but">Ce que tu vas construire<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span><span class="ec" title="Contrôles de saisie : masques, listes déroulantes, boutons d&#x27;option">EC 2.6</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
+<div class="tw"><table><tr><th>Fichier</th><th>Rôle</th><th>Étape</th></tr>
+<tr><td><code>installer.sql</code></td><td>Crée les comptes MySQL et la table des utilisateurs</td><td>1</td></tr>
+<tr><td><code>config.php</code></td><td>Connexion et fonctions communes, inclus partout</td><td>2</td></tr>
+<tr><td><code>creer_compte.php</code></td><td>Crée ton compte, dans le terminal</td><td>3</td></tr>
+<tr><td><code>login.php</code></td><td>Page de connexion</td><td>3</td></tr>
+<tr><td><code>index.php</code></td><td>Liste des tables</td><td>4</td></tr>
+<tr><td><code>table.php</code></td><td>Contenu d'une table et boutons</td><td>5</td></tr>
+<tr><td><code>crud.php</code></td><td>Ajouter, modifier, supprimer</td><td>6</td></tr>
+<tr><td><code>query.php</code></td><td>Écrire une requête SQL</td><td>7</td></tr>
+<tr><td><code>logout.php</code></td><td>Se déconnecter</td><td>8</td></tr>
+<tr><td><code>style.css</code></td><td>Apparence</td><td>9</td></tr></table></div>
+<p>Tape le code toi-même, étape par étape. Si tu es bloqué, compare avec <a href="app_gescom.zip" download>l'application complète (ZIP)</a>.</p>
+<div class="tw"><table><tr><th>En PHP</th><th>Sens</th></tr>
+<tr><td><code>$nom</code></td><td>Une variable : une boîte qui garde une valeur</td></tr>
+<tr><td><code>&lt;?= $nom ?&gt;</code></td><td>Affiche la variable au milieu du HTML</td></tr>
+<tr><td><code>$_GET</code>, <code>$_POST</code></td><td>Ce qui arrive par l'adresse, ou par un formulaire</td></tr>
+<tr><td><code>$_SESSION</code></td><td>Ce que le serveur retient d'une page à l'autre</td></tr>
+<tr><td><code>try … catch</code></td><td>Essayer, et réagir si une erreur survient</td></tr></table></div>
+
+<h2 id="e1">Étape 1 : préparer la base et les comptes<span class="ec" title="Mettre en œuvre la sécurité dans la base">EC 2.5</span><span class="ec" title="Permissions, droits d&#x27;accès, réseau, emplacement physique, multi-tenant, chiffrement">EC 2.12</span></h2>
+<ol><li>Installe PHP 8 et MySQL : voir <a href="Installer_Son_Environnement.html#php">la page d'installation</a>.</li>
+<li>Exécute <a href="gescom_mysql.sql" download>gescom_mysql.sql</a> dans HeidiSQL ou Workbench.</li>
+<li>Crée un dossier <code>app_gescom</code>, ajoute ce fichier et exécute-le avec ton compte administrateur.</li></ol>
+<p class="fname"><code>installer.sql</code></p><pre class="code" tabindex="0">-- À exécuter une seule fois, avec un compte administrateur, après gescom_mysql.sql
+CREATE DATABASE IF NOT EXISTS gescom_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS gescom_app.utilisateur (
+  id_utilisateur INT AUTO_INCREMENT PRIMARY KEY,
+  login          VARCHAR(50)  NOT NULL UNIQUE,
+  mot_de_passe   VARCHAR(255) NOT NULL          -- toujours haché, jamais en clair
+) ENGINE=InnoDB;
+
+-- Compte 1 : utilisé par les pages de gestion
+CREATE USER IF NOT EXISTS 'app_gescom'@'localhost' IDENTIFIED BY 'Change-Moi_2027!';
+GRANT SELECT, INSERT, UPDATE, DELETE ON gescom.* TO 'app_gescom'@'localhost';
+GRANT SELECT, INSERT ON gescom_app.utilisateur TO 'app_gescom'@'localhost';
+
+-- Compte 2 : utilisé par la page « Requête SQL », lecture seule
+CREATE USER IF NOT EXISTS 'lecture_gescom'@'localhost' IDENTIFIED BY 'Lecture-Seule_2027!';
+GRANT SELECT ON gescom.* TO 'lecture_gescom'@'localhost';</pre>
+<p>Deux comptes, deux niveaux de droits. L'application n'utilise jamais <code>root</code>. Les utilisateurs sont dans une autre base, <code>gescom_app</code>, pour qu'ils n'apparaissent pas dans la liste des tables.</p>
+<p><strong>Vérifie :</strong> <code>SHOW GRANTS FOR 'lecture_gescom'@'localhost';</code> ne montre que <code>SELECT</code>.</p>
+
+<h2 id="e2">Étape 2 : config.php, le cœur commun<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span><span class="ec" title="Mettre en œuvre la sécurité dans la base">EC 2.5</span></h2>
+<p>Ce fichier évite de répéter la connexion dans chaque page. Lis les commentaires : chaque fonction répond à un besoin précis.</p>
+<p class="fname"><code>config.php</code></p><pre class="code" tabindex="0">&lt;?php
+// config.php : inclus en première ligne de toutes les pages
+session_start();
+
+function connexion(string $compte, string $motDePasse): PDO {
+    return new PDO("mysql:host=localhost;dbname=gescom;charset=utf8mb4", $compte, $motDePasse, [
+        PDO::ATTR_ERRMODE            =&gt; PDO::ERRMODE_EXCEPTION,  // une erreur SQL devient une exception
+        PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,        // une ligne = un tableau associatif
+        PDO::ATTR_EMULATE_PREPARES   =&gt; false,                   // vraies requêtes préparées
+    ]);
+}
+
+try {
+    $pdo = connexion("app_gescom", "Change-Moi_2027!");
+} catch (PDOException $e) {
+    error_log($e-&gt;getMessage());
+    die("La base de données ne répond pas. Vérifie que MySQL est démarré.");
+}
+
+// Affiche un texte sans jamais exécuter de HTML
+function h($texte): string {
+    return htmlspecialchars((string) $texte, ENT_QUOTES);
+}
+
+// À appeler en haut de chaque page protégée
+function exigerConnexion(): void {
+    if (!isset($_SESSION["login"])) {
+        header("Location: login.php");
+        exit;
+    }
+}
+
+// Liste blanche : seules les tables qui existent vraiment sont acceptées
+function tables(PDO $pdo): array {
+    return $pdo-&gt;query("SHOW TABLES")-&gt;fetchAll(PDO::FETCH_COLUMN);
+}
+function tableDemandee(PDO $pdo): string {
+    $table = $_GET["table"] ?? "";
+    if (!in_array($table, tables($pdo), true)) {
+        http_response_code(404);
+        die("Table inconnue.");
+    }
+    return $table;
+}
+
+// Colonnes d'une table : Field, Type, Null, Key…
+function colonnes(PDO $pdo, string $table): array {
+    return $pdo-&gt;query("DESCRIBE `$table`")-&gt;fetchAll();
+}
+// La clé primaire peut avoir plusieurs colonnes (lignecde, tarif…)
+function clePrimaire(array $colonnes): array {
+    return array_column(array_filter($colonnes, fn($c) =&gt; $c["Key"] === "PRI"), "Field");
+}
+
+// Jeton secret : prouve que le formulaire vient bien de notre site
+function jeton(): string {
+    return $_SESSION["jeton"] ??= bin2hex(random_bytes(32));
+}
+function champJeton(): string {
+    return '&lt;input type="hidden" name="jeton" value="' . jeton() . '"&gt;';
+}
+function verifierJeton(): void {
+    if (!hash_equals(jeton(), $_POST["jeton"] ?? "")) {
+        http_response_code(403);
+        die("Formulaire expiré. Recharge la page.");
+    }
+}
+
+// Traduit les erreurs MySQL pour l'utilisateur
+function messageErreur(PDOException $e): string {
+    error_log($e-&gt;getMessage());
+    return match ($e-&gt;errorInfo[1] ?? 0) {
+        1062       =&gt; "Cet identifiant existe déjà.",
+        1048, 1364 =&gt; "Un champ obligatoire est vide.",
+        1406, 1264 =&gt; "Une valeur est trop longue ou trop grande.",
+        1292, 1366 =&gt; "Une valeur n'a pas le bon format (date ou nombre).",
+        1217, 1451 =&gt; "Suppression refusée : cette ligne est utilisée ailleurs.",
+        1216, 1452 =&gt; "Une valeur désigne une ligne qui n'existe pas dans une autre table.",
+        default    =&gt; "L'opération a été refusée par la base.",
+    };
+}
+
+// Message affiché une seule fois sur la page suivante
+function messageFlash(?string $texte = null, string $classe = "ok"): string {
+    if ($texte !== null) { $_SESSION["flash"] = [$texte, $classe]; return ""; }
+    if (!isset($_SESSION["flash"])) { return ""; }
+    [$texte, $classe] = $_SESSION["flash"];
+    unset($_SESSION["flash"]);
+    return "&lt;p class=\"$classe\" role=\"status\"&gt;" . h($texte) . "&lt;/p&gt;";
+}
+
+function entete(string $titre): void {
+    echo '&lt;!DOCTYPE html&gt;&lt;html lang="fr"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;',
+         '&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;',
+         "&lt;title&gt;", h($titre), ' | GESCOM&lt;/title&gt;&lt;link rel="stylesheet" href="style.css"&gt;&lt;/head&gt;&lt;body&gt;',
+         '&lt;div class="container"&gt;&lt;h1&gt;', h($titre), "&lt;/h1&gt;";
+    if (isset($_SESSION["login"])) {
+        echo '&lt;nav&gt;&lt;a href="index.php"&gt;Tables&lt;/a&gt; &lt;a href="query.php"&gt;Requête SQL&lt;/a&gt; ',
+             "&lt;span&gt;Connecté : ", h($_SESSION["login"]), '&lt;/span&gt; &lt;a href="logout.php"&gt;Se déconnecter&lt;/a&gt;&lt;/nav&gt;';
+    }
+    echo messageFlash();
+}
+function pied(): void {
+    echo "&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;";
+}</pre>
+<div class="tw"><table><tr><th>Fonction</th><th>Contre quel problème ?</th></tr>
+<tr><td><code>h()</code></td><td>Du code JavaScript enregistré dans une donnée (faille XSS)</td></tr>
+<tr><td><code>exigerConnexion()</code></td><td>Une page ouverte sans se connecter</td></tr>
+<tr><td><code>tableDemandee()</code></td><td>Un nom de table inventé dans l'adresse (injection SQL)</td></tr>
+<tr><td><code>verifierJeton()</code></td><td>Un autre site qui envoie un formulaire à ta place (faille CSRF)</td></tr>
+<tr><td><code>messageErreur()</code></td><td>Un message technique incompréhensible et trop bavard</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Une requête préparée protège les <strong>valeurs</strong>, avec <code>?</code>. Elle ne peut pas protéger un <strong>nom de table</strong>. Pour un nom de table, il faut une liste blanche.</p></div>
+
+<h2 id="e3">Étape 3 : se connecter<span class="ec" title="Mettre en œuvre la sécurité dans la base">EC 2.5</span><span class="ec" title="Contrôles de saisie : masques, listes déroulantes, boutons d&#x27;option">EC 2.6</span></h2>
+<p class="fname"><code>creer_compte.php</code></p><pre class="code" tabindex="0">&lt;?php
+// À lancer dans le terminal : php creer_compte.php
+if (PHP_SAPI !== "cli") { http_response_code(404); exit; }   // jamais depuis le navigateur
+require "config.php";
+
+$login = trim(readline("Login : "));
+$motDePasse = readline("Mot de passe (12 caractères minimum) : ");
+if ($login === "" || strlen($motDePasse) &lt; 12) {
+    exit("Login vide ou mot de passe trop court.\n");
+}
+$req = $pdo-&gt;prepare("INSERT INTO gescom_app.utilisateur (login, mot_de_passe) VALUES (?, ?)");
+$req-&gt;execute([$login, password_hash($motDePasse, PASSWORD_DEFAULT)]);
+echo "Compte créé.\n";</pre>
+<p class="fname"><code>login.php</code></p><pre class="code" tabindex="0">&lt;?php
+require "config.php";
+$erreur = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    verifierJeton();
+    $req = $pdo-&gt;prepare("SELECT login, mot_de_passe FROM gescom_app.utilisateur WHERE login = ?");
+    $req-&gt;execute([$_POST["login"] ?? ""]);
+    $utilisateur = $req-&gt;fetch();
+
+    if ($utilisateur &amp;&amp; password_verify($_POST["mot_de_passe"] ?? "", $utilisateur["mot_de_passe"])) {
+        session_regenerate_id(true);                 // nouvel identifiant de session
+        $_SESSION["login"] = $utilisateur["login"];
+        messageFlash("Connexion réussie.");
+        header("Location: index.php");
+        exit;
+    }
+    $erreur = "Login ou mot de passe incorrect.";    // ne dit pas lequel des deux
+}
+
+entete("Connexion");
+?&gt;
+&lt;?php if ($erreur): ?&gt;&lt;p class="erreur" role="alert"&gt;&lt;?= h($erreur) ?&gt;&lt;/p&gt;&lt;?php endif ?&gt;
+&lt;form method="post"&gt;
+  &lt;?= champJeton() ?&gt;
+  &lt;label for="login"&gt;Login&lt;/label&gt;
+  &lt;input id="login" name="login" required autocomplete="username"&gt;
+  &lt;label for="mdp"&gt;Mot de passe&lt;/label&gt;
+  &lt;input id="mdp" name="mot_de_passe" type="password" required autocomplete="current-password"&gt;
+  &lt;button&gt;Se connecter&lt;/button&gt;
+&lt;/form&gt;
+&lt;?php pied();</pre>
+<p>Lance le petit serveur de PHP dans le dossier, puis ouvre la page :</p>
+<pre class="code" tabindex="0">cd app_gescom
+php creer_compte.php
+php -S localhost:8000
+# puis, dans le navigateur : http://localhost:8000/login.php</pre>
+<p><strong>Vérifie :</strong> un mauvais mot de passe affiche « Login ou mot de passe incorrect ». Dans la table <code>utilisateur</code>, ton mot de passe est illisible.</p>
+<p>Le serveur <code>php -S</code> sert uniquement à développer sur ta machine. En ligne, il faut un vrai serveur web et HTTPS.</p>
+
+<h2 id="e4">Étape 4 : la liste des tables<span class="ec" title="Exigences d&#x27;interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité">EC 2.7</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
+<p class="fname"><code>index.php</code></p><pre class="code" tabindex="0">&lt;?php
+require "config.php";
+exigerConnexion();
+
+entete("Tables de GESCOM");
+?&gt;
+&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Table&lt;/th&gt;&lt;th&gt;Lignes&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+  &lt;?php foreach (tables($pdo) as $table): ?&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;?= h($table) ?&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;?= $pdo-&gt;query("SELECT COUNT(*) FROM `$table`")-&gt;fetchColumn() ?&gt;&lt;/td&gt;
+      &lt;td&gt;
+        &lt;a href="table.php?table=&lt;?= urlencode($table) ?&gt;"&gt;Voir&lt;/a&gt;
+        &lt;a href="crud.php?action=ajouter&amp;amp;table=&lt;?= urlencode($table) ?&gt;"&gt;Ajouter&lt;/a&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;?php endforeach ?&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;?php pied();</pre>
+<p><strong>Vérifie :</strong> tu vois 17 tables. Ouvre <code>index.php</code> dans une fenêtre privée : tu dois revenir à la page de connexion.</p>
+
+<h2 id="e5">Étape 5 : afficher une table<span class="ec" title="Exigences d&#x27;interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité">EC 2.7</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
+<p class="fname"><code>table.php</code></p><pre class="code" tabindex="0">&lt;?php
+require "config.php";
+exigerConnexion();
+$table    = tableDemandee($pdo);
+$colonnes = colonnes($pdo, $table);
+$cle      = clePrimaire($colonnes);
+$lignes   = $pdo-&gt;query("SELECT * FROM `$table` LIMIT 100")-&gt;fetchAll();
+
+entete("Données : $table");
+?&gt;
+&lt;div class="actions"&gt;
+  &lt;a class="bouton" href="crud.php?action=ajouter&amp;amp;table=&lt;?= urlencode($table) ?&gt;"&gt;Ajouter une ligne&lt;/a&gt;
+  &lt;a class="bouton" href="index.php"&gt;Retour aux tables&lt;/a&gt;
+&lt;/div&gt;
+&lt;?php if (!$lignes): ?&gt;&lt;p&gt;Cette table est vide.&lt;/p&gt;&lt;?php endif ?&gt;
+&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;
+    &lt;?php foreach ($colonnes as $c): ?&gt;&lt;th&gt;&lt;?= h($c["Field"]) ?&gt;&lt;/th&gt;&lt;?php endforeach ?&gt;
+    &lt;th&gt;Actions&lt;/th&gt;
+  &lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+  &lt;?php foreach ($lignes as $ligne):
+      // Exemple : table=lignecde&amp;cle[NOCDE]=1301&amp;cle[NOART]=37
+      $cible = http_build_query(["table" =&gt; $table, "cle" =&gt; array_intersect_key($ligne, array_flip($cle))]); ?&gt;
+    &lt;tr&gt;
+      &lt;?php foreach ($ligne as $valeur): ?&gt;&lt;td&gt;&lt;?= h($valeur) ?&gt;&lt;/td&gt;&lt;?php endforeach ?&gt;
+      &lt;td class="actions-cell"&gt;
+        &lt;a href="crud.php?action=modifier&amp;amp;&lt;?= h($cible) ?&gt;"&gt;Modifier&lt;/a&gt;
+        &lt;form method="post" action="crud.php?action=supprimer&amp;amp;&lt;?= h($cible) ?&gt;"
+              onsubmit="return confirm('Supprimer cette ligne ?')"&gt;
+          &lt;?= champJeton() ?&gt;
+          &lt;button class="lien"&gt;Supprimer&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;?php endforeach ?&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;?php pied();</pre>
+<p>Les colonnes viennent de <code>DESCRIBE</code> : la même page affiche donc n'importe quelle table, même vide. La suppression est un petit formulaire <code>POST</code>, jamais un simple lien : un lien pourrait être ouvert par erreur.</p>
+<p><strong>Vérifie :</strong> ouvre <code>table.php?table=client</code>, puis <code>table.php?table=nimportequoi</code>. La seconde répond « Table inconnue ».</p>
+
+<h2 id="e6">Étape 6 : ajouter, modifier, supprimer<span class="ec" title="Contrôles de saisie : masques, listes déroulantes, boutons d&#x27;option">EC 2.6</span><span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
+<p class="fname"><code>crud.php</code></p><pre class="code" tabindex="0">&lt;?php
+require "config.php";
+exigerConnexion();
+$table    = tableDemandee($pdo);
+$colonnes = colonnes($pdo, $table);
+$noms     = array_column($colonnes, "Field");
+$cle      = clePrimaire($colonnes);
+$action   = $_GET["action"] ?? "";
+$retour   = "table.php?table=" . urlencode($table);
+$erreur   = "";
+$ligne    = array_fill_keys($noms, "");
+
+if (!in_array($action, ["ajouter", "modifier", "supprimer"], true)) {
+    http_response_code(404);
+    die("Action inconnue.");
+}
+
+// 1. Quelle ligne ? On construit « `NOCDE` = ? AND `NOART` = ? »
+$condition = implode(" AND ", array_map(fn($c) =&gt; "`$c` = ?", $cle));
+$valeursCle = [];
+if ($action !== "ajouter") {
+    foreach ($cle as $c) {
+        $valeursCle[] = $_GET["cle"][$c] ?? die("Identifiant manquant.");
+    }
+}
+
+// 2. L'utilisateur a envoyé le formulaire
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    verifierJeton();
+    $valeurs = [];
+    foreach ($noms as $n) {
+        $v = trim($_POST["champ"][$n] ?? "");
+        $valeurs[] = $v === "" ? null : $v;           // une case vide devient NULL
+    }
+    try {
+        if ($action === "ajouter") {
+            $liste  = "`" . implode("`, `", $noms) . "`";
+            $points = implode(", ", array_fill(0, count($noms), "?"));
+            $pdo-&gt;prepare("INSERT INTO `$table` ($liste) VALUES ($points)")-&gt;execute($valeurs);
+            messageFlash("Ligne ajoutée.");
+        } elseif ($action === "modifier") {
+            $set = implode(", ", array_map(fn($n) =&gt; "`$n` = ?", $noms));
+            $pdo-&gt;prepare("UPDATE `$table` SET $set WHERE $condition")-&gt;execute([...$valeurs, ...$valeursCle]);
+            messageFlash("Ligne modifiée.");
+        } else {
+            $pdo-&gt;prepare("DELETE FROM `$table` WHERE $condition")-&gt;execute($valeursCle);
+            messageFlash("Ligne supprimée.");
+        }
+        header("Location: $retour");                  // évite un double envoi si on recharge
+        exit;
+    } catch (PDOException $e) {
+        $erreur = messageErreur($e);
+        if ($action === "supprimer") {
+            messageFlash($erreur, "erreur");
+            header("Location: $retour");
+            exit;
+        }
+        $ligne = array_combine($noms, $valeurs);      // on garde la saisie
+    }
+} elseif ($action === "supprimer") {                  // jamais de suppression par un simple lien
+    header("Location: $retour");
+    exit;
+} elseif ($action === "modifier") {                   // 3. On charge la ligne à modifier
+    $req = $pdo-&gt;prepare("SELECT * FROM `$table` WHERE $condition");
+    $req-&gt;execute($valeursCle);
+    $ligne = $req-&gt;fetch() ?: die("Cette ligne n'existe plus.");
+}
+
+entete(($action === "ajouter" ? "Ajouter dans " : "Modifier dans ") . $table);
+?&gt;
+&lt;?php if ($erreur): ?&gt;&lt;p class="erreur" role="alert"&gt;&lt;?= h($erreur) ?&gt;&lt;/p&gt;&lt;?php endif ?&gt;
+&lt;form method="post"&gt;
+  &lt;?= champJeton() ?&gt;
+  &lt;?php foreach ($colonnes as $c):
+      $type = str_starts_with($c["Type"], "date") ? "date" : (preg_match("/int|decimal/", $c["Type"]) ? "number" : "text");
+      $nom  = $c["Field"]; ?&gt;
+    &lt;label for="&lt;?= h($nom) ?&gt;"&gt;&lt;?= h($nom) ?&gt;&lt;?= $c["Null"] === "NO" ? " *" : "" ?&gt;&lt;/label&gt;
+    &lt;input id="&lt;?= h($nom) ?&gt;" name="champ[&lt;?= h($nom) ?&gt;]" type="&lt;?= $type ?&gt;"
+           &lt;?= $type === "number" ? 'step="any"' : "" ?&gt; &lt;?= $c["Null"] === "NO" ? "required" : "" ?&gt;
+           value="&lt;?= h($ligne[$nom]) ?&gt;"&gt;
+  &lt;?php endforeach ?&gt;
+  &lt;button&gt;Enregistrer&lt;/button&gt; &lt;a href="&lt;?= h($retour) ?&gt;"&gt;Annuler&lt;/a&gt;
+&lt;/form&gt;
+&lt;?php pied();</pre>
+<p>Certaines tables, comme <code>lignecde</code>, ont une clé de <strong>deux colonnes</strong>. Le code construit donc la condition à partir de toute la clé. Avec la première colonne seulement, on modifierait toutes les lignes de la commande.</p>
+<div class="tw"><table><tr><th>Vérifie</th><th>Attendu</th></tr>
+<tr><td>Ajouter le client 999, catégorie 1</td><td>« Ligne ajoutée »</td></tr>
+<tr><td>Ajouter encore le client 999</td><td>« Cet identifiant existe déjà »</td></tr>
+<tr><td>Ajouter un client de catégorie 77</td><td>« Une valeur désigne une ligne qui n'existe pas »</td></tr>
+<tr><td>Supprimer un client qui a des commandes</td><td>« Suppression refusée : cette ligne est utilisée ailleurs »</td></tr>
+<tr><td>Raison sociale <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td><td>Le texte s'affiche, rien ne s'exécute</td></tr></table></div>
+
+<h2 id="e7">Étape 7 : l'interface de requêtes<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Permissions, droits d&#x27;accès, réseau, emplacement physique, multi-tenant, chiffrement">EC 2.12</span></h2>
+<p class="fname"><code>query.php</code></p><pre class="code" tabindex="0">&lt;?php
+require "config.php";
+exigerConnexion();
+$sql = trim($_POST["sql"] ?? "");
+$lignes = null;
+$erreur = "";
+
+if ($sql !== "") {
+    verifierJeton();
+    try {
+        // Un deuxième compte, limité à la lecture : même DELETE sera refusé par MySQL
+        $lecture = connexion("lecture_gescom", "Lecture-Seule_2027!");
+        $resultat = $lecture-&gt;query($sql);
+        $entetes = [];
+        for ($i = 0; $i &lt; $resultat-&gt;columnCount(); $i++) {
+            $entetes[] = $resultat-&gt;getColumnMeta($i)["name"];
+        }
+        $lignes = $entetes ? $resultat-&gt;fetchAll(PDO::FETCH_NUM) : [];
+    } catch (PDOException $e) {
+        $erreur = $e-&gt;getMessage();     // ici, le message technique aide la personne qui apprend le SQL
+    }
+}
+
+entete("Interface requêtes SQL");
+?&gt;
+&lt;form method="post"&gt;
+  &lt;?= champJeton() ?&gt;
+  &lt;label for="sql"&gt;Requête (lecture seule)&lt;/label&gt;
+  &lt;textarea id="sql" name="sql" rows="6" required&gt;&lt;?= h($sql ?: "SELECT NOCLI, RSCLI, VILCLI FROM client ORDER BY VILCLI;") ?&gt;&lt;/textarea&gt;
+  &lt;button&gt;Exécuter&lt;/button&gt;
+&lt;/form&gt;
+&lt;?php if ($erreur): ?&gt;&lt;p class="erreur" role="alert"&gt;&lt;?= h($erreur) ?&gt;&lt;/p&gt;&lt;?php endif ?&gt;
+&lt;?php if ($lignes !== null): ?&gt;
+  &lt;p class="ok" role="status"&gt;&lt;?= count($lignes) ?&gt; ligne(s)&lt;/p&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;?php foreach ($entetes as $e): ?&gt;&lt;th&gt;&lt;?= h($e) ?&gt;&lt;/th&gt;&lt;?php endforeach ?&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+    &lt;?php foreach ($lignes as $ligne): ?&gt;
+      &lt;tr&gt;&lt;?php foreach ($ligne as $v): ?&gt;&lt;td&gt;&lt;?= h($v) ?&gt;&lt;/td&gt;&lt;?php endforeach ?&gt;&lt;/tr&gt;
+    &lt;?php endforeach ?&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;?php endif ?&gt;
+&lt;?php pied();</pre>
+<p>Laisser l'utilisateur écrire du SQL est dangereux. Interdire le mot <code>DELETE</code> dans le texte ne suffit pas : on peut contourner ce filtre. Ici, c'est <strong>MySQL</strong> qui refuse, car le compte n'a que le droit de lire.</p>
+<p><strong>Vérifie :</strong> <code>DELETE FROM client</code> répond « DELETE command denied ». Garde cette capture pour M2.</p>
+
+<h2 id="e8">Étape 8 : se déconnecter<span class="ec" title="Mettre en œuvre la sécurité dans la base">EC 2.5</span></h2>
+<p class="fname"><code>logout.php</code></p><pre class="code" tabindex="0">&lt;?php
+session_start();                  // 1. retrouver la session
+$_SESSION = [];                   // 2. vider son contenu
+session_destroy();                // 3. la détruire
+header("Location: login.php");    // 4. revenir à la connexion
+exit;                             // 5. arrêter le script</pre>
+<p><strong>Vérifie :</strong> après la déconnexion, le bouton « Précédent » puis « Actualiser » renvoie à la page de connexion.</p>
+
+<h2 id="e9">Étape 9 : la mise en forme<span class="ec" title="Exigences d&#x27;interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité">EC 2.7</span></h2>
+<p class="fname"><code>style.css</code></p><pre class="code" tabindex="0">:root { --bleu: #16294d; --vert: #0f766e; --bord: #dfe4e8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f4; color: #12161c; font: 16px/1.5 system-ui, sans-serif; }
+.container { max-width: 1300px; margin: 24px auto; padding: 24px; background: #fff; border: 1px solid var(--bord); border-radius: 6px; overflow-x: auto; }
+h1 { margin-top: 0; color: var(--bleu); }
+nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--bord); }
+nav span { margin-left: auto; }
+a { color: var(--vert); }
+form:not(.actions-cell form) { max-width: 520px; }
+label { display: block; margin: 12px 0 4px; font-weight: 600; }
+input, textarea { width: 100%; padding: 9px; font: inherit; border: 1px solid #8a97a3; border-radius: 4px; }
+textarea { font-family: Consolas, monospace; }
+button, .bouton { display: inline-block; margin: 14px 8px 14px 0; padding: 9px 16px; font: inherit; color: #fff; text-decoration: none; background: var(--vert); border: 0; border-radius: 4px; cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--bord); }
+th { color: #fff; background: var(--bleu); }
+.actions-cell { white-space: nowrap; }
+.actions-cell form { display: inline; }
+.lien { margin: 0 0 0 8px; padding: 0; color: #b42318; text-decoration: underline; background: none; }
+.ok { padding: 10px; background: #ddf3ef; border-left: 4px solid var(--vert); }
+.erreur { padding: 10px; background: #fdecea; border-left: 4px solid #b42318; }</pre>
+<p><strong>Vérifie :</strong> parcours toute l'application avec la touche Tab. Chaque élément actif doit être visible.</p>
+
+<h2 id="limites">Ce que cette application ne fait pas encore<span class="ec" title="Exigences d&#x27;interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité">EC 2.7</span></h2>
+<ul><li>Elle affiche 100 lignes au maximum, sans recherche ni pagination.</li>
+<li>Tous les utilisateurs ont les mêmes droits.</li>
+<li>Les clés étrangères se saisissent par numéro : une liste déroulante serait plus sûre.</li>
+<li>Rien ne limite les essais de mot de passe.</li></ul>
+<div class="exo-item"><label for="p1"><span class="crit p">P2</span> Explique avec tes mots le trajet d'une modification, du clic sur « Modifier » jusqu'à la base, puis jusqu'au message.</label><textarea id="p1" data-q="p1" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="p2"><span class="crit m">M2</span> Cite cinq protections de cette application. Pour chacune : le fichier, la ligne et l'attaque évitée.</label><textarea id="p2" data-q="p2" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="p3"><span class="crit p">P2</span> Remplace le champ <code>NOCAT</code> du client par une liste déroulante remplie depuis <code>categorie</code>.</label><textarea id="p3" data-q="p3" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="p4"><span class="crit m">M3</span> Ajoute une page <code>rapport.php</code> : chiffre d'affaires par catégorie de client, avec une phrase qui explique la décision possible.</label><textarea id="p4" data-q="p4" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="p5"><span class="crit m">M2</span> Ajoute deux rôles, « lecture » et « gestion ». Où dois-tu contrôler le rôle, et pourquoi masquer le bouton ne suffit-il pas ?</label><textarea id="p5" data-q="p5" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="p6"><span class="crit d">D2</span> Évalue l'application pour une vraie PME : ce qui est solide, ce qui manque, l'ordre des améliorations.</label><textarea id="p6" data-q="p6" style="min-height:150px"></textarea></div>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Reprends <code>config.php</code>, <code>login.php</code> et <code>logout.php</code> pour ton projet. Écris ensuite de vraies pages pour ton client, avec ses mots : personne au club ne veut voir une liste de tables.</p></div>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/php/php-database-connection/" lang="en">PHP Database connection</a><br><a href="https://www.geeksforgeeks.org/php/php-sessions/" lang="en">PHP Sessions</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/php-crud-operations" lang="en">PHP CRUD Operations</a><br><a href="https://www.tpointtech.com/php-session" lang="en">PHP Session</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/php/php_mysql_connect.asp" lang="en">PHP Connect to MySQL</a><br><a href="https://www.w3schools.com/php/php_mysql_prepared_statements.asp" lang="en">PHP Prepared Statements</a><br><a href="https://www.w3schools.com/php/php_sessions.asp" lang="en">PHP Sessions</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

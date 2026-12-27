@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cas GESCOM : 44 requêtes | Unit 4</title>
+<meta name="description" content="La gestion commerciale d&#x27;un importateur de vélos : clients, articles, commandes, livraisons et factures.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+</style>
+</head>
+<body style="--accent:#8FB4F0" data-page="LO2 GESCOM">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO2 · Exercices · Semaines S20 à S22</div><h1>Cas GESCOM : 44 requêtes</h1><p>La gestion commerciale d'un importateur de vélos : clients, articles, commandes, livraisons et factures.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#cas">Le cas</a><a href="#filtres">Série 1 : lire, filtrer, trier</a><a href="#agregats">Série 2 : compter et calculer</a><a href="#groupes">Série 3 : regrouper</a><a href="#multi">Série 4 : jointures et sous-requêtes</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="cas">Le cas</h2>
+<p>VELOTOU importe des vélos et des accessoires, puis les revend à des grossistes, des clubs et des magasins. Quelques règles de gestion :</p>
+<ul><li>Un client appartient à une seule catégorie, un article à une seule famille.</li><li>Une commande contient un ou plusieurs articles. Un article n'y apparaît qu'une fois.</li><li>Une commande peut être livrée en plusieurs fois. Une livraison ne concerne qu'une commande.</li><li>Chaque livraison donne lieu à une facture.</li></ul>
+<p><a href="gescom_mysql.sql" download>Télécharger le script GESCOM</a>, puis exécute-le dans HeidiSQL ou Workbench. Il efface et recrée la base <code>gescom</code>.</p>
+<h3>Le schéma utile</h3>
+<pre class="code" tabindex="0">client       (NOCLI, NOCAT#, RSCLI, RUECLI, VILCLI, CPCLI, CACLIC, CACLIP, ETACLI)
+categorie    (NOCAT, LIBCAT)
+article      (NOART, CODTVA#, NOFAM#, NOFOUR#, DESART, CAART, QTESTO, QTEMIN, ...)
+famille      (NOFAM, LIBFAM)
+fournisseur  (NOFOUR, NOBRAN#, RSFOUR, VILFRN, ...)
+branche      (NOBRAN, LIBBRAN)
+representant (NOREP, NOSECT#, NOMREP, PRNREP, VILREP, CAREP, ...)
+secteur      (NOSECT, LIBSECT)
+commande     (NOCDE, NOCLI#, NOREP#, DATCDE, ...)
+lignecde     (NOCDE#, NOART#, QTECDE, ...)
+livraison    (NOLIV, NOCDE#, NOCLI#, DATLIV, ...)
+ligneliv     (NOLIV#, NOART#, QTELIV)</pre>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Le nombre de lignes attendu est indiqué pour chaque question. S'il est différent, relis ta condition avant de demander de l'aide. S'il est juste, vérifie quand même les valeurs : un bon nombre de lignes ne prouve pas tout.</p></div>
+<h2 id="filtres">Série 1 : lire, filtrer, trier<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<div class="exo-item"><label for="g1"><span class="crit p">P3</span> <strong>1.</strong> Affiche NOART, DESART et NOFAM de tous les articles. <span class="en">38 lignes attendues</span></label><textarea id="g1" data-q="g1" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g2"><span class="crit p">P3</span> <strong>2.</strong> Mêmes colonnes, triées par désignation. <span class="en">38 lignes attendues</span></label><textarea id="g2" data-q="g2" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g3"><span class="crit p">P3</span> <strong>3.</strong> Mêmes colonnes, triées par famille, puis par désignation. <span class="en">38 lignes attendues</span></label><textarea id="g3" data-q="g3" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g4"><span class="crit p">P3</span> <strong>4.</strong> Articles dont le stock (QTESTO) est inférieur à 100. <span class="en">2 lignes attendues</span></label><textarea id="g4" data-q="g4" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g5"><span class="crit p">P3</span> <strong>5.</strong> Articles dont le stock est inférieur au stock minimum (QTEMIN). <span class="en">1 ligne attendue</span></label><textarea id="g5" data-q="g5" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g6"><span class="crit p">P3</span> <strong>6.</strong> Articles dont le stock est inférieur à deux fois le minimum. <span class="en">15 lignes attendues</span></label><textarea id="g6" data-q="g6" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g7"><span class="crit p">P3</span> <strong>7.</strong> Représentants qui ne travaillent pas dans le secteur 5. <span class="en">12 lignes attendues</span></label><textarea id="g7" data-q="g7" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g8"><span class="crit p">P3</span> <strong>8.</strong> Articles de la famille 51 fournis par le fournisseur 111. <span class="en">4 lignes attendues</span></label><textarea id="g8" data-q="g8" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g9"><span class="crit p">P3</span> <strong>9.</strong> Articles de la famille 27 dont le stock est inférieur à deux fois le minimum. <span class="en">2 lignes attendues</span></label><textarea id="g9" data-q="g9" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g10"><span class="crit p">P3</span> <strong>10.</strong> Articles sous le stock minimum, ou venant du fournisseur 100. <span class="en">3 lignes attendues</span></label><textarea id="g10" data-q="g10" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g11"><span class="crit p">P3</span> <strong>11.</strong> Articles sous le stock minimum et venant du fournisseur 100. <span class="en">1 ligne attendue</span></label><textarea id="g11" data-q="g11" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g12"><span class="crit p">P3</span> <strong>12.</strong> Articles dont le chiffre d'affaires (CAART) dépasse 500, venant du fournisseur 103 ou de la famille 46. <span class="en">6 lignes attendues</span></label><textarea id="g12" data-q="g12" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g13"><span class="crit p">P3</span> <strong>13.</strong> Clients de PARIS au-dessus de 170 000 (CACLIC), et clients de LYON au-dessus de 60 000. <span class="en">5 lignes attendues</span></label><textarea id="g13" data-q="g13" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g14"><span class="crit p">P3</span> <strong>14.</strong> Clients de GRENOBLE au-dessus de 100 000, et tous les clients de LYON. <span class="en">4 lignes attendues</span></label><textarea id="g14" data-q="g14" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g15"><span class="crit p">P3</span> <strong>15.</strong> Clients dont le chiffre d'affaires est compris entre 30 000 et 50 000, du plus petit au plus grand. <span class="en">4 lignes attendues</span></label><textarea id="g15" data-q="g15" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g16"><span class="crit p">P3</span> <strong>16.</strong> Articles des familles 56, 58, 71 ou 25. <span class="en">8 lignes attendues</span></label><textarea id="g16" data-q="g16" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g17"><span class="crit p">P3</span> <strong>17.</strong> Représentants installés à PARIS, LYON ou MARSEILLE. <span class="en">6 lignes attendues</span></label><textarea id="g17" data-q="g17" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g18"><span class="crit p">P3</span> <strong>18.</strong> Représentants de PARIS, LILLE ou VILLEURBANNE dont le chiffre d'affaires (CAREP) est compris entre 800 000 et 900 000. <span class="en">4 lignes attendues</span></label><textarea id="g18" data-q="g18" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g19"><span class="crit p">P3</span> <strong>19.</strong> Articles des familles 46, 57 et 58, sauf les articles 26, 30 et 142. <span class="en">5 lignes attendues</span></label><textarea id="g19" data-q="g19" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g20"><span class="crit p">P3</span> <strong>20.</strong> Articles dont la désignation contient « ville ». <span class="en">4 lignes attendues</span></label><textarea id="g20" data-q="g20" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g21"><span class="crit p">P3</span> <strong>21.</strong> Clients dont la raison sociale commence par BICYCLE. <span class="en">4 lignes attendues</span></label><textarea id="g21" data-q="g21" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g22"><span class="crit p">P3</span> <strong>22.</strong> Numéros des clients présents dans la table commande, sans doublon. <span class="en">18 lignes attendues</span></label><textarea id="g22" data-q="g22" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g23"><span class="crit p">P3</span> <strong>23.</strong> Numéros des familles présentes dans la table article, sans doublon. <span class="en">17 lignes attendues</span></label><textarea id="g23" data-q="g23" style="min-height:64px"></textarea></div>
+
+<h2 id="agregats">Série 2 : compter et calculer<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<div class="exo-item"><label for="g24"><span class="crit p">P3</span> <strong>24.</strong> Nombre total d'articles. <span class="en">1 ligne attendue</span></label><textarea id="g24" data-q="g24" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g25"><span class="crit p">P3</span> <strong>25.</strong> Nombre de clients de la catégorie 1. <span class="en">1 ligne attendue</span></label><textarea id="g25" data-q="g25" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g26"><span class="crit p">P3</span> <strong>26.</strong> Nombre de commandes passées par un représentant. <span class="en">1 ligne attendue</span></label><textarea id="g26" data-q="g26" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g27"><span class="crit p">P3</span> <strong>27.</strong> Plus petit et plus grand chiffre d'affaires des articles. <span class="en">1 ligne attendue</span></label><textarea id="g27" data-q="g27" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g28"><span class="crit p">P3</span> <strong>28.</strong> Chiffre d'affaires moyen des articles, avec FORMAT. <span class="en">1 ligne attendue</span></label><textarea id="g28" data-q="g28" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g29"><span class="crit p">P3</span> <strong>29.</strong> Somme des chiffres d'affaires des articles du fournisseur 45, avec FORMAT. <span class="en">1 ligne attendue</span></label><textarea id="g29" data-q="g29" style="min-height:64px"></textarea></div>
+
+<h2 id="groupes">Série 3 : regrouper<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
+<div class="exo-item"><label for="g30"><span class="crit m">M3</span> <strong>30.</strong> Chiffre d'affaires moyen, maximum et minimum des articles, par famille. <span class="en">17 lignes attendues</span></label><textarea id="g30" data-q="g30" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g31"><span class="crit m">M3</span> <strong>31.</strong> Somme des chiffres d'affaires des articles, par fournisseur, de la plus grande à la plus petite. <span class="en">10 lignes attendues</span></label><textarea id="g31" data-q="g31" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g32"><span class="crit m">M3</span> <strong>32.</strong> Chiffre d'affaires total des représentants, par secteur. <span class="en">13 lignes attendues</span></label><textarea id="g32" data-q="g32" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g33"><span class="crit m">M3</span> <strong>33.</strong> Somme et moyenne par famille, seulement si la moyenne dépasse 500. <span class="en">8 lignes attendues</span></label><textarea id="g33" data-q="g33" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g34"><span class="crit p">P3</span> <strong>34.</strong> Somme et moyenne par famille, pour les articles des fournisseurs 80, 100, 105, 111 et 112. <span class="en">9 lignes attendues</span></label><textarea id="g34" data-q="g34" style="min-height:64px"></textarea></div>
+
+<h2 id="multi">Série 4 : jointures et sous-requêtes<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<div class="exo-item"><label for="g35"><span class="crit p">P2</span> <strong>35.</strong> Articles avec le libellé de leur famille. <span class="en">38 lignes attendues</span></label><textarea id="g35" data-q="g35" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g36"><span class="crit p">P2</span> <strong>36.</strong> Représentants avec le libellé de leur secteur. <span class="en">14 lignes attendues</span></label><textarea id="g36" data-q="g36" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g37"><span class="crit p">P2</span> <strong>37.</strong> Livraisons : client, raison sociale, numéro de livraison, article, désignation et quantité livrée, triées par livraison. <span class="en">102 lignes attendues</span></label><textarea id="g37" data-q="g37" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g38"><span class="crit p">P2</span> <strong>38.</strong> Articles dont la désignation contient VTT, avec famille, fournisseur et branche. <span class="en">9 lignes attendues</span></label><textarea id="g38" data-q="g38" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g39"><span class="crit m">M3</span> <strong>39.</strong> Nombre de commandes par secteur, pour les représentants dont le chiffre d'affaires dépasse 800 000. <span class="en">4 lignes attendues</span></label><textarea id="g39" data-q="g39" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g40"><span class="crit p">P2</span> <strong>40.</strong> Articles qui n'ont jamais été commandés. <span class="en">5 lignes attendues</span></label><textarea id="g40" data-q="g40" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g41"><span class="crit p">P3</span> <strong>41.</strong> Clients dont le chiffre d'affaires dépasse la moyenne des clients. <span class="en">14 lignes attendues</span></label><textarea id="g41" data-q="g41" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g42"><span class="crit p">P2</span> <strong>42.</strong> Clients qui ont passé au moins deux commandes. <span class="en">6 lignes attendues</span></label><textarea id="g42" data-q="g42" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g43"><span class="crit p">P2</span> <strong>43.</strong> Toutes les catégories avec leurs clients, y compris les catégories sans client. <span class="en">41 lignes attendues</span></label><textarea id="g43" data-q="g43" style="min-height:64px"></textarea></div>
+<div class="exo-item"><label for="g44"><span class="crit m">M3</span> <strong>44.</strong> Article au plus fort chiffre d'affaires de chaque famille (sous-requête corrélée). <span class="en">19 lignes attendues</span></label><textarea id="g44" data-q="g44" style="min-height:64px"></textarea></div>
+
+<p class="en">Exercices adaptés à MySQL à partir d’un support de cours GESCOM existant.</p>
+<section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

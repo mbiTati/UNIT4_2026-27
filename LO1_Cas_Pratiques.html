@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Douze cas pour t'entraîner à concevoir | Unit 4</title>
+<meta name="description" content="Trois grands cas à mener du besoin au dossier complet, puis neuf cas courts, du plus simple au plus difficile.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+</style>
+</head>
+<body style="--accent:#5EEAD4" data-page="Cas LO1">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO1 · Exercices · Semaines S16 et S17</div><h1>Douze cas pour t'entraîner à concevoir</h1><p>Trois grands cas à mener du besoin au dossier complet, puis neuf cas courts, du plus simple au plus difficile.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#methode">Ta méthode pour chaque cas</a><a href="#autolux">Grand cas 1 : AutoLux, concession automobile</a><a href="#bookverse">Grand cas 2 : BookVerse, librairie en ligne</a><a href="#immobilier">Grand cas 3 : le CRM de Mister T, courtière en immobilier</a><a href="#courts">Neuf cas courts</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="methode">Ta méthode pour chaque cas<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span><span class="ec" title="Outils et techniques de conception relationnelle">EC 1.4</span></h2>
+<p>Suis toujours les étapes de l'<a href="LO1_MCD_Pas_A_Pas.html">application guidée</a> : règles de gestion, dictionnaire, dépendances, MCD, puis <a href="LO1_MLD_Pas_A_Pas.html">MLD en 3FN</a>. Dessine sur papier ou dans draw.io, et écris ici le résultat sous forme de texte.</p>
+
+<h2 id="autolux">Grand cas 1 : AutoLux, concession automobile<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span><span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span><span class="ec" title="Conception de l&#x27;intégrité, des validations, de la sécurité, des contrôles et de l&#x27;interface">EC 1.6</span><span class="ec" title="Conception des sorties selon les besoins utilisateur">EC 1.7</span></h2>
+<p>Tu es ingénieur en informatique. AutoLux te demande une base pour gérer ses véhicules en stock, ses clients, ses ventes, ses réparations et ses fournisseurs. Aujourd'hui, chaque service a son propre fichier, et deux vendeurs ont déjà promis la même voiture.</p>
+<h3>Partie A : comprendre</h3>
+<div class="exo-item"><label for="a1"><span class="crit p">P1</span> Qui dois-tu interviewer chez AutoLux ? Écris deux questions pour le vendeur, deux pour le préparateur et deux pour la direction.</label><textarea id="a1" data-q="a1" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="a2"><span class="crit p">P1</span> Écris six exigences utilisateur, quatre exigences système et deux exigences non fonctionnelles mesurables.</label><textarea id="a2" data-q="a2" style="min-height:150px"></textarea></div>
+<h3>Partie B : modéliser</h3>
+<div class="exo-item"><label for="a3"><span class="crit p">P1</span> Écris le MLD final en 3FN : clients, véhicules, modèles, vendeurs, préparateurs, ventes, réparations et fournisseurs. Au moins huit tables.</label><textarea id="a3" data-q="a3" style="min-height:170px"></textarea></div>
+<div class="exo-item"><label for="a4"><span class="crit m">M1</span> Comment ton modèle empêche-t-il de vendre deux fois la même voiture ?</label><textarea id="a4" data-q="a4" style="min-height:110px"></textarea></div>
+<h3>Partie C : écrans et sorties</h3>
+<div class="exo-item"><label for="a5"><span class="crit m">M1</span> Conçois deux écrans, un pour le vendeur, un pour le préparateur. Pour chacun : les champs, les contrôles et les messages.</label><textarea id="a5" data-q="a5" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="a6"><span class="crit m">M1</span> Conçois trois rapports : ventes du mois, véhicules en stock, réparations en cours. Indique le destinataire, les colonnes et le tri.</label><textarea id="a6" data-q="a6" style="min-height:130px"></textarea></div>
+<h3>Partie D : évaluer</h3>
+<div class="exo-item"><label for="a7"><span class="crit d">D1</span> Évalue ta conception face à tes exigences : ce qui est couvert, ce qui manque, la performance attendue avec 100 000 ventes et deux améliorations argumentées.</label><textarea id="a7" data-q="a7" style="min-height:170px"></textarea></div>
+
+<h2 id="bookverse">Grand cas 2 : BookVerse, librairie en ligne<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span><span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span><span class="ec" title="Conception de l&#x27;intégrité, des validations, de la sécurité, des contrôles et de l&#x27;interface">EC 1.6</span><span class="ec" title="Conception des sorties selon les besoins utilisateur">EC 1.7</span></h2>
+<p>BookVerse vend des livres de science-fiction, de romance, de biographie et de mystère. Le propriétaire veut suivre les livres, les auteurs, les catégories, le stock et les commandes des clients. Il veut aussi des rapports sur les ventes.</p>
+<p>Un stagiaire a proposé ce premier modèle :</p>
+<pre class="code" tabindex="0">LIVRE    (id_livre, titre, id_auteur#, id_genre#, prix, stock)
+AUTEUR   (id_auteur, nom, biographie)
+GENRE    (id_genre, nom)
+COMMANDE (id_commande, id_client, date_commande, montant_total)</pre>
+<div class="exo-item"><label for="b1"><span class="crit p">P1</span> Il manque deux tables pour savoir qui a commandé quoi. Lesquelles ? Écris-les avec leurs clés.</label><textarea id="b1" data-q="b1" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="b2"><span class="crit m">M1</span> Que se passe-t-il pour un livre écrit par deux auteurs ? Corrige le modèle.</label><textarea id="b2" data-q="b2" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="b3"><span class="crit m">M1</span> Faut-il stocker <code>montant_total</code> ? Donne un argument pour et un argument contre, puis décide.</label><textarea id="b3" data-q="b3" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="b4"><span class="crit m">M1</span> Écris le plan de validation du formulaire « Ajouter un livre » : écran, base, message, pour cinq champs.</label><textarea id="b4" data-q="b4" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="b5"><span class="crit d">D1</span> Évalue ta version finale : précommandes, retours de livres, montée du volume, qualité des rapports.</label><textarea id="b5" data-q="b5" style="min-height:150px"></textarea></div>
+
+<h2 id="immobilier">Grand cas 3 : le CRM de Mister T, courtière en immobilier<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span><span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<div class="note"><strong class="boxlab">À retenir</strong><p>« Lundi matin, j'appelle Mme Martin. Elle veut vendre sa maison. Je note l'adresse, le nombre de pièces, la surface et le prix qu'elle demande. Je visite, je prends 25 photos, je regarde l'état de la cuisine et de l'électricité.</p>
+<p>Au bureau, je cherche des comparables : une maison de 5 pièces à côté, vendue 1 120 000 francs, et une de 6 pièces, vendue 1 180 000. Je recommande 1 150 000. Elle accepte et signe un mandat. Je crée une annonce sur plusieurs sites.</p>
+<p>Mardi, première visite, le couple Morel. Jeudi, deuxième visite, Mme Durand. Samedi, Mme Morel propose un prix plus bas. J'appelle Mme Martin, on négocie, et on conclut à 1 145 000. »</p></div>
+<p>Avant de lire la suite, pose tes questions à la courtière. Ton enseignante joue son rôle.</p>
+<div class="exo-item"><label for="c1"><span class="crit p">P1</span> Écris dix questions sur ce que ce récit ne dit pas.</label><textarea id="c1" data-q="c1" style="min-height:130px"></textarea></div>
+<div class="tw"><table><tr><th>Phase</th><th>Ce qui se passe</th><th>Que faut-il garder ?</th></tr>
+<tr><td>1. Prospection</td><td>Un propriétaire veut vendre, ou un client cherche un bien</td><td>À toi de compléter</td></tr>
+<tr><td>2. Estimation</td><td>On compare avec des ventes récentes</td><td>À toi de compléter</td></tr>
+<tr><td>3. Commercialisation</td><td>Mandat, annonce, publication sur plusieurs sites, visites</td><td>À toi de compléter</td></tr>
+<tr><td>4. Vente</td><td>Offres successives, accord, transaction, documents</td><td>À toi de compléter</td></tr></table></div>
+<div class="exo-item"><label for="c2"><span class="crit p">P1</span> Écris huit règles de gestion. Attention : une même personne peut vendre un bien et en acheter un autre.</label><textarea id="c2" data-q="c2" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="c3"><span class="crit m">M1</span> Écris le MLD en 3FN des quatre phases. Chaque offre refusée doit rester visible.</label><textarea id="c3" data-q="c3" style="min-height:190px"></textarea></div>
+<div class="exo-item"><label for="c4"><span class="crit m">M1</span> Une estimation utilise plusieurs comparables. Un comparable sert à plusieurs estimations. Montre comment ton modèle le représente.</label><textarea id="c4" data-q="c4" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="c5"><span class="crit d">D1</span> Le CRM contient des données personnelles et financières. Évalue les risques de ta conception et propose trois protections.</label><textarea id="c5" data-q="c5" style="min-height:150px"></textarea></div>
+
+<h2 id="courts">Neuf cas courts<span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<p>Pour chacun : la liste des données, les cardinalités et le MLD.</p>
+<h3>Niveau 1</h3>
+<div class="exo-item"><label for="d1"><span class="crit p">P1</span> <strong>Assurance.</strong> Une compagnie assure des villas, des appartements et des garages. Un propriétaire, connu par son nom et son adresse, peut assurer plusieurs biens. Chaque bien a une nature, une adresse et un numéro de contrat.</label><textarea id="d1" data-q="d1" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="d2"><span class="crit p">P1</span> <strong>Discothèque.</strong> On veut savoir : quels disques sont de l'opéra, qui interprète une chanson, qui l'a écrite, quelle marque produit un disque et quelles chansons il contient.</label><textarea id="d2" data-q="d2" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="d3"><span class="crit p">P1</span> <strong>Concours hippique.</strong> Un cheval a un numéro, un nom, une robe et une race. La hauteur moyenne au garrot dépend de la race. Pour chaque concours numéroté et daté, on garde le couple cheval et cavalier, et le résultat.</label><textarea id="d3" data-q="d3" style="min-height:130px"></textarea></div>
+<h3>Niveau 2</h3>
+<div class="exo-item"><label for="d4"><span class="crit p">P1</span> <strong>Coopérative.</strong> Reprends les adhérents et les fournisseurs de l'<a href="LO1_MCD_Pas_A_Pas.html#df">application guidée</a>. Une pomme a un prix de vente unique, mais un prix d'achat par fournisseur.</label><textarea id="d4" data-q="d4" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="d5"><span class="crit p">P1</span> <strong>Les recettes des chefs.</strong> Chaque chef travaille dans un restaurant et a sa propre recette d'un plat. Un plat a un type : entrée, viande, pâtisserie. Une recette est prévue pour un nombre de personnes et utilise des ingrédients, chacun avec une quantité et une unité.</label><textarea id="d5" data-q="d5" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="d6"><span class="crit m">M1</span> <strong>Atelier de réparation.</strong> Un client dépose un appareil, qui a un numéro de fabrication et une catégorie. L'ordre de réparation indique la panne, les heures passées et les pièces changées, avec leur quantité. Le prix des pièces vient d'un catalogue. La facture est établie à partir de l'ordre.</label><textarea id="d6" data-q="d6" style="min-height:150px"></textarea></div>
+<h3>Niveau 3</h3>
+<div class="exo-item"><label for="d7"><span class="crit m">M1</span> <strong>Gestion des cours.</strong> Un élève est dans une classe. Un professeur enseigne une seule matière à plusieurs classes. Pour les examens, il peut corriger une autre matière et d'autres classes. Il y a un examen par matière. On garde les notes et le correcteur.</label><textarea id="d7" data-q="d7" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="d8"><span class="crit m">M1</span> <strong>Élections du personnel.</strong> Des candidats, titulaires ou remplaçants, se présentent pour un syndicat dans un collège (employés, maîtrise, cadres). On note le nombre de voix de chaque candidat dans chacun des dix bureaux de vote.</label><textarea id="d8" data-q="d8" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="d9"><span class="crit d">D1</span> <strong>Portefeuille de titres.</strong> Un gestionnaire achète et vend des titres pour ses clients. Un titre appartient à une catégorie et n'est coté que sur un marché. On retient un seul cours par titre et par jour. Conçois le MLD, puis évalue : comment retrouver la valeur d'un portefeuille à une date donnée ?</label><textarea id="d9" data-q="d9" style="min-height:170px"></textarea></div>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Les cas t'entraînent. Pour ton projet, repars toujours du <a href="Projet_Club_De_Sport.html" style="color:#5EEAD4">témoignage du club</a> et de tes propres questions.</p></div>
+<section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

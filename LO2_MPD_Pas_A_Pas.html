@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du MLD au MPD, puis au script, pas à pas | Unit 4</title>
+<meta name="description" content="La grande bibliothèque devient une vraie base MySQL : neuf tables, créées, remplies, vérifiées et modifiées.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+</style>
+</head>
+<body style="--accent:#8FB4F0" data-page="MPD">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO2 · Application guidée · Semaine S18</div><h1>Du MLD au MPD, puis au script, pas à pas</h1><p>La grande bibliothèque devient une vraie base MySQL : neuf tables, créées, remplies, vérifiées et modifiées.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#trois">MCD, MLD, MPD : qu'est-ce qui change ?</a><a href="#types">Étape 1 : donner un type à chaque colonne</a><a href="#ordre">Étape 2 : trouver l'ordre de création</a><a href="#script">Étape 3 : écrire le script, niveau par niveau</a><a href="#index">Étape 4 : ajouter les index utiles</a><a href="#donnees">Étape 5 : insérer, dans le même ordre</a><a href="#verifier">Étape 6 : vérifier que le MPD respecte le MCD</a><a href="#evoluer">Étape 7 : faire évoluer la structure</a><a href="#exos">Exercices</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="trois">MCD, MLD, MPD : qu'est-ce qui change ?<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
+<div class="tw"><table><tr><th></th><th>MCD</th><th>MLD</th><th>MPD</th></tr>
+<tr><td>Question</td><td>De quoi parle-t-on ?</td><td>Quelles tables et quelles clés ?</td><td>Comment MySQL le stocke-t-il ?</td></tr>
+<tr><td>Vocabulaire</td><td>Entité, association, cardinalité</td><td>Table, clé primaire, clé étrangère</td><td>Type, contrainte, index, moteur</td></tr>
+<tr><td>Dépend du SGBD</td><td>Non</td><td>Non</td><td>Oui</td></tr>
+<tr><td>Le livre</td><td>LIVRE 1,1 – CLASSER – 0,n TYPE_LIVRE</td><td><code>LIVRE (id_l, titre_l, id_t#)</code></td><td><code>id_t INT NOT NULL</code> + <code>FOREIGN KEY</code></td></tr></table></div>
+<p>Tu pars du <a href="LO1_MLD_Pas_A_Pas.html#biblio">MLD de la grande bibliothèque</a>. Garde-le ouvert à côté.</p>
+
+<h2 id="types">Étape 1 : donner un type à chaque colonne<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
+<p>Reprends le dictionnaire et traduis. Une ligne du tableau devient une ligne de <code>CREATE TABLE</code>.</p>
+<div class="tw"><table><tr><th>Colonne</th><th>Dictionnaire</th><th>Type MySQL</th><th>Obligatoire</th><th>Autre règle</th></tr>
+<tr><td>id_l</td><td>N, identifiant</td><td><code>INT AUTO_INCREMENT</code></td><td>Oui</td><td>PK</td></tr>
+<tr><td>titre_l</td><td>AN 50</td><td><code>VARCHAR(150)</code></td><td>Oui</td><td>50 est trop court pour certains titres</td></tr>
+<tr><td>annee_l</td><td>N 4</td><td><code>SMALLINT</code></td><td>Oui</td><td>Entre 1450 et 2100</td></tr>
+<tr><td>resume_l</td><td>AN 1000</td><td><code>TEXT</code></td><td>Non</td><td></td></tr>
+<tr><td>ref_e</td><td>AN 15</td><td><code>VARCHAR(15)</code></td><td>Oui</td><td>PK, pas de numéro automatique</td></tr>
+<tr><td>email_i</td><td>AN 100</td><td><code>VARCHAR(100)</code></td><td>Oui</td><td>UNIQUE</td></tr>
+<tr><td>date_em</td><td>Date</td><td><code>DATE</code></td><td>Oui</td><td></td></tr>
+<tr><td>delais_em</td><td>N 3</td><td><code>TINYINT UNSIGNED</code></td><td>Oui</td><td>21 par défaut, de 1 à 60</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Une clé étrangère a <strong>exactement le même type</strong> que la clé qu'elle désigne. <code>INT</code> face à <code>BIGINT</code> est refusé.</p></div>
+
+<h2 id="ordre">Étape 2 : trouver l'ordre de création<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
+<p>Range les tables par niveau. Une table attend que toutes celles qu'elle désigne existent.</p>
+<div class="tw"><table><tr><th>Niveau</th><th>Tables</th><th>Pourquoi</th></tr>
+<tr><td>1</td><td>pays, type_livre, edition, inscrit</td><td>Aucune clé étrangère</td></tr>
+<tr><td>2</td><td>auteur, livre</td><td>Désignent le niveau 1</td></tr>
+<tr><td>3</td><td>rediger, exemplaire</td><td>Désignent le niveau 2</td></tr>
+<tr><td>4</td><td>emprunt</td><td>Désigne exemplaire et inscrit</td></tr></table></div>
+<p>Pour supprimer ou vider les tables, on suit l'ordre inverse.</p>
+
+<h2 id="script">Étape 3 : écrire le script, niveau par niveau<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span><span class="ec" title="Mettre en œuvre la sécurité dans la base">EC 2.5</span></h2>
+<pre class="code" tabindex="0"><b>DROP</b> <b>DATABASE</b> <b>IF</b> <b>EXISTS</b> grande_bibliotheque;
+<b>CREATE</b> <b>DATABASE</b> grande_bibliotheque CHARACTER <b>SET</b> utf8mb4 COLLATE utf8mb4_unicode_ci;
+<b>USE</b> grande_bibliotheque;
+
+<i class="c">-- Niveau 1</i>
+<b>CREATE</b> <b>TABLE</b> pays (
+  id_p  INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
+  nom_p VARCHAR(50) <b>NOT</b> <b>NULL</b> <b>UNIQUE</b>
+) <b>ENGINE</b>=InnoDB;
+<b>CREATE</b> <b>TABLE</b> type_livre (
+  id_t      INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
+  libelle_t VARCHAR(30) <b>NOT</b> <b>NULL</b> <b>UNIQUE</b>
+) <b>ENGINE</b>=InnoDB;
+<b>CREATE</b> <b>TABLE</b> edition (
+  id_ed  INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
+  nom_ed VARCHAR(60) <b>NOT</b> <b>NULL</b>
+) <b>ENGINE</b>=InnoDB;
+<b>CREATE</b> <b>TABLE</b> inscrit (
+  id_i     INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
+  nom_i    VARCHAR(30)  <b>NOT</b> <b>NULL</b>,
+  prenom_i VARCHAR(30)  <b>NOT</b> <b>NULL</b>,
+  rue_i    VARCHAR(50)  <b>NULL</b>,
+  cp_i     VARCHAR(5)   <b>NULL</b>,
+  ville_i  VARCHAR(50)  <b>NULL</b>,
+  email_i  VARCHAR(100) <b>NOT</b> <b>NULL</b> <b>UNIQUE</b>,
+  tel_i    VARCHAR(15)  <b>NULL</b>
+) <b>ENGINE</b>=InnoDB;</pre>
+<p>Exécute ce premier bloc et vérifie avec <code>SHOW TABLES;</code> : quatre tables. Corrige avant de continuer.</p>
+<pre class="code" tabindex="0"><i class="c">-- Niveau 2</i>
+<b>CREATE</b> <b>TABLE</b> auteur (
+  id_a             INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
+  nom_a            VARCHAR(30) <b>NOT</b> <b>NULL</b>,
+  prenom_a         VARCHAR(30) <b>NOT</b> <b>NULL</b>,
+  date_naissance_a DATE        <b>NULL</b>,
+  id_p             INT         <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> fk_auteur_pays <b>FOREIGN KEY</b> (id_p) <b>REFERENCES</b> pays(id_p)
+) <b>ENGINE</b>=InnoDB;
+<b>CREATE</b> <b>TABLE</b> livre (
+  id_l     INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
+  titre_l  VARCHAR(150) <b>NOT</b> <b>NULL</b>,
+  annee_l  SMALLINT     <b>NOT</b> <b>NULL</b>,
+  resume_l TEXT         <b>NULL</b>,
+  id_t     INT          <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> ck_livre_annee <b>CHECK</b> (annee_l <b>BETWEEN</b> 1450 <b>AND</b> 2100),
+  <b>CONSTRAINT</b> fk_livre_type  <b>FOREIGN KEY</b> (id_t) <b>REFERENCES</b> type_livre(id_t)
+) <b>ENGINE</b>=InnoDB;
+
+<i class="c">-- Niveau 3</i>
+<b>CREATE</b> <b>TABLE</b> rediger (
+  id_a INT <b>NOT</b> <b>NULL</b>,
+  id_l INT <b>NOT</b> <b>NULL</b>,
+  <b>PRIMARY KEY</b> (id_a, id_l),
+  <b>CONSTRAINT</b> fk_rediger_auteur <b>FOREIGN KEY</b> (id_a) <b>REFERENCES</b> auteur(id_a) <b>ON</b> <b>DELETE</b> <b>CASCADE</b>,
+  <b>CONSTRAINT</b> fk_rediger_livre  <b>FOREIGN KEY</b> (id_l) <b>REFERENCES</b> livre(id_l)  <b>ON</b> <b>DELETE</b> <b>CASCADE</b>
+) <b>ENGINE</b>=InnoDB;
+<b>CREATE</b> <b>TABLE</b> exemplaire (
+  ref_e VARCHAR(15) <b>PRIMARY KEY</b>,
+  id_l  INT <b>NOT</b> <b>NULL</b>,
+  id_ed INT <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> fk_exemplaire_livre   <b>FOREIGN KEY</b> (id_l)  <b>REFERENCES</b> livre(id_l),
+  <b>CONSTRAINT</b> fk_exemplaire_edition <b>FOREIGN KEY</b> (id_ed) <b>REFERENCES</b> edition(id_ed)
+) <b>ENGINE</b>=InnoDB;
+
+<i class="c">-- Niveau 4</i>
+<b>CREATE</b> <b>TABLE</b> emprunt (
+  id_em     INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
+  date_em   DATE             <b>NOT</b> <b>NULL</b>,
+  delais_em TINYINT UNSIGNED <b>NOT</b> <b>NULL</b> <b>DEFAULT</b> 21,
+  id_i      INT              <b>NOT</b> <b>NULL</b>,
+  ref_e     VARCHAR(15)      <b>NOT</b> <b>NULL</b>,
+  <b>CONSTRAINT</b> ck_emprunt_delai <b>CHECK</b> (delais_em <b>BETWEEN</b> 1 <b>AND</b> 60),
+  <b>CONSTRAINT</b> fk_emprunt_inscrit    <b>FOREIGN KEY</b> (id_i)  <b>REFERENCES</b> inscrit(id_i),
+  <b>CONSTRAINT</b> fk_emprunt_exemplaire <b>FOREIGN KEY</b> (ref_e) <b>REFERENCES</b> exemplaire(ref_e)
+) <b>ENGINE</b>=InnoDB;</pre>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Nomme tes contraintes : <code>fk_</code> pour une clé étrangère, <code>ck_</code> pour un contrôle. MySQL affiche ce nom dans le message d'erreur, et tu trouves tout de suite la règle qui a refusé.</p></div>
+
+<h2 id="index">Étape 4 : ajouter les index utiles<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
+<p>MySQL crée déjà un index pour chaque clé primaire, chaque <code>UNIQUE</code> et chaque clé étrangère. Ajoute seulement ceux qui aident une recherche fréquente.</p>
+<pre class="code" tabindex="0"><b>CREATE</b> <b>INDEX</b> idx_livre_titre <b>ON</b> livre(titre_l);
+<b>CREATE</b> <b>INDEX</b> idx_emprunt_date <b>ON</b> emprunt(date_em);
+<b>SHOW</b> <b>INDEX</b> <b>FROM</b> livre;</pre>
+
+<h2 id="donnees">Étape 5 : insérer, dans le même ordre<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
+<pre class="code" tabindex="0"><b>INSERT INTO</b> pays (nom_p) <b>VALUES</b> (<i class="s">'Suisse'</i>), (<i class="s">'France'</i>);
+<b>INSERT INTO</b> type_livre (libelle_t) <b>VALUES</b> (<i class="s">'Roman'</i>), (<i class="s">'Poésie'</i>), (<i class="s">'Récit'</i>);
+<b>INSERT INTO</b> edition (nom_ed) <b>VALUES</b> (<i class="s">'Éditions du Lac'</i>), (<i class="s">'Éditions du Pont'</i>);
+<b>INSERT INTO</b> inscrit (nom_i, prenom_i, email_i) <b>VALUES</b>
+  (<i class="s">'Rochat'</i>, <i class="s">'Lina'</i>, <i class="s">'l.rochat@example.ch'</i>), (<i class="s">'Meier'</i>, <i class="s">'Jonas'</i>, <i class="s">'j.meier@example.ch'</i>);
+<b>INSERT INTO</b> auteur (nom_a, prenom_a, date_naissance_a, id_p) <b>VALUES</b>
+  (<i class="s">'Hugo'</i>, <i class="s">'Victor'</i>, <i class="s">'1802-02-26'</i>, 2), (<i class="s">'Rimbaud'</i>, <i class="s">'Arthur'</i>, <i class="s">'1854-10-20'</i>, 2),
+  (<i class="s">'Ramuz'</i>, <i class="s">'Charles Ferdinand'</i>, <i class="s">'1878-09-24'</i>, 1);
+<b>INSERT INTO</b> livre (titre_l, annee_l, id_t) <b>VALUES</b>
+  (<i class="s">'Les Misérables'</i>, 1862, 1), (<i class="s">'Une saison en enfer'</i>, 1873, 2), (<i class="s">'Derborence'</i>, 1934, 1);
+<b>INSERT INTO</b> rediger <b>VALUES</b> (1, 1), (2, 2), (3, 3);
+<b>INSERT INTO</b> exemplaire <b>VALUES</b> (<i class="s">'MIS-01'</i>, 1, 1), (<i class="s">'MIS-02'</i>, 1, 2), (<i class="s">'SAI-01'</i>, 2, 2), (<i class="s">'DER-01'</i>, 3, 1);
+<b>INSERT INTO</b> emprunt (date_em, delais_em, id_i, ref_e) <b>VALUES</b>
+  (<i class="s">'2027-03-01'</i>, 21, 1, <i class="s">'MIS-01'</i>), (<i class="s">'2027-03-08'</i>, 42, 2, <i class="s">'DER-01'</i>);</pre>
+
+<h2 id="verifier">Étape 6 : vérifier que le MPD respecte le MCD<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span><span class="ec" title="Mettre en œuvre la sécurité dans la base">EC 2.5</span></h2>
+<pre class="code" tabindex="0"><i class="c">-- Une question du client traverse tout le modèle</i>
+<b>SELECT</b> i.nom_i, l.titre_l, a.nom_a, pa.nom_p, em.date_em,
+       DATE_ADD(em.date_em, INTERVAL em.delais_em DAY) <b>AS</b> retour_prevu
+<b>FROM</b> emprunt em
+<b>JOIN</b> inscrit i     <b>ON</b> i.id_i  = em.id_i
+<b>JOIN</b> exemplaire ex <b>ON</b> ex.ref_e = em.ref_e
+<b>JOIN</b> livre l       <b>ON</b> l.id_l  = ex.id_l
+<b>LEFT</b> <b>JOIN</b> rediger r <b>ON</b> r.id_l = l.id_l     <i class="c"> -- LEFT : une œuvre anonyme reste visible</i>
+<b>LEFT</b> <b>JOIN</b> auteur a  <b>ON</b> a.id_a = r.id_a
+<b>LEFT</b> <b>JOIN</b> pays pa   <b>ON</b> pa.id_p = a.id_p;</pre>
+<div class="tw"><table><tr><th>nom_i</th><th>titre_l</th><th>nom_a</th><th>nom_p</th><th>date_em</th><th>retour_prevu</th></tr>
+<tr><td>Rochat</td><td>Les Misérables</td><td>Hugo</td><td>France</td><td>2027-03-01</td><td>2027-03-22</td></tr>
+<tr><td>Meier</td><td>Derborence</td><td>Ramuz</td><td>Suisse</td><td>2027-03-08</td><td>2027-04-19</td></tr></table></div>
+<p>Vérifie aussi que chaque règle de gestion <strong>refuse</strong> ce qu'elle doit refuser :</p>
+<div class="tw"><table><tr><th>Règle</th><th>Essai</th><th>Réponse de MySQL</th></tr>
+<tr><td>RG2 Un pays connu</td><td>Auteur avec <code>id_p = 99</code></td><td>Erreur 1452, <code>fk_auteur_pays</code></td></tr>
+<tr><td>RG5 Un exemplaire réel</td><td>Emprunter « XXX-99 »</td><td>Erreur 1452, <code>fk_emprunt_exemplaire</code></td></tr>
+<tr><td>Délai de 1 à 60 jours</td><td><code>delais_em = 90</code></td><td>Erreur 3819, <code>ck_emprunt_delai</code></td></tr>
+<tr><td>E-mail unique</td><td>Deux inscrits avec la même adresse</td><td>Erreur 1062</td></tr></table></div>
+<p>Dans MySQL Workbench, <em>Database &gt; Reverse Engineer</em> dessine le schéma à partir de ta base. Compare-le avec ton MCD : c'est une excellente preuve pour P2. <a href="grande_bibliotheque_mysql.sql" download>Télécharge le script complet</a>.</p>
+
+<h2 id="evoluer">Étape 7 : faire évoluer la structure<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span><span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
+<p>Une base vit. Quand le client change d'avis, on modifie la table sans perdre les données.</p>
+<pre class="code" tabindex="0"><b>ALTER</b> <b>TABLE</b> exemplaire <b>ADD</b> COLUMN etat ENUM(<i class="s">'Neuf'</i>,<i class="s">'Bon'</i>,<i class="s">'Usé'</i>) <b>NOT</b> <b>NULL</b> <b>DEFAULT</b> <i class="s">'Bon'</i>;
+<b>ALTER</b> <b>TABLE</b> edition    MODIFY COLUMN nom_ed VARCHAR(80) <b>NOT</b> <b>NULL</b>;
+<b>ALTER</b> <b>TABLE</b> inscrit    <b>ADD</b> COLUMN mobile VARCHAR(15) <b>NULL</b> AFTER tel_i;
+<b>ALTER</b> <b>TABLE</b> inscrit    RENAME COLUMN mobile <b>TO</b> tel_portable_i;
+<b>ALTER</b> <b>TABLE</b> inscrit    <b>DROP</b> COLUMN tel_portable_i;
+<b>ALTER</b> <b>TABLE</b> emprunt    <b>ADD</b> COLUMN date_retour DATE <b>NULL</b>,
+                       <b>ADD</b> <b>CONSTRAINT</b> ck_emprunt_retour <b>CHECK</b> (date_retour <b>IS</b> <b>NULL</b> <b>OR</b> date_retour &gt;= date_em);
+DESCRIBE emprunt;</pre>
+<h3>Raccourcir une colonne sans perdre de données</h3>
+<p>Dans la base <a href="gescom_mysql.sql" download>GESCOM</a>, on veut limiter la désignation des articles à 25 caractères. MySQL refuse si une valeur est plus longue. On travaille sur une copie :</p>
+<pre class="code" tabindex="0"><b>USE</b> gescom;
+<b>CREATE</b> <b>TABLE</b> article2 <b>AS</b> <b>SELECT</b> * <b>FROM</b> article;                    <i class="c"> -- 1. copie de travail</i>
+<b>SELECT</b> NOART, DESART, CHAR_LENGTH(DESART) <b>AS</b> longueur
+<b>FROM</b> article2 <b>WHERE</b> CHAR_LENGTH(DESART) &gt; 25;                      <i class="c"> -- 2. qui dépasse ?</i>
+<b>UPDATE</b> article2 <b>SET</b> DESART = <b>LEFT</b>(DESART, 25)
+<b>WHERE</b> CHAR_LENGTH(DESART) &gt; 25;                                    <i class="c"> -- 3. couper</i>
+<b>ALTER</b> <b>TABLE</b> article2 MODIFY COLUMN DESART VARCHAR(25);             <i class="c"> -- 4. changer le type</i>
+<b>SELECT</b> COUNT(*) <b>FROM</b> article2;                                     <i class="c"> -- 5. rien n'est perdu</i>
+<b>DROP</b> <b>TABLE</b> article2;                                               <i class="c"> -- 6. nettoyer</i></pre>
+<div class="warn"><strong class="boxlab">Attention</strong><p><code>CREATE TABLE … AS SELECT</code> copie les données, mais <strong>pas</strong> la clé primaire, ni les clés étrangères, ni les index. Une table de travail n'est donc pas une sauvegarde complète.</p></div>
+<h3>Vider ou supprimer</h3>
+<div class="tw"><table><tr><th>Commande</th><th>Effet</th><th>Annulable ?</th></tr>
+<tr><td><code>DELETE FROM t WHERE …</code></td><td>Supprime des lignes choisies</td><td>Oui, dans une transaction</td></tr>
+<tr><td><code>TRUNCATE TABLE t</code></td><td>Vide la table et remet le compteur à 1</td><td>Non</td></tr>
+<tr><td><code>DROP TABLE t</code></td><td>Supprime la table et sa structure</td><td>Non</td></tr></table></div>
+<p><code>TRUNCATE</code> et <code>DROP</code> sont refusés si une autre table désigne celle-ci par une clé étrangère.</p>
+
+<h2 id="exos">Exercices</h2>
+<div class="exo-item"><label for="e1"><span class="crit p">P2</span> Fais le tableau de l'étape 1 (colonne, dictionnaire, type, obligatoire, règle) pour les véhicules et les ventes d'AutoLux.</label><textarea id="e1" data-q="e1" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P2</span> Range les tables de ton AutoLux par niveau de création.</label><textarea id="e2" data-q="e2" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit p">P2</span> Écris le script complet d'AutoLux. Exécute-le deux fois de suite : la deuxième exécution doit aussi réussir.</label><textarea id="e3" data-q="e3" style="min-height:190px"></textarea></div>
+<div class="exo-item"><label for="e4"><span class="crit m">M2</span> Écris quatre essais que ta base doit refuser. Note le numéro d'erreur et le nom de la contrainte.</label><textarea id="e4" data-q="e4" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e5"><span class="crit p">P2</span> La bibliothèque veut enregistrer la langue de chaque livre. Écris les commandes, sans recréer la base.</label><textarea id="e5" data-q="e5" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e6"><span class="crit d">D2</span> Compare le MPD obtenu avec ton MCD de départ. Quelles règles de gestion ne sont protégées par aucune contrainte ? Que proposes-tu ?</label><textarea id="e6" data-q="e6" style="min-height:130px"></textarea></div>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/mysql/mysql-data-types/" lang="en">MySQL Data Types</a><br><a href="https://www.geeksforgeeks.org/sql/sql-constraints/" lang="en">SQL Constraints</a><br><a href="https://www.geeksforgeeks.org/sql/sql-alter-add-drop-modify/" lang="en">SQL ALTER TABLE</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/mysql-data-types" lang="en">MySQL Data Types</a><br><a href="https://www.tpointtech.com/mysql-alter-table" lang="en">MySQL ALTER Table</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_datatypes.asp" lang="en">MySQL Data Types</a><br><a href="https://www.w3schools.com/mysql/mysql_alter.asp" lang="en">MySQL ALTER TABLE</a><br><a href="https://www.w3schools.com/mysql/mysql_create_index.asp" lang="en">MySQL CREATE INDEX</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

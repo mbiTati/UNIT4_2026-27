@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passer au MLD et normaliser, pas à pas | Unit 4</title>
+<meta name="description" content="Quatre cas de cardinalités, une méthode, puis un tableau en désordre amené jusqu&#x27;à la troisième forme normale.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+</style>
+</head>
+<body style="--accent:#5EEAD4" data-page="MLD">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO1 · Application guidée · Semaine S16</div><h1>Passer au MLD et normaliser, pas à pas</h1><p>Quatre cas de cardinalités, une méthode, puis un tableau en désordre amené jusqu'à la troisième forme normale.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#lire">Comment écrire un MLD</a><a href="#casun">Les quatre cas</a><a href="#biblio">Application : la grande bibliothèque</a><a href="#normaliser">Normaliser : la vidéothèque</a><a href="#autres">Après la 3FN</a><a href="#exos">Exercices</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="lire">Comment écrire un MLD<span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<pre class="code" tabindex="0">PILOTE (num_pilote, nom, prenom, num_ecurie#)
+        PK : num_pilote          FK : num_ecurie# désigne ECURIE</pre>
+<p>Le nom de la table, puis ses colonnes. La <strong>clé primaire</strong> (PK) est écrite en premier. Chaque <strong>clé étrangère</strong> (FK) est suivie d'un #.</p>
+
+<h2 id="casun">Les quatre cas<span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<p>Regarde seulement le <strong>maximum</strong> de chaque côté. Il décide de la règle.</p>
+<h3>Cas 1 : 1,1 d'un côté, n de l'autre</h3>
+<p>Un pilote appartient à une seule écurie. Une écurie a plusieurs pilotes. La clé d'ECURIE descend chez PILOTE, du côté du 1,1.</p>
+<pre class="code" tabindex="0">ECURIE (num_ecurie, nom_ecurie)
+PILOTE (num_pilote, nom, prenom, num_ecurie#)</pre>
+<p>Pourquoi pas l'inverse ? Il faudrait écrire une liste de pilotes dans une seule case d'ECURIE : la 1FN l'interdit.</p>
+<h3>Cas 2 : n des deux côtés</h3>
+<p>Un pilote participe à plusieurs grands prix, et un grand prix reçoit plusieurs pilotes. L'association devient une table. Sa clé primaire réunit les deux clés.</p>
+<pre class="code" tabindex="0">GRAND_PRIX (num_gp, nom_gp, date_gp)
+RESULTAT   (num_pilote#, num_gp#, place)          PK : num_pilote + num_gp</pre>
+<h3>Cas 3 : 1,1 face à 0,1</h3>
+<p>Un projet a au plus un interlocuteur ; un interlocuteur suit exactement un projet. Le <strong>1,1 l'emporte</strong> : il reçoit la clé étrangère, avec une contrainte d'unicité.</p>
+<pre class="code" tabindex="0">PROJET        (num_projet, nom_projet, date_debut)
+INTERLOCUTEUR (num_interlocuteur, civilite, nom, prenom, num_projet#)     UNIQUE : num_projet</pre>
+<h3>Cas 4 : 0,1 d'un côté, n de l'autre</h3>
+<p>Un casier est attribué à zéro ou un employé. La clé descend du côté 0,1, mais elle peut rester vide.</p>
+<pre class="code" tabindex="0">CASIER (num_casier, taille, num_employe#)          num_employe# peut être NULL</pre>
+<h3>Et les cas particuliers ?</h3>
+<div class="tw"><table><tr><th>Dans le MCD</th><th>Dans le MLD</th></tr>
+<tr><td>Réflexive 0,1 – 0,n (responsable)</td><td><code>EMPLOYE (id_employe, nom, id_responsable#)</code>, qui désigne la même table</td></tr>
+<tr><td>Réflexive n,n (parent)</td><td><code>PARENTE (id_parent#, id_enfant#)</code></td></tr>
+<tr><td>Entité faible</td><td><code>ATELIER (nom_usine#, num_atelier, nb_machines)</code> avec PK : nom_usine + num_atelier</td></tr>
+<tr><td>Ternaire avec CIF</td><td><code>COURS (num_salle#, date_heure, code_classe#, matiere)</code> avec PK : num_salle + date_heure</td></tr>
+<tr><td>Attribut multivalué</td><td>Une table à part : <code>TELEPHONE (id_client#, numero)</code></td></tr></table></div>
+
+<h2 id="biblio">Application : la grande bibliothèque<span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<p>Reprends le <a href="LO1_MCD_Pas_A_Pas.html#dessin">MCD de la leçon précédente</a>. Avance toujours dans le même ordre.</p>
+<ol><li><strong>Une table par entité.</strong> PAYS, AUTEUR, LIVRE, TYPE_LIVRE, EDITION, EXEMPLAIRE, INSCRIT, EMPRUNT.</li>
+<li><strong>Traite chaque association, une par une.</strong></li></ol>
+<div class="tw"><table><tr><th>Association</th><th>Maximum</th><th>Cas</th><th>Effet</th></tr>
+<tr><td>AUTEUR 1,1 – ÊTRE NÉ – 0,n PAYS</td><td>1 et n</td><td>1</td><td><code>id_p#</code> dans AUTEUR</td></tr>
+<tr><td>AUTEUR 0,n – RÉDIGER – 0,n LIVRE</td><td>n et n</td><td>2</td><td>Nouvelle table REDIGER</td></tr>
+<tr><td>LIVRE 1,1 – CLASSER – 0,n TYPE_LIVRE</td><td>1 et n</td><td>1</td><td><code>id_t#</code> dans LIVRE</td></tr>
+<tr><td>EXEMPLAIRE 1,1 – PARAÎTRE – 0,n EDITION</td><td>1 et n</td><td>1</td><td><code>id_ed#</code> dans EXEMPLAIRE</td></tr>
+<tr><td>EXEMPLAIRE 1,1 – POSSÉDER – 0,n LIVRE</td><td>1 et n</td><td>1</td><td><code>id_l#</code> dans EXEMPLAIRE</td></tr>
+<tr><td>EMPRUNT 1,1 – PORTER – 0,n EXEMPLAIRE</td><td>1 et n</td><td>1</td><td><code>ref_e#</code> dans EMPRUNT</td></tr>
+<tr><td>EMPRUNT 1,1 – FAIRE – 0,n INSCRIT</td><td>1 et n</td><td>1</td><td><code>id_i#</code> dans EMPRUNT</td></tr></table></div>
+<pre class="code" tabindex="0">PAYS       (id_p, nom_p)
+AUTEUR     (id_a, nom_a, prenom_a, date_naissance_a, id_p#)
+TYPE_LIVRE (id_t, libelle_t)
+EDITION    (id_ed, nom_ed)
+LIVRE      (id_l, titre_l, annee_l, resume_l, id_t#)
+REDIGER    (id_a#, id_l#)                                       PK : id_a + id_l
+EXEMPLAIRE (ref_e, id_l#, id_ed#)
+INSCRIT    (id_i, nom_i, prenom_i, rue_i, cp_i, ville_i, email_i, tel_i)
+EMPRUNT    (id_em, date_em, delais_em, id_i#, ref_e#)</pre>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Compte pour vérifier : huit entités et une association n,n donnent <strong>neuf tables</strong>. Six associations avec un 1,1 donnent <strong>six clés étrangères</strong>, plus les deux de REDIGER.</p></div>
+<div class="exo-item"><label for="p1"><span class="crit p">P1</span> À toi : reprends ton MCD d'AutoLux. Fais le tableau « association, maximum, cas, effet », puis écris le MLD complet.</label><textarea id="p1" data-q="p1" style="min-height:160px"></textarea></div>
+
+<h2 id="normaliser">Normaliser : la vidéothèque<span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<p>Une vidéothèque note tout dans un seul tableau.</p>
+<div class="tw"><table><tr><th>nom_complet</th><th>adresse</th><th>films_loues</th><th>titre</th></tr>
+<tr><td>Jeanne Roux</td><td>4 rue du Lac</td><td>Pirates des mers, Le Dernier Titan</td><td>Mme</td></tr>
+<tr><td>Robert Phil</td><td>12 rue des Alpes</td><td>Oublie Sarah, Père et fille</td><td>M.</td></tr>
+<tr><td>Robert Phil</td><td>8 avenue du Parc</td><td>Le Dernier Titan</td><td>M.</td></tr></table></div>
+<h3>Étape 1 : la première forme normale</h3>
+<p><strong>Question à poser : une case contient-elle plusieurs valeurs ?</strong> Oui, <code>films_loues</code>. On écrit une ligne par film.</p>
+<div class="tw"><table><tr><th>nom_complet</th><th>adresse</th><th>film_loue</th><th>titre</th></tr>
+<tr><td>Jeanne Roux</td><td>4 rue du Lac</td><td>Pirates des mers</td><td>Mme</td></tr><tr><td>Jeanne Roux</td><td>4 rue du Lac</td><td>Le Dernier Titan</td><td>Mme</td></tr>
+<tr><td>Robert Phil</td><td>12 rue des Alpes</td><td>Oublie Sarah</td><td>M.</td></tr><tr><td>Robert Phil</td><td>12 rue des Alpes</td><td>Père et fille</td><td>M.</td></tr>
+<tr><td>Robert Phil</td><td>8 avenue du Parc</td><td>Le Dernier Titan</td><td>M.</td></tr></table></div>
+<p>Il y a deux « Robert Phil » à deux adresses : le nom n'identifie personne. On a besoin d'un identifiant, <code>id_membre</code>.</p>
+<h3>Étape 2 : la deuxième forme normale</h3>
+<p><strong>Question : la clé a-t-elle plusieurs colonnes, et une donnée dépend-elle d'une seule ?</strong> La clé est <code>(id_membre, film_loue)</code>. L'adresse ne dépend que de <code>id_membre</code> : c'est une dépendance <strong>partielle</strong>. On sépare.</p>
+<pre class="code" tabindex="0">MEMBRE   (id_membre, nom_complet, adresse, titre)
+LOCATION (id_membre#, film_loue)                       PK : id_membre + film_loue</pre>
+<h3>Étape 3 : la troisième forme normale</h3>
+<p><strong>Question : une donnée dépend-elle d'une colonne qui n'est pas la clé ?</strong> La civilité forme une petite liste (M., Mme) que l'on répète et que l'on pourrait changer partout à la fois. Son libellé dépend d'un code, pas du membre. On la sort dans une table. Le film mérite aussi son identifiant.</p>
+<pre class="code" tabindex="0">CIVILITE (id_civilite, libelle)
+MEMBRE   (id_membre, nom_complet, adresse, id_civilite#)
+FILM     (id_film, titre_film)
+LOCATION (id_membre#, id_film#)                        PK : id_membre + id_film</pre>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Cherche les flèches : dépendance <strong>partielle</strong>, tu n'es pas en 2FN ; dépendance <strong>transitive</strong>, tu n'es pas en 3FN.</p></div>
+<div class="exo-item"><label for="p2"><span class="crit m">M1</span> Le modèle interdit de louer deux fois le même film. Prouve-le avec un exemple, puis corrige la table LOCATION.</label><textarea id="p2" data-q="p2" style="min-height:120px"></textarea></div>
+<div class="exo-item"><label for="p3"><span class="crit m">M1</span> À toi, étape par étape : STAGE_INSCRIPTION (no_stage, intitule, prix, no_formateur, nom_formateur, no_eleve, nom_eleve, telephones, date_inscription). La clé est (no_stage, no_eleve).</label><textarea id="p3" data-q="p3" style="min-height:170px"></textarea></div>
+
+<h2 id="autres">Après la 3FN<span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<div class="tw"><table><tr><th>Forme</th><th>Idée</th><th>En pratique</th></tr>
+<tr><td>BCNF</td><td>Toute source d'une dépendance est une clé possible</td><td>Utile si une table a plusieurs clés possibles qui se chevauchent</td></tr>
+<tr><td>4FN</td><td>Pas deux listes indépendantes dans une même table</td><td>Séparer les langues et les diplômes d'un formateur</td></tr>
+<tr><td>5FN</td><td>La table ne peut plus être découpée sans perte</td><td>Très rare</td></tr></table></div>
+<p>L'Unité 4 demande la <strong>3FN</strong>. Parfois, une équipe revient volontairement en arrière pour accélérer une lecture : c'est la <strong>dénormalisation</strong>. Elle se justifie par une mesure et se documente.</p>
+
+<h2 id="exos">Exercices</h2>
+<div class="exo-item"><label for="e1"><span class="crit p">P1</span> Donne le cas (1 à 4) et le MLD : a) un médecin a plusieurs patients, un patient a un seul médecin traitant ; b) un élève suit plusieurs cours ; c) une personne a au plus un passeport, un passeport appartient à une personne.</label><textarea id="e1" data-q="e1" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P1</span> Retrouve les trois erreurs : <code>COMMANDE (no_commande, date, produits, no_client, nom_client, total)</code>.</label><textarea id="e2" data-q="e2" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit m">M1</span> Écris le MLD de l'arbre d'employés de la leçon précédente. Comment repère-t-on le directeur général ?</label><textarea id="e3" data-q="e3" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e4"><span class="crit m">M1</span> Que faut-il écrire dans la base pour qu'une salle ne reçoive jamais deux classes au même moment ?</label><textarea id="e4" data-q="e4" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e5"><span class="crit d">D1</span> Un collègue veut stocker le nombre d'exemplaires dans LIVRE « pour aller plus vite ». Évalue : gain, risque, conditions, recommandation.</label><textarea id="e5" data-q="e5" style="min-height:130px"></textarea></div>
+<p>Dernière étape avec la même bibliothèque : <a href="LO2_MPD_Pas_A_Pas.html">écrire le MPD et le script</a>.</p>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/" lang="en">Mapping from ER Model to Relational Model</a><br><a href="https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/" lang="en">Normal Forms in DBMS</a><br><a href="https://www.geeksforgeeks.org/dbms/boyce-codd-normal-form-bcnf/" lang="en">Boyce-Codd Normal Form</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/dbms-normalization" lang="en">DBMS Normalization</a><br><a href="https://www.tpointtech.com/dbms-boyce-codd-normal-form" lang="en">Boyce Codd Normal Form</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

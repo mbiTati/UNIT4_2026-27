@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester le système face aux exigences | Unit 4</title>
+<meta name="description" content="Prouver que la base et ses écrans font ce qui a été demandé, et qu&#x27;ils résistent quand on se trompe.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+</style>
+</head>
+<body style="--accent:#F2B65A" data-page="LO3">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO3 · Semaines S24 et S25</div><h1>Tester le système face aux exigences</h1><p>Prouver que la base et ses écrans font ce qui a été demandé, et qu'ils résistent quand on se trompe.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#quoi">Que faut-il tester ?</a><a href="#donnees">Choisir les données de test</a><a href="#matrice">Relier chaque test à une exigence</a><a href="#plan">Écrire le plan de test</a><a href="#boites">Boîte noire et boîte blanche</a><a href="#fonctionnel">Tests fonctionnels, système et robustesse</a><a href="#defauts">Suivre les défauts et évaluer les tests</a><a href="#exos">Exercices</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="quoi">Que faut-il tester ?<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span></h2>
+<p>Tester, ce n'est pas montrer que « ça marche ». C'est chercher activement ce qui peut échouer. Commence par l'inventaire :</p>
+<div class="tw"><table><tr><th>Élément</th><th>Exemple pour la bibliothèque</th></tr>
+<tr><td>Structure et contraintes</td><td>Clés, <code>CHECK</code>, <code>UNIQUE</code>, <code>NOT NULL</code></td></tr>
+<tr><td>Requêtes et vues</td><td>La liste des retards est-elle exacte ?</td></tr>
+<tr><td>Formulaires</td><td>Champs, listes, masques, messages</td></tr>
+<tr><td>Navigation</td><td>Menus, aide, pop-ups, zones cliquables</td></tr>
+<tr><td>Droits</td><td>La direction voit-elle les noms ?</td></tr>
+<tr><td>Maintenance</td><td>La sauvegarde se restaure-t-elle ?</td></tr></table></div>
+
+<h2 id="donnees">Choisir les données de test<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span></h2>
+<p>On ne peut pas tout essayer. On choisit quelques valeurs qui en représentent beaucoup.</p>
+<h3>Classes d'équivalence</h3>
+<p>Regroupe les valeurs qui devraient se comporter de la même façon, puis teste une valeur par groupe. Pour <code>annee_pub</code>, permise de 1450 à 2100 : trop petite, valide, trop grande.</p>
+<h3>Valeurs limites</h3>
+<p>Les erreurs se cachent aux bords. Teste juste avant, sur la limite et juste après.</p>
+<div class="tw"><table><tr><th>Catégorie</th><th>Valeur</th><th>Attendu</th><th>Pourquoi cette valeur ?</th></tr>
+<tr><td>Normale</td><td>1934</td><td>Acceptée</td><td>Cas courant</td></tr>
+<tr><td>Limite valide</td><td>1450 et 2100</td><td>Acceptées</td><td>Vérifie que les bornes sont incluses</td></tr>
+<tr><td>Limite invalide</td><td>1449 et 2101</td><td>Refusées</td><td>Détecte un <code>&gt;</code> écrit à la place de <code>&gt;=</code></td></tr>
+<tr><td>Erronée</td><td>« abc »</td><td>Refusée</td><td>Mauvais type</td></tr>
+<tr><td>Absente</td><td>vide</td><td>Refusée</td><td>Champ obligatoire</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>N'utilise jamais de vraies données personnelles pour tester. Invente des noms et prends des adresses en <code>@example.ch</code>.</p></div>
+
+<h2 id="matrice">Relier chaque test à une exigence<span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span></h2>
+<p>La <strong>matrice de traçabilité</strong> garantit qu'aucune exigence n'est oubliée. Une ligne sans test est un trou ; un test sans exigence est peut-être inutile.</p>
+<div class="tw"><table><tr><th>Exigence</th><th>Tests</th><th>État</th></tr>
+<tr><td>EU1 Voir les prêts en retard</td><td>T01, T02</td><td>Réussis</td></tr>
+<tr><td>ES1 Retard après 21 jours</td><td>T02 (21 jours), T03 (22 jours)</td><td>T03 échoué</td></tr>
+<tr><td>RG1 Plusieurs auteurs par livre</td><td>T04</td><td>Réussi</td></tr>
+<tr><td>ES2 Réponse en moins de 2 secondes</td><td>Aucun</td><td>À écrire</td></tr></table></div>
+
+<h2 id="plan">Écrire le plan de test<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>Le <strong>plan de test</strong> se rédige avant d'exécuter quoi que ce soit. Il indique le périmètre, l'environnement (versions, navigateur, jeu de données), les responsables, le calendrier, les critères de réussite et la gestion des défauts.</p>
+<h3>La fiche de test</h3>
+<div class="tw"><table><tr><th>Champ</th><th>Exemple</th></tr>
+<tr><td>Identifiant</td><td>T07</td></tr><tr><td>Exigence</td><td>RG4 Un retour ne précède pas l'emprunt</td></tr><tr><td>Type et modèle</td><td>Validation, boîte noire</td></tr><tr><td>Conditions de départ</td><td>Prêt n° 9 non rendu, emprunté le 22.02.2027</td></tr><tr><td>Données</td><td>date_retour = 21.02.2027</td></tr><tr><td>Étapes</td><td>1. Ouvrir le prêt 9. 2. Saisir la date. 3. Enregistrer.</td></tr><tr><td>Résultat attendu</td><td>Refus et message clair, base inchangée</td></tr><tr><td>Résultat obtenu</td><td><em>À remplir pendant le test, avec capture</em></td></tr><tr><td>Verdict</td><td>Réussi ou échoué</td></tr><tr><td>Justification des données</td><td>La veille de l'emprunt est la plus proche valeur interdite</td></tr></table></div>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Écris le résultat attendu <strong>avant</strong> d'exécuter. Sinon, tu risques de trouver normal tout ce qui s'affiche.</p></div>
+
+<h2 id="boites">Boîte noire et boîte blanche<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<div class="tw"><table><tr><th></th><th>Boîte noire</th><th>Boîte blanche</th></tr>
+<tr><td>Ce qu'on connaît</td><td>Les entrées et les sorties</td><td>Le code et la structure interne</td></tr>
+<tr><td>Qui teste ?</td><td>Un utilisateur ou un testeur</td><td>Le développeur</td></tr>
+<tr><td>Techniques</td><td>Classes d'équivalence, valeurs limites</td><td>Passer par chaque branche et chaque condition</td></tr>
+<tr><td>Trouve bien</td><td>Une fonction absente ou mal comprise</td><td>Une erreur de logique, un cas jamais exécuté</td></tr></table></div>
+<p>Exemple en boîte blanche. Ce <code>CASE</code> a trois branches : il faut au moins trois jeux de données.</p>
+<pre class="code" tabindex="0"><b>CASE</b>
+  <b>WHEN</b> date_retour <b>IS</b> <b>NOT</b> <b>NULL</b>                        <b>THEN</b> <i class="s">'Rendu'</i>     <i class="c"> -- branche 1</i>
+  <b>WHEN</b> DATEDIFF(<i class="s">'2027-03-31'</i>, date_emprunt) &gt; 21      <b>THEN</b> <i class="s">'En retard'</i> <i class="c"> -- branche 2</i>
+  <b>ELSE</b> <i class="s">'En cours'</i>                                                      <i class="c"> -- branche 3</i>
+<b>END</b></pre>
+<div class="tw"><table><tr><th>date_emprunt</th><th>date_retour</th><th>Jours</th><th>Branche attendue</th></tr>
+<tr><td>2027-03-01</td><td>2027-03-10</td><td>30</td><td>1. Rendu</td></tr><tr><td>2027-03-09</td><td>NULL</td><td>22</td><td>2. En retard</td></tr><tr><td>2027-03-10</td><td>NULL</td><td>21</td><td>3. En cours</td></tr></table></div>
+
+<h2 id="fonctionnel">Tests fonctionnels, système et robustesse<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<div class="tw"><table><tr><th>Type</th><th>Question</th><th>Exemple</th></tr>
+<tr><td>Fonctionnel</td><td>La fonction fait-elle ce qui est prévu ?</td><td>Un prêt enregistré apparaît dans la liste</td></tr>
+<tr><td>Système</td><td>L'ensemble fonctionne-t-il de bout en bout ?</td><td>Inscrire, prêter, rendre, puis lire le rapport</td></tr>
+<tr><td>Validation</td><td>Les saisies fausses sont-elles refusées ?</td><td>E-mail déjà utilisé</td></tr>
+<tr><td>Permission</td><td>Chacun a-t-il seulement ses droits ?</td><td>La direction tente de lire <code>emprunteur</code></td></tr>
+<tr><td>Cohérence</td><td>Les données restent-elles liées ?</td><td>Supprimer un livre prêté</td></tr>
+<tr><td>Robustesse</td><td>Que se passe-t-il dans une situation anormale ?</td><td>Serveur coupé pendant l'enregistrement</td></tr></table></div>
+<h3>Tester l'interface</h3>
+<ul><li><strong>Menus d'aide</strong> : le lien s'ouvre, correspond à l'écran affiché et explique vraiment.</li><li><strong>Pop-ups</strong> : la suppression demande une confirmation ; « Annuler » n'efface rien ; la touche Échap ferme la fenêtre.</li><li><strong>Zones cliquables (hot-spots)</strong> : toute la zone réagit, assez grande pour un doigt, et rien d'autre ne réagit.</li><li><strong>Validations</strong> : le message désigne le champ, explique la correction, et la saisie déjà faite est conservée.</li></ul>
+<pre class="code" tabindex="0"><i class="c">-- Trois tests à exécuter dans MySQL. Le résultat attendu est un REFUS.</i>
+<b>INSERT INTO</b> livre <b>VALUES</b> (<i class="s">'9780000000199'</i>, <i class="s">'Livre du futur'</i>, 2101, <i class="s">'Roman'</i>);
+<b>INSERT INTO</b> emprunt (isbn, id_emprunteur, date_emprunt)
+<b>VALUES</b> (<i class="s">'0000000000000'</i>, 1, <i class="s">'2027-03-31'</i>);
+<b>DELETE</b> <b>FROM</b> emprunteur <b>WHERE</b> id_emprunteur = 1;</pre>
+
+<h2 id="defauts">Suivre les défauts et évaluer les tests<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<div class="tw"><table><tr><th>N°</th><th>Test</th><th>Défaut</th><th>Gravité</th><th>Correction</th><th>Nouveau test</th></tr>
+<tr><td>D01</td><td>T03</td><td>Un prêt de 22 jours n'est pas en retard : la requête utilise <code>&gt; 22</code></td><td>Haute</td><td>Remplacer par <code>&gt; 21</code></td><td>Réussi le 12.05</td></tr></table></div>
+<p>Un test échoué puis corrigé est une excellente preuve : garde les deux captures. Pour M4, évalue ensuite l'efficacité de ta campagne :</p>
+<ul><li>Quelle part des exigences est testée ? Lesquelles ne le sont pas, et pourquoi ?</li><li>Tes données couvrent-elles les cas normaux, limites et erronés ?</li><li>Quels défauts auraient pu passer inaperçus ?</li><li>Que ferais-tu avec plus de temps ou un autre testeur ?</li></ul>
+<div class="tw"><table><tr><th>Justification faible</th><th>Justification solide</th></tr>
+<tr><td>« J'ai pris 21 jours pour tester. »</td><td>« 21 et 22 jours entourent la limite de l'exigence ES1. Si le code contenait <code>&gt;=</code>, le cas à 21 jours l'aurait révélé. »</td></tr></table></div>
+
+<div class="note"><strong class="boxlab">À retenir</strong><p>Tests structurels, fonctionnels, de performance et de déclencheurs, avec cinq modèles SQL et la mission GESCOM : <a href="LO3_Tests_Base_De_Donnees.html">tester une base de données, pas à pas</a>.</p></div>
+<h2 id="exos">Exercices</h2>
+<div class="exo-item"><label for="e1"><span class="crit p">P4</span> Un code promo doit contenir de 6 à 10 caractères. Donne les classes d'équivalence et les valeurs limites, avec le résultat attendu.</label><textarea id="e1" data-q="e1" style="min-height:90px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P4</span> Rédige trois fiches de test complètes pour la bibliothèque : une fonctionnelle, une de permission, une de robustesse.</label><textarea id="e2" data-q="e2" style="min-height:190px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit p">P4</span> Exécute les trois requêtes de refus dans MySQL. Note le message exact et la contrainte qui a protégé la base.</label><textarea id="e3" data-q="e3" style="min-height:90px"></textarea></div>
+<div class="exo-item"><label for="e4"><span class="crit m">M4</span> Complète ces données et justifie-les : on teste l'âge minimum de 16 ans avec 10, 30 et 50 ans. Que manque-t-il ?</label><textarea id="e4" data-q="e4" style="min-height:120px"></textarea></div>
+<div class="exo-item"><label for="e5"><span class="crit m">M4</span> Une équipe annonce : « 40 tests, 40 réussis ». Ces tests sont-ils efficaces ? Quelles questions poses-tu ?</label><textarea id="e5" data-q="e5" style="min-height:150px"></textarea></div>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Échange ton plan de test avec un autre groupe : il exécute tes tests sur ta base et note les résultats. Tu corriges, puis vous recommencez. Conserve les captures avant et après.</p></div>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/software-testing/test-plan-software-testing/" lang="en">Test Plan</a><br><a href="https://www.geeksforgeeks.org/software-testing/test-case/" lang="en">How to Write Test Cases</a><br><a href="https://www.geeksforgeeks.org/software-testing/differences-between-black-box-testing-vs-white-box-testing/" lang="en">Black Box vs White Box Testing</a><br><a href="https://www.geeksforgeeks.org/software-testing/software-testing-boundary-value-analysis/" lang="en">Boundary Value Analysis</a><br><a href="https://www.geeksforgeeks.org/software-testing/software-testing-functional-testing/" lang="en">Functional Testing</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/test-plan" lang="en">Test Plan</a><br><a href="https://www.tpointtech.com/testing-documentation" lang="en">Testing Documentation</a><br><a href="https://www.tpointtech.com/boundary-value-analysis-vs-equivalence-partitioning" lang="en">Boundary value vs Equivalence partitioning</a><br><a href="https://www.tpointtech.com/white-box-testing-in-software-engineering" lang="en">White Box Testing</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/htmlcss/htmlcss_forms_validation.asp" lang="en">Forms and Validation</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

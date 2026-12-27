@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer son environnement de travail | Unit 4</title>
+<meta name="description" content="Pour LO1 et le labo SQL, un navigateur suffit. À partir de S18, il te faut un serveur MySQL et un logiciel pour lui parler.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+</style>
+</head>
+<body style="--accent:#C4CFE0" data-page="Installation">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">Ressources · À faire avant S18</div><h1>Installer son environnement de travail</h1><p>Pour LO1 et le labo SQL, un navigateur suffit. À partir de S18, il te faut un serveur MySQL et un logiciel pour lui parler.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#quoi">De quoi as-tu besoin ?</a><a href="#choisir">Choisir une seule solution</a><a href="#etapes">Vérifier en cinq étapes</a><a href="#php">Vérifier PHP, pour l'application web</a><a href="#terminal">Le terminal, seulement pour la sauvegarde</a><a href="#pannes">Pannes fréquentes</a></nav>
+<main>
+<h2 id="quoi">De quoi as-tu besoin ?<span class="ec" title="Choisir le SGBD et la plateforme">EC 2.1</span><span class="ec" title="Examiner les options de développement logiciel">EC 2.2</span></h2>
+<div class="tw"><table><tr><th>Quand</th><th>Outil</th><th>Pour quoi faire</th></tr>
+<tr><td>S15 à S17</td><td>Un navigateur et <a href="https://app.diagrams.net/">draw.io</a></td><td>Lire les cours, dessiner MCD et maquettes</td></tr>
+<tr><td>Dès S18</td><td>Un serveur MySQL : WAMP, XAMPP ou MySQL seul</td><td>Créer et interroger les bases</td></tr>
+<tr><td>Dès S18</td><td><a href="https://www.heidisql.com/download.php">HeidiSQL</a> ou MySQL Workbench</td><td>Écrire le SQL, voir les tables</td></tr>
+<tr><td>S19 et S22</td><td>PHP (déjà dans WAMP et XAMPP)</td><td>Seulement si tu choisis la voie avec code</td></tr></table></div>
+
+<h2 id="choisir">Choisir une seule solution</h2>
+<div class="tw"><table><tr><th>Solution</th><th>Contient</th><th>À savoir</th></tr>
+<tr><td>WAMP (Windows)</td><td>MySQL, MariaDB, PHP, phpMyAdmin</td><td>Choisis MySQL comme SGBD par défaut. Solution conseillée sous Windows.</td></tr>
+<tr><td>XAMPP</td><td>MariaDB, PHP, phpMyAdmin</td><td>Le bouton « MySQL » lance en réalité MariaDB : quelques commandes diffèrent.</td></tr>
+<tr><td><a href="https://dev.mysql.com/downloads/mysql/8.4.html">MySQL 8.4 LTS</a> seul</td><td>Le serveur MySQL</td><td>Ajoute HeidiSQL ou Workbench. Pas de PHP.</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>N'installe pas deux serveurs : ils se disputent le port 3306. Si c'est déjà fait, arrête l'un des deux.</p></div>
+
+<h2 id="etapes">Vérifier en cinq étapes<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
+<ol><li>Démarre le serveur. Dans WAMP, l'icône devient verte.</li><li>Ouvre HeidiSQL et crée une session : hôte <code>127.0.0.1</code>, utilisateur <code>root</code>, port <code>3306</code>. Le mot de passe est vide par défaut dans WAMP et XAMPP.</li><li>Télécharge <a href="bibliotheque_mysql.sql" download>le script de la bibliothèque</a>, ouvre-le et exécute-le.</li><li>Lance <code>SELECT VERSION();</code> et note le résultat.</li><li>Lance la requête de contrôle ci-dessous : tu dois obtenir 12.</li></ol>
+<pre class="code" tabindex="0"><b>SELECT</b> COUNT(*) <b>FROM</b> bibliotheque.emprunt;</pre>
+<p>Ce réglage convient à ton ordinateur d'exercice, jamais à un vrai serveur : <code>root</code> sans mot de passe est une porte ouverte.</p>
+
+<h2 id="php">Vérifier PHP, pour l'application web<span class="ec" title="Examiner les options de développement logiciel">EC 2.2</span></h2>
+<p>WAMP et XAMPP contiennent déjà PHP 8. Ouvre l'invite de commandes dans le dossier de PHP, puis demande la version :</p>
+<pre class="code" tabindex="0">cd C:\wamp64\bin\php
+dir                      (repère le dossier php8…, puis entre dedans avec cd)
+php -v
+php -m                   (pdo_mysql doit être dans la liste)</pre>
+<p>Avec XAMPP, le dossier est <code>C:\xampp\php</code>. Pour lancer <code>php</code> depuis n'importe quel dossier, ajoute ce chemin à la variable <code>Path</code> de Windows, puis ouvre une nouvelle fenêtre. Tu es prêt pour l'<a href="LO2_Application_PHP_GESCOM.html">application GESCOM</a>.</p>
+
+<h2 id="terminal">Le terminal, seulement pour la sauvegarde<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
+<p>Tu n'as pas besoin de travailler sur écran noir. Il sert en S23, pour <code>mysqldump</code>. Si Windows répond que la commande est inconnue, place-toi d'abord dans le dossier <code>bin</code> de MySQL :</p>
+<pre class="code" tabindex="0">cd C:\wamp64\bin\mysql\mysql8.4.0\bin
+mysqldump -u root bibliotheque &gt; "%USERPROFILE%\Documents\biblio.sql"</pre>
+<p>Adapte le numéro de version à ton dossier. Avec XAMPP, c'est <code>C:\xampp\mysql\bin</code>. Si ton compte a un mot de passe, ajoute <code>-p</code>.</p>
+
+<h2 id="pannes">Pannes fréquentes</h2>
+<div class="tw"><table><tr><th>Message</th><th>Cause probable</th><th>Solution</th></tr>
+<tr><td>Can't connect to MySQL server</td><td>Serveur arrêté ou mauvais port</td><td>Démarrer le serveur, vérifier 3306, ou 3307 et 3308 avec WAMP</td></tr>
+<tr><td>Access denied for user 'root'</td><td>Mauvais mot de passe</td><td>Essayer vide, sinon celui choisi à l'installation</td></tr>
+<tr><td>Port 3306 already in use</td><td>Deux serveurs actifs</td><td>Arrêter l'autre service dans Windows</td></tr>
+<tr><td>Unknown collation utf8mb4_0900_ai_ci</td><td>Fichier créé avec MySQL 8, importé dans MariaDB</td><td>Remplacer par <code>utf8mb4_unicode_ci</code> dans le fichier</td></tr>
+<tr><td>FUNCTION REGEXP_LIKE does not exist</td><td>Tu es sur MariaDB</td><td>Écrire <code>telephone REGEXP '^0[0-9]{9}$'</code></td></tr>
+<tr><td>Erreur sur SET DEFAULT ROLE … TO</td><td>Tu es sur MariaDB</td><td>Écrire <code>SET DEFAULT ROLE r_biblio FOR 'claire'@'localhost'</code></td></tr></table></div>
+<p>Rien ne marche ? Le <a href="LO2_Labo_SQL.html">Labo SQL</a> fonctionne sans installation : tu ne prends pas de retard sur les requêtes.</p>
+
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

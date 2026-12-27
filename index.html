@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 · Database Design &amp; Development — Présentation</title>
+<meta name="description" content="Unité 4 Database Design &amp; Development — École Schulz Genève, cohorte BI1. Cours, exercices, labo SQL et projet fil rouge.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0F766E;
+  --teal-bright: #5EEAD4;
+  --teal-dark: #0D5E57;
+  --navy: #16294D;
+  --navy-light: #1E3A5F;
+  --border: #E7E9EE;
+  --muted: #64707E;
+  --ink: #12161C;
+  --page: #F1F5F4;
+  --white: #FFFFFF;
+  --gold: #F59E0B;
+  --success: #2E7D32;
+  --warning: #B26A00;
+  --error: #C62828;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   BARRE DE PROGRESSION DE LECTURE
+   ============================================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--teal), var(--teal-bright));
+  z-index: 2000;
+  transition: width .1s linear;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(22,41,77,.94);
+  padding: 6px 10px;
+  border-radius: 4px;
+  display: flex;
+  gap: 2px;
+  z-index: 1000;
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
+  max-width: calc(100vw - 40px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  padding: 8px 16px;
+  color: #B9C2CE;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  border-radius: 3px;
+  transition: background .2s, color .2s;
+  white-space: nowrap;
+}
+.nav a:hover { color: #fff; }
+.nav a.active { background: var(--teal); color: #fff; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .22;
+}
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(15,118,110,.35), transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(94,234,212,.15), transparent 55%);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  text-align: left;
+  color: #fff;
+  padding: 100px 40px 60px;
+  max-width: 900px;
+  width: 100%;
+}
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.hero-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  color: #fff;
+  border: 1px solid rgba(94,234,212,.4);
+}
+.hero-brand-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #B9C2CE;
+  line-height: 1.5;
+}
+.hero-brand-text strong {
+  color: #fff;
+  font-weight: 500;
+  display: block;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(48px, 9vw, 92px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+.hero h2 {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(18px, 2.4vw, 24px);
+  color: #C4CFE0;
+  margin-bottom: 32px;
+  max-width: 640px;
+  line-height: 1.5;
+}
+.hero h2 strong { color: var(--teal-bright); font-weight: 500; }
+.hero-meta {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  max-width: 700px;
+}
+.hero-meta-item {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8FA2BF;
+}
+.hero-meta-item strong {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--teal-bright);
+  margin-top: 6px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section { padding: 88px 40px; }
+.section-white { background: var(--white); }
+.section-alt { background: var(--page); }
+.section-inner { max-width: 1080px; margin: 0 auto; }
+.section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+.section h2 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  margin-bottom: 20px;
+  max-width: 760px;
+}
+.section-intro {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+}
+.section-intro strong { color: var(--ink); font-weight: 500; }
+
+/* ============================================================
+   OBJECTIF
+   ============================================================ */
+.objectif-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.objectif-text p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+.objectif-text p:last-child { margin-bottom: 0; }
+.objectif-text strong { color: var(--ink); font-weight: 500; }
+.objectif-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  filter: grayscale(15%);
+}
+
+/* ============================================================
+   LO — SYNTHÈSE + DÉTAIL
+   ============================================================ */
+.lo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 64px;
+}
+.lo-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  padding: 20px 18px;
+  border-radius: 3px;
+}
+.lo-card .lo-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.lo-card p {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.lo-detail {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 28px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+.lo-detail:last-child { border-bottom: 1px solid var(--border); }
+.lo-detail-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 48px;
+  color: var(--teal);
+  line-height: 1;
+}
+.lo-detail h3 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.lo-detail .lo-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+.lo-detail p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 14px;
+  max-width: 720px;
+}
+.lo-detail ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  max-width: 720px;
+}
+.lo-detail li {
+  font-size: 14px;
+  color: var(--ink);
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.6;
+}
+.lo-detail li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+}
+
+/* ============================================================
+   CRITÈRES D'ÉVALUATION
+   ============================================================ */
+.crit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+.crit-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+}
+.crit-block h3 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--navy);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.crit-list { display: grid; gap: 10px; }
+.crit-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 12px 14px;
+  border-radius: 3px;
+  border-left: 3px solid;
+}
+.crit-item.pass  { background: rgba(15,118,110,.05); border-color: var(--teal); }
+.crit-item.merit { background: rgba(245,158,11,.06); border-color: var(--gold); }
+.crit-item.dist  { background: rgba(22,41,77,.05);  border-color: var(--navy); }
+.crit-code {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+.crit-item.pass .crit-code  { color: var(--teal-dark); }
+.crit-item.merit .crit-code { color: var(--warning); }
+.crit-item.dist .crit-code  { color: var(--navy); }
+.crit-text {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PROJET
+   ============================================================ */
+.projet-header {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  background: var(--navy);
+}
+.projet-header img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .32;
+}
+.projet-header-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(22,41,77,.95) 30%, transparent 80%);
+}
+.projet-header-content {
+  position: relative;
+  color: #fff;
+  padding: 56px 48px;
+  max-width: 720px;
+}
+.projet-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal-bright);
+  margin-bottom: 16px;
+}
+.projet-header-content h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 3.6vw, 40px);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.projet-header-content p {
+  font-size: 16px;
+  color: #C4CFE0;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.projet-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.phase {
+  padding: 24px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: 4px;
+  transition: transform .25s, box-shadow .25s;
+}
+.phase:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15,118,110,.1);
+}
+.phase-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.phase h4 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.phase p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.phase-output {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+/* ============================================================
+   PROGRESSION UNIT 1 → UNIT 19
+   ============================================================ */
+.progression {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 40px;
+}
+.prog-card {
+  padding: 32px 28px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.prog-card.now  { border-top: 4px solid var(--teal); }
+.prog-card.next { border-top: 4px solid var(--navy); }
+.prog-card h4 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.prog-card .prog-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.prog-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.prog-card ul { list-style: none; margin-top: 12px; padding: 0; }
+.prog-card li {
+  font-size: 13px;
+  color: var(--ink);
+  padding: 4px 0 4px 18px;
+  position: relative;
+}
+.prog-card li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+}
+.prog-arrow {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 42px;
+  color: var(--teal);
+  text-align: center;
+}
+
+/* ============================================================
+   ROUTES / COURS & RESSOURCES
+   ============================================================ */
+.routes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+.filter-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.filter-btn .count {
+  opacity: .5;
+  margin-left: 7px;
+  font-size: 10px;
+}
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.route-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 22px 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.route-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent, var(--teal));
+  border-radius: 4px 4px 0 0;
+}
+a.route-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: 0 16px 36px rgba(18,22,28,.10);
+}
+.route-card.soon { opacity: .5; }
+
+.route-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.route-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent, var(--teal));
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.route-status {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.route-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.route-status.ready { color: var(--success); }
+
+.route-title {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.route-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  flex: 1;
+}
+.route-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent, var(--teal));
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+.route-arrow { transition: transform .25s; }
+a.route-card:hover .route-arrow { transform: translateX(4px); }
+.route-card.soon .route-foot { color: var(--muted); }
+
+.routes-empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+}
+
+.routes-note {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--teal);
+  background: rgba(15,118,110,.05);
+  border-radius: 0 3px 3px 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.routes-note strong { color: var(--ink); font-weight: 500; }
+.routes-note code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: rgba(22,41,77,.07);
+  padding: 2px 6px;
+  border-radius: 2px;
+  color: var(--navy);
+}
+
+/* ============================================================
+   TRANSITION
+   ============================================================ */
+.transition {
+  background: var(--teal);
+  color: #fff;
+  padding: 72px 40px;
+}
+.transition-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.transition p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.4;
+  flex: 1;
+  min-width: 280px;
+}
+.transition strong {
+  color: #fff;
+  font-weight: 500;
+  border-bottom: 2px solid var(--teal-bright);
+  padding-bottom: 2px;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: .02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.btn-light { background: #fff; color: var(--teal); }
+.btn-light:hover { background: #E0F2F1; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: #0A0918;
+  color: #64707E;
+  padding: 40px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1000px) {
+  .routes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .nav { top: auto; bottom: 12px; padding: 4px 6px; max-width: calc(100vw - 24px); }
+  .nav a { padding: 6px 12px; font-size: 12px; }
+  .objectif-grid { grid-template-columns: 1fr; gap: 32px; }
+  .objectif-img { height: 280px; }
+  .lo-grid { grid-template-columns: 1fr 1fr; }
+  .lo-detail { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+  .lo-detail-num { font-size: 36px; }
+  .lo-detail ul { grid-template-columns: 1fr; }
+  .projet-phases { grid-template-columns: 1fr 1fr; }
+  .progression { grid-template-columns: 1fr; }
+  .prog-arrow { transform: rotate(90deg); }
+  .projet-header-content { padding: 32px 24px; }
+  .section { padding: 56px 20px; }
+  .transition { padding: 56px 20px; }
+}
+@media (max-width: 600px) {
+  .hero-content { padding: 80px 20px 40px; }
+  .hero-meta { gap: 20px; }
+  .lo-grid { grid-template-columns: 1fr; }
+  .projet-phases { grid-template-columns: 1fr; }
+  .routes-grid { grid-template-columns: 1fr; }
+  .transition-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Ajouts Unit 4 ── */
+.objectif-sql { background: var(--navy); color: #E4EBF5; padding: 28px; border-radius: 4px; font: 14px/1.7 var(--mono); overflow-x: auto; }
+.objectif-sql b { color: var(--teal-bright); font-weight: 500; }
+.objectif-sql span { color: #9FB0C8; }
+.objectif-grid > * { min-width: 0; }
+.section a:not(.btn):not(.route-card) { color: var(--teal); }
+.projet-header { min-height: 320px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" aria-label="Navigation principale">
+  <a href="#objectif" class="active">Objectif</a>
+  <a href="#lo">Les 4 LO</a>
+  <a href="#criteres">Critères</a>
+  <a href="#projet">Projet</a>
+  <a href="#progression">Progression</a>
+  <a href="#pages">Cours</a>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero" id="hero">
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <div class="hero-brand">
+      <div class="hero-logo">E</div>
+      <div class="hero-brand-text">
+        <strong>École Schulz Genève</strong>
+        BTEC HND Computing · Niveau 4 · Core
+      </div>
+    </div>
+    <h1>Unit 4</h1>
+    <h2>
+      Database Design &amp; Development — des données fiables, du besoin client à la base en service.<br>
+      <strong>Concevoir, développer, tester, documenter.</strong>
+    </h2>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        Cohorte
+        <strong>BI1</strong>
+      </div>
+      <div class="hero-meta-item">
+        Crédits
+        <strong>15</strong>
+      </div>
+      <div class="hero-meta-item">
+        Learning Outcomes
+        <strong>4</strong>
+      </div>
+      <div class="hero-meta-item">
+        Code unité
+        <strong>A/618/7400</strong>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     01. OBJECTIF
+     ============================================================ -->
+<section class="section section-white" id="objectif">
+  <div class="section-inner">
+    <div class="section-label">01 · Objectif de l'unité</div>
+    <h2>Transformer un besoin réel en base de données fiable</h2>
+
+    <div class="objectif-grid">
+      <div class="objectif-text">
+        <p>
+          Derrière chaque application se cache une base de données. Si elle est
+          mal conçue, tout le reste en souffre : doublons, chiffres faux, données
+          perdues. Ici, tu apprends à <strong>comprendre un besoin</strong> et à
+          le traduire en tables liées.
+        </p>
+        <p>
+          Tu construis ensuite un système complet : base <strong>MySQL</strong>,
+          formulaires, requêtes, rapports, droits d'accès et sauvegardes.
+        </p>
+        <p>
+          À la fin de l'unité, tu sais prouver que ton système répond aux
+          exigences et le transmettre avec une <strong>documentation claire</strong>.
+        </p>
+      </div>
+      <pre class="objectif-sql" aria-label="Exemple de requête SQL"><span>-- Quels prêts sont en cours ?</span>
+<b>SELECT</b> e.nom, l.titre, p.date_emprunt
+<b>FROM</b> emprunt p
+<b>JOIN</b> emprunteur e
+  <b>ON</b> e.id_emprunteur = p.id_emprunteur
+<b>JOIN</b> livre l <b>ON</b> l.isbn = p.isbn
+<b>WHERE</b> p.date_retour <b>IS NULL</b>;
+
+nom     titre            date_emprunt
+Meier   Homo faber       2027-02-22
+Rochat  Le Grand Cahier  2027-03-02
+Favre   Derborence       2027-03-18</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     02. LES 4 LO
+     ============================================================ -->
+<section class="section section-alt" id="lo">
+  <div class="section-inner">
+    <div class="section-label">02 · Learning Outcomes</div>
+    <h2>Quatre étapes, une seule progression</h2>
+    <p class="section-intro">
+      Chaque LO prépare la suivante. Tu conçois (LO1), tu construis (LO2), tu
+      vérifies (LO3), puis tu documentes (LO4). Les <strong>28 points de
+      l'Essential Content</strong> sont tous reliés à une leçon :
+      <a href="Essential_Content_Couverture.html">voir la couverture</a>.
+    </p>
+
+    <div class="lo-grid">
+      <div class="lo-card">
+        <div class="lo-tag">LO1</div>
+        <p>Concevoir une base relationnelle pour un problème réel</p>
+      </div>
+      <div class="lo-card">
+        <div class="lo-tag">LO2</div>
+        <p>Développer un système pleinement fonctionnel</p>
+      </div>
+      <div class="lo-card">
+        <div class="lo-tag">LO3</div>
+        <p>Tester face aux exigences utilisateur et système</p>
+      </div>
+      <div class="lo-card">
+        <div class="lo-tag">LO4</div>
+        <p>Produire la documentation technique et utilisateur</p>
+      </div>
+    </div>
+
+    <div class="lo-detail">
+      <div class="lo-detail-num">1</div>
+      <div>
+        <h3>Concevoir une base de données relationnelle</h3>
+        <div class="lo-sub">Comprendre le besoin avant de construire</div>
+        <p>Tout commence par le client. Tu écoutes, tu écris ses exigences, puis tu dessines les données jusqu'à obtenir un modèle <strong>sans redondance</strong>.</p>
+        <ul>
+          <li>Bases relationnelles, non relationnelles, orientées objet</li>
+          <li>Exigences utilisateur et système</li>
+          <li>MCD, MLD, clés, index</li>
+          <li>Normalisation jusqu'à la 3FN</li>
+          <li>Validations, sécurité, contrôles</li>
+          <li>Maquettes et sorties</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lo-detail">
+      <div class="lo-detail-num">2</div>
+      <div>
+        <h3>Développer un système pleinement fonctionnel</h3>
+        <div class="lo-sub">Construire, interroger, protéger</div>
+        <p>C'est le cœur pratique de l'unité. Tu crées la base dans <strong>MySQL</strong>, tu la relies à des écrans, tu l'interroges et tu la protèges.</p>
+        <ul>
+          <li>Choix du SGBD et des outils</li>
+          <li>Script de création et contraintes</li>
+          <li>Formulaires : masques, listes, boutons d'option</li>
+          <li>Requêtes multi-tables et fonctions</li>
+          <li>Rapports et tableaux de bord</li>
+          <li>Maintenance, sauvegarde, restauration</li>
+          <li>Droits, chiffrement, multi-tenant</li>
+          <li>RGPD, LPD et transferts à l'étranger</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lo-detail">
+      <div class="lo-detail-num">3</div>
+      <div>
+        <h3>Tester le système face aux exigences</h3>
+        <div class="lo-sub">Prouver que ça marche, chercher ce qui casse</div>
+        <p>Chaque exigence écrite en LO1 devient un test. Tu choisis tes données, tu écris le résultat attendu, puis tu <strong>compares</strong>.</p>
+        <ul>
+          <li>Éléments et données de test</li>
+          <li>Matrice de traçabilité</li>
+          <li>Plan de test, boîte noire, boîte blanche</li>
+          <li>Tests fonctionnels, système et robustesse</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lo-detail">
+      <div class="lo-detail-num">4</div>
+      <div>
+        <h3>Produire la documentation technique et utilisateur</h3>
+        <div class="lo-sub">Transmettre à ceux qui utilisent et à ceux qui maintiennent</div>
+        <p>Un système que personne ne comprend ne dure pas. Tu écris <strong>deux documents</strong>, pour deux publics différents.</p>
+        <ul>
+          <li>Diagrammes de flux de données (DFD)</li>
+          <li>Flowcharts et cas d'utilisation</li>
+          <li>Dictionnaire technique et installation</li>
+          <li>Guide utilisateur, menus, sorties, FAQ</li>
+          <li>Améliorations futures</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03. CRITÈRES D'ÉVALUATION
+     ============================================================ -->
+<section class="section section-white" id="criteres">
+  <div class="section-inner">
+    <div class="section-label">03 · Critères d'évaluation</div>
+    <h2>Ce qui est attendu pour valider chaque LO</h2>
+    <p class="section-intro">
+      Trois niveaux de réussite : <strong>Pass</strong> (valider),
+      <strong>Merit</strong> (approfondir), <strong>Distinction</strong> (évaluer
+      de façon critique). Chaque critère est explicite et vérifiable.
+    </p>
+
+    <div class="crit-grid">
+      <div class="crit-block">
+        <h3>LO1 — Concevoir</h3>
+        <div class="crit-list">
+          <div class="crit-item pass">
+            <div class="crit-code">P1</div>
+            <div class="crit-text">Concevoir une base relationnelle avec des outils adaptés, contenant au moins quatre tables liées et des exigences utilisateur et système claires.</div>
+          </div>
+          <div class="crit-item merit">
+            <div class="crit-code">M1</div>
+            <div class="crit-text">Produire une conception complète d'un système pleinement fonctionnel : interface, sorties, validations et normalisation.</div>
+          </div>
+          <div class="crit-item dist">
+            <div class="crit-code">D1</div>
+            <div class="crit-text">Évaluer l'efficacité de la conception par rapport aux exigences utilisateur et système.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crit-block">
+        <h3>LO2 — Développer</h3>
+        <div class="crit-list">
+          <div class="crit-item pass">
+            <div class="crit-code">P2</div>
+            <div class="crit-text">Développer la base avec preuves de l'interface, des sorties, des validations et de requêtes sur plusieurs tables.</div>
+          </div>
+          <div class="crit-item pass">
+            <div class="crit-code">P3</div>
+            <div class="crit-text">Mettre en œuvre un langage de requête dans la base relationnelle.</div>
+          </div>
+          <div class="crit-item merit">
+            <div class="crit-code">M2</div>
+            <div class="crit-text">Mettre en œuvre une base pleinement fonctionnelle, avec sécurité et maintenance.</div>
+          </div>
+          <div class="crit-item merit">
+            <div class="crit-code">M3</div>
+            <div class="crit-text">Déterminer si les requêtes ont extrait des données utiles et produit une information de gestion adaptée.</div>
+          </div>
+          <div class="crit-item dist">
+            <div class="crit-code">D2</div>
+            <div class="crit-text">Évaluer l'efficacité de la solution par rapport aux exigences et suggérer des améliorations.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crit-block">
+        <h3>LO3 — Tester</h3>
+        <div class="crit-list">
+          <div class="crit-item pass">
+            <div class="crit-code">P4</div>
+            <div class="crit-text">Tester le système par rapport aux exigences utilisateur et système.</div>
+          </div>
+          <div class="crit-item merit">
+            <div class="crit-code">M4</div>
+            <div class="crit-text">Évaluer l'efficacité des tests, en expliquant le choix des données de test.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crit-block">
+        <h3>LO4 — Documenter</h3>
+        <div class="crit-list">
+          <div class="crit-item pass">
+            <div class="crit-code">P5</div>
+            <div class="crit-text">Produire la documentation technique et utilisateur.</div>
+          </div>
+          <div class="crit-item merit">
+            <div class="crit-code">M5</div>
+            <div class="crit-text">Produire une documentation complète pour un système pleinement fonctionnel, avec diagrammes de flux de données et flowcharts expliquant son fonctionnement.</div>
+          </div>
+          <div class="crit-item dist">
+            <div class="crit-code">D3</div>
+            <div class="crit-text">Évaluer la base en termes d'améliorations nécessaires pour assurer l'efficacité continue du système.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04. CLUBCONNECT
+     ============================================================ -->
+<section class="section section-alt" id="projet">
+  <div class="section-inner">
+    <div class="section-label">04 · Projet fil rouge</div>
+    <h2>La base de données d'un club de sport</h2>
+    <p class="section-intro">
+      Un vrai problème de client : plus de trois cents personnes, six fichiers
+      qui se contredisent et un comité qui demande des chiffres. Tu suis
+      <strong>le même projet du premier entretien au guide utilisateur</strong>.
+    </p>
+
+    <div class="projet-header">
+      <div class="projet-header-vignette"></div>
+      <div class="projet-header-content">
+        <div class="projet-tag">Projet fil rouge · Année 1 · Unit 4</div>
+        <h3>« J'ai six fichiers Excel qui ne disent pas la même chose. »</h3>
+        <p>
+          Écoute ton client, trouve les questions qu'il n'a pas pensé à poser,
+          puis construis la solution.
+        </p>
+        <p style="margin-top:22px"><a class="btn btn-light" href="Projet_Club_De_Sport.html">Lire le cahier des charges</a></p>
+      </div>
+    </div>
+
+    <div class="projet-phases">
+      <div class="phase">
+        <div class="phase-num">LO1 · S15 à S17</div>
+        <h4>Concevoir</h4>
+        <p>Entretien, exigences, modèle de données, maquettes et sorties.</p>
+        <div class="phase-output">Dossier de conception</div>
+      </div>
+      <div class="phase">
+        <div class="phase-num">LO2 · S18 à S23</div>
+        <h4>Développer</h4>
+        <p>Base, formulaires, requêtes, rapports, droits et sauvegarde.</p>
+        <div class="phase-output">Base fonctionnelle</div>
+      </div>
+      <div class="phase">
+        <div class="phase-num">LO3 · S24 et S25</div>
+        <h4>Tester</h4>
+        <p>Plan, données choisies, tests croisés entre groupes, corrections.</p>
+        <div class="phase-output">Rapport de test</div>
+      </div>
+      <div class="phase">
+        <div class="phase-num">LO4 · S26 et S27</div>
+        <h4>Documenter</h4>
+        <p>Diagrammes, dictionnaire technique, guide utilisateur, améliorations.</p>
+        <div class="phase-output">Deux documentations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05. PROGRESSION UNIT 1 → UNIT 19
+     ============================================================ -->
+<section class="section section-white" id="progression">
+  <div class="section-inner">
+    <div class="section-label">05 · Progression</div>
+    <h2>Le club grandit avec toi</h2>
+    <p class="section-intro">
+      En Unit 1, tu programmes le club. En Unit 4, tu lui donnes une
+      <strong>mémoire fiable</strong> : les données restent, même quand le
+      programme s'arrête.
+    </p>
+
+    <div class="progression">
+      <div class="prog-card now">
+        <h4>Unit 1 · Programming</h4>
+        <div class="prog-title">Le programme</div>
+        <p>Des objets en mémoire, des algorithmes, une interface en console.</p>
+        <ul>
+          <li>Classes et objets en Java</li>
+          <li>Tri et recherche dans une liste</li>
+          <li>Données perdues à la fermeture</li>
+        </ul>
+      </div>
+      <div class="prog-arrow">→</div>
+      <div class="prog-card next">
+        <h4>Unit 4 · Database Design</h4>
+        <div class="prog-title">La mémoire</div>
+        <p>Des tables liées, des règles garanties, plusieurs utilisateurs.</p>
+        <ul>
+          <li>Données durables et cohérentes</li>
+          <li>Requêtes et rapports de gestion</li>
+          <li>Droits, sauvegarde et protection des données</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     06. COURS & RESSOURCES
+     ============================================================ -->
+<section class="section section-alt" id="pages">
+  <div class="section-inner">
+    <div class="section-label">06 · Cours &amp; Ressources</div>
+    <h2>Toutes les pages de l'unité</h2>
+    <p class="section-intro">
+      Chaque leçon contient le cours, les exercices et le lien avec le projet.
+      Suis l'ordre des semaines dans le <strong><a href="Planning_S15_S29.html">planning</a></strong>.
+    </p>
+
+    <div class="routes-toolbar" id="routesToolbar">
+      <button class="filter-btn active" data-filter="all">Tout</button>
+      <button class="filter-btn" data-filter="LO1">LO1</button>
+      <button class="filter-btn" data-filter="LO2">LO2</button>
+      <button class="filter-btn" data-filter="LO3">LO3</button>
+      <button class="filter-btn" data-filter="LO4">LO4</button>
+      <button class="filter-btn" data-filter="PROJET">Projet</button>
+      <button class="filter-btn" data-filter="RESS">Ressources</button>
+    </div>
+
+    <div class="routes-grid" id="routesGrid"></div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     TRANSITION
+     ============================================================ -->
+<section class="transition">
+  <div class="transition-inner">
+    <p>
+      Une bonne base ne se voit pas : elle donne <strong>la bonne réponse</strong>,
+      à la bonne personne, au bon moment.
+    </p>
+    <a href="#pages" class="btn btn-light">Commencer</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   ⚙️  ROUTES — AJOUTE TES NOUVELLES PAGES ICI
+   ──────────────────────────────────────────────────────────────────────
+   Les fichiers HTML sont à la racine du dépôt (pas de dossier pages/).
+
+   POUR AJOUTER UNE PAGE :
+     1. Dépose ton fichier HTML à la racine (ex : LO2_nouvelle_page.html)
+     2. Ajoute un objet dans le tableau ROUTES ci-dessous
+     3. Sauvegarde — la carte apparaît automatiquement dans la grille.
+
+   CHAMPS :
+     title   → titre affiché sur la carte
+     desc    → description courte (une phrase)
+     href    → nom du fichier HTML (ex : "LO2_nouvelle_page.html")
+     tag     → "LO1" | "LO2" | "LO3" | "LO4" | "PROJET" | "RESS"
+     status  → "ready" (cliquable) | "soon" (grisée, non cliquable)
+   ══════════════════════════════════════════════════════════════════════ */
+
+const ROUTES = [
+
+  /* ── LO1 ── */
+  {
+    title:  "1. Les bases de données et le besoin du client",
+    desc:   "Relationnel, non relationnel, objet, rôle des bases, écriture des exigences.",
+    href:   "LO1_1_Fondamentaux_BDD.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "2. Du MCD au MLD, jusqu'à la 3FN",
+    desc:   "Dictionnaire, cardinalités, clés, règles de passage, normalisation.",
+    href:   "LO1_2_MCD_MLD_Normalisation.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Pas à pas : construire un MCD",
+    desc:   "Règles de gestion, dictionnaire, dépendances, matrice, graphe, MCD.",
+    href:   "LO1_MCD_Pas_A_Pas.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Pas à pas : passer au MLD",
+    desc:   "Quatre cas de cardinalités, neuf tables, normalisation 1FN à 3FN.",
+    href:   "LO1_MLD_Pas_A_Pas.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "3. Concevoir les règles, les écrans et les sorties",
+    desc:   "Validations, matrice des droits, maquettes, fiches de sortie.",
+    href:   "LO1_3_Integrite_Interfaces_Sorties.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Exercices Merise",
+    desc:   "Lire un MCD, transformer un MLD, concevoir la fromagerie et le haras.",
+    href:   "LO1_Exercices_Merise.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Du document au MCD, pas à pas",
+    desc:   "Un relevé et une facture : dictionnaire, matrice, graphe, fusion, MCD.",
+    href:   "LO1_Document_Au_MCD.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Exercices sur documents",
+    desc:   "Douze exercices : fiches, coopérative viticole, candidats, Électro-Jura, haras.",
+    href:   "LO1_Exercices_Documents.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Douze cas à concevoir",
+    desc:   "AutoLux, BookVerse, CRM immobilier et neuf cas courts.",
+    href:   "LO1_Cas_Pratiques.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+
+  /* ── LO2 ── */
+  {
+    title:  "1. Créer la base : du modèle physique au SQL",
+    desc:   "Choix des outils, types, contraintes, script complet, stockage et cloud.",
+    href:   "LO2_1_Du_MPD_Au_SQL.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Pas à pas : du MLD au MPD et au script",
+    desc:   "Types, ordre de création, index, contrôles et évolution des tables.",
+    href:   "LO2_MPD_Pas_A_Pas.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2. Interroger la base",
+    desc:   "Filtres, jointures, regroupements, fonctions, sous-requêtes et vues.",
+    href:   "LO2_2_Requetes_SQL.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Labo SQL : 18 défis",
+    desc:   "Écris et exécute tes requêtes dans le navigateur, avec correction immédiate.",
+    href:   "LO2_Labo_SQL.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Cas GESCOM : 44 requêtes",
+    desc:   "Importateur de vélos : filtres, calculs, regroupements, jointures et sous-requêtes.",
+    href:   "LO2_Exercices_GESCOM.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Aller plus loin en SQL",
+    desc:   "UNION, ANY, ALL, procédures, fonctions et déclencheurs.",
+    href:   "LO2_5_SQL_Avance.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "3. Formulaires, contrôles et rapports",
+    desc:   "Masques, listes, boutons d'option, lien avec le web, tableaux de bord.",
+    href:   "LO2_3_Interfaces_Et_Rapports.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Pas à pas : application web sur GESCOM",
+    desc:   "Connexion, tables, ajout, modification, suppression et requêtes en PHP.",
+    href:   "LO2_Application_PHP_GESCOM.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "4. Maintenir et protéger la base",
+    desc:   "CRUD, transactions, sauvegarde, droits, chiffrement, RGPD et LPD.",
+    href:   "LO2_4_Securite_Maintenance_RGPD.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+
+  /* ── LO3 ── */
+  {
+    title:  "Tester le système face aux exigences",
+    desc:   "Données de test, plan, boîte noire et blanche, robustesse, suivi des défauts.",
+    href:   "LO3_Tester_Le_Systeme.html",
+    tag:    "LO3",
+    status: "ready"
+  },
+  {
+    title:  "Pas à pas : tester une base de données",
+    desc:   "Types de tests, cinq modèles SQL, déclencheurs, vitesse, mission GESCOM.",
+    href:   "LO3_Tests_Base_De_Donnees.html",
+    tag:    "LO3",
+    status: "ready"
+  },
+  {
+    title:  "Atelier : une campagne de tests complète",
+    desc:   "Trouve les défauts d'un vrai formulaire, tiens ton carnet de tests, teste la base et les droits.",
+    href:   "LO3_Atelier_Tests.html",
+    tag:    "LO3",
+    status: "ready"
+  },
+
+  /* ── LO4 ── */
+  {
+    title:  "Documenter le système",
+    desc:   "DFD, flowcharts, cas d'utilisation, dossier technique et guide utilisateur.",
+    href:   "LO4_Documentation.html",
+    tag:    "LO4",
+    status: "ready"
+  },
+  {
+    title:  "Cas SwissSound : documenter un studio",
+    desc:   "DFD, flowchart, dictionnaire, guide utilisateur et améliorations.",
+    href:   "LO4_Exercices_SwissSound.html",
+    tag:    "LO4",
+    status: "ready"
+  },
+
+  /* ── PROJET ── */
+  {
+    title:  "Cahier des charges : le club de sport",
+    desc:   "Le témoignage du client, les étapes, les livrables et les preuves par critère.",
+    href:   "Projet_Club_De_Sport.html",
+    tag:    "PROJET",
+    status: "ready"
+  },
+
+  /* ── RESS ── */
+  {
+    title:  "Planning S15 à S29",
+    desc:   "Leçon, activité, mode de travail et livrable de chaque semaine.",
+    href:   "Planning_S15_S29.html",
+    tag:    "RESS",
+    status: "ready"
+  },
+  {
+    title:  "Installer son environnement",
+    desc:   "MySQL, HeidiSQL, vérification en cinq étapes et pannes fréquentes.",
+    href:   "Installer_Son_Environnement.html",
+    tag:    "RESS",
+    status: "ready"
+  },
+  {
+    title:  "Le référentiel, point par point",
+    desc:   "Les 28 points de l'Essential Content et la leçon qui les couvre.",
+    href:   "Essential_Content_Couverture.html",
+    tag:    "RESS",
+    status: "ready"
+  },
+  {
+    title:  "Glossaire français – anglais",
+    desc:   "Les mots importants de l'unité, avec recherche.",
+    href:   "Glossaire_FR_EN.html",
+    tag:    "RESS",
+    status: "ready"
+  },
+  {
+    title:  "Script SQL de la bibliothèque",
+    desc:   "La base d'exemple du cours, à exécuter dans HeidiSQL ou Workbench.",
+    href:   "bibliotheque_mysql.sql",
+    tag:    "RESS",
+    status: "ready"
+  },
+  {
+    title:  "Script SQL de la grande bibliothèque",
+    desc:   "Neuf tables : le résultat des applications MCD, MLD et MPD.",
+    href:   "grande_bibliotheque_mysql.sql",
+    tag:    "RESS",
+    status: "ready"
+  },
+  {
+    title:  "Script SQL GESCOM",
+    desc:   "La base des 44 exercices, à exécuter dans HeidiSQL ou Workbench.",
+    href:   "gescom_mysql.sql",
+    tag:    "RESS",
+    status: "ready"
+  },
+  {
+    title:  "Application GESCOM complète",
+    desc:   "Les dix fichiers PHP, SQL et CSS de l'application guidée, en ZIP.",
+    href:   "app_gescom.zip",
+    tag:    "RESS",
+    status: "ready"
+  },
+
+];
+
+/* ─────────────────────────────────────────────────────────────────────
+   COULEURS PAR CATÉGORIE
+   ───────────────────────────────────────────────────────────────────── */
+const CATEGORIES = {
+  LO1:    { color: "#0F766E" },
+  LO2:    { color: "#16294D" },
+  LO3:    { color: "#D97706" },
+  LO4:    { color: "#6D28D9" },
+  PROJET: { color: "#0E7490" },
+  RESS:   { color: "#64707E" }
+};
+
+/* ─────────────────────────────────────────────────────────────────────
+   MOTEUR DE RENDU
+   ───────────────────────────────────────────────────────────────────── */
+(function () {
+  const grid     = document.getElementById('routesGrid');
+  const buttons  = document.querySelectorAll('.filter-btn');
+
+  function cardHTML(route) {
+    const ready = route.status === 'ready';
+    const inner = `
+      <div class="route-top">
+        <span class="route-tag">${route.tag}</span>
+        <span class="route-status ${ready ? 'ready' : ''}">
+          ${ready ? 'Disponible' : 'À venir'}
+        </span>
+      </div>
+      <div class="route-title">${route.title}</div>
+      <p class="route-desc">${route.desc}</p>
+      <div class="route-foot">
+        <span>${ready ? (/\.(sql|zip)$/.test(route.href) ? 'Télécharger' : 'Ouvrir la page') : 'Bientôt disponible'}</span>
+        <span class="route-arrow">→</span>
+      </div>`;
+    return ready
+      ? `<a class="route-card" ${/\.(sql|zip)$/.test(route.href) ? 'download' : ''} style="--accent:${(CATEGORIES[route.tag] || {}).color || '#0F766E'}" href="${route.href}">${inner}</a>`
+      : `<div class="route-card soon" style="--accent:${(CATEGORIES[route.tag] || {}).color || '#0F766E'}">${inner}</div>`;
+  }
+
+  function render(filter) {
+    const list = ROUTES.filter(r => filter === 'all' || r.tag === filter);
+    grid.innerHTML = list.length
+      ? list.map(cardHTML).join('')
+      : '<p class="routes-empty">Aucune page dans cette catégorie pour le moment.</p>';
+  }
+
+  buttons.forEach(btn => {
+    const f = btn.dataset.filter;
+    const n = f === 'all' ? ROUTES.length : ROUTES.filter(r => r.tag === f).length;
+    btn.insertAdjacentHTML('beforeend', `<span class="count">${n}</span>`);
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(f);
+    });
+  });
+
+  render('all');
+})();
+
+/* ─────────────────────────────────────────────────────────────────────
+   SCROLL SPY
+   ───────────────────────────────────────────────────────────────────── */
+(function () {
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('.nav a');
+  const bar      = document.getElementById('scrollProgress');
+
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 150) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+</body>
+</html>

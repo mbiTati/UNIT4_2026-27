@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier : une campagne de tests complète | Unit 4</title>
+<meta name="description" content="Un formulaire contient des défauts. À toi de les trouver avec méthode, puis de tester la base et les droits.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+.app{border:1px solid var(--border);border-radius:5px;padding:22px;margin:18px 0}.app h3{margin-top:0}.app .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 20px}.app label{font-weight:500;display:block;margin-bottom:5px}.app fieldset{border:0;padding:0;margin:14px 0}.app fieldset label{display:inline-flex;gap:8px;margin-right:18px;font-weight:400}.app .res{min-height:1.7em;margin:12px 0 0;font-weight:500}.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 20px}.f2 label{font-weight:500;display:block}.f2 textarea,.f2 input,.f2 select{margin-top:5px}.f2 .w{grid-column:1/-1}</style>
+</head>
+<body style="--accent:#F2B65A" data-page="LO3 Atelier">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO3 · Atelier · Semaines S24 et S25</div><h1>Atelier : une campagne de tests complète</h1><p>Un formulaire contient des défauts. À toi de les trouver avec méthode, puis de tester la base et les droits.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#exigences">1. Lis les exigences</a><a href="#plan">2. Prépare ton plan</a><a href="#noire">3. Teste en boîte noire</a><a href="#carnet">4. Tiens ton carnet de tests</a><a href="#blanche">5. Passe en boîte blanche</a><a href="#base">6. Teste la base de données</a><a href="#droits">7. Teste les droits</a><a href="#bilan">8. Fais le bilan</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="exigences">1. Lis les exigences<span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span></h2>
+<p>La bibliothèque a commandé ce formulaire de prêt. Voici ce qui était demandé :</p>
+<div class="tw"><table><tr><th>N°</th><th>Exigence</th></tr>
+<tr><td>E1</td><td>Le nom est obligatoire et contient de 2 à 40 caractères utiles.</td></tr>
+<tr><td>E2</td><td>L'emprunteur a de 12 à 99 ans, bornes comprises.</td></tr>
+<tr><td>E3</td><td>L'e-mail est complet : une partie avant @, un domaine et une extension.</td></tr>
+<tr><td>E4</td><td>Un prêt contient de 1 à 5 livres.</td></tr>
+<tr><td>E5</td><td>La date de retour est exactement 21 ou 42 jours après l'emprunt.</td></tr>
+<tr><td>E6</td><td>Chaque refus indique le champ concerné et la correction à faire.</td></tr>
+<tr><td>E7</td><td>« Effacer » demande une confirmation avant de vider le formulaire.</td></tr>
+<tr><td>E8</td><td>« Aide » ouvre une aide qui décrit ce formulaire.</td></tr></table></div>
+
+<h2 id="plan">2. Prépare ton plan<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<div class="exo-item"><label for="p1"><span class="crit p">P4</span> Quel est ton périmètre ? Qui teste, avec quel navigateur, dans quel ordre, et quand considères-tu la campagne terminée ?</label><textarea id="p1" data-q="p1" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="p2"><span class="crit p">P4</span> Pour E1, E2, E4 et E5, note les classes d'équivalence et les valeurs limites que tu vas essayer.</label><textarea id="p2" data-q="p2" style="min-height:130px"></textarea></div>
+
+<h2 id="noire">3. Teste en boîte noire<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p>N'ouvre pas le code source. Utilise seulement l'écran, et note chaque essai dans le carnet plus bas.</p>
+<form class="app" id="pret" novalidate><h3>Enregistrer un prêt</h3>
+<div class="g">
+<div><label for="pNom">Nom</label><input type="text" id="pNom"></div>
+<div><label for="pAge">Âge</label><input type="text" inputmode="numeric" id="pAge"></div>
+<div><label for="pMail">E-mail</label><input type="text" inputmode="email" id="pMail"></div>
+<div><label for="pNb">Nombre de livres</label><input type="text" inputmode="numeric" id="pNb"></div>
+<div><label for="pDate">Date d'emprunt</label><input type="date" id="pDate"></div></div>
+<fieldset><legend style="font-weight:500">Durée</legend><label><input type="radio" name="pDuree" value="21" checked> 21 jours</label><label><input type="radio" name="pDuree" value="42"> 42 jours</label></fieldset>
+<div class="btns"><button type="submit">Enregistrer</button><button type="button" class="ghost" id="pEff">Effacer</button><button type="button" class="ghost" id="pAide">Aide</button></div>
+<p class="res" id="pRes" role="status"></p></form>
+<p>Le formulaire contient <strong>au moins six défauts</strong>. Un bon testeur les trouve tous, et sait dire quelle exigence n'est pas respectée.</p>
+
+<h2 id="carnet">4. Tiens ton carnet de tests<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>Une fiche par test. Tes fiches restent dans ce navigateur ; exporte-les pour les joindre à ton dossier.</p>
+<form id="fiche" class="f2">
+<label>Identifiant<input type="text" name="id" placeholder="TEST-FO-01" required></label>
+<label>Exigence<input type="text" name="exigence" placeholder="E2"></label>
+<label>Type<select name="type"><option>Fonctionnel</option><option>Système</option><option>Validation</option><option>Robustesse</option><option>Permission</option><option>Cohérence</option></select></label>
+<label>Modèle<select name="modele"><option>Boîte noire</option><option>Boîte blanche</option></select></label>
+<label class="w">Écran ou requête testée<input type="text" name="cible"></label>
+<label>Données d'entrée<textarea name="donnees"></textarea></label>
+<label>Pourquoi ces données ? (M4)<textarea name="justification"></textarea></label>
+<label>Résultat attendu<textarea name="attendu"></textarea></label>
+<label>Résultat obtenu<textarea name="obtenu"></textarea></label>
+<label>Verdict<select name="verdict"><option>À exécuter</option><option>Réussi</option><option>Échoué</option></select></label>
+<div class="w btns"><button type="submit">Ajouter la fiche</button><button type="button" class="ghost" id="fCsv">Exporter en CSV</button></div></form>
+<p id="fMsg" role="status"></p>
+<div class="tw"><table id="fTab"></table></div>
+
+<h2 id="blanche">5. Passe en boîte blanche<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>Ouvre maintenant le <a href="assets/atelier-formulaire.js">code du formulaire</a>. Retrouve la ligne responsable de chaque défaut. As-tu découvert un défaut que la boîte noire n'avait pas révélé ?</p>
+<div class="exo-item"><label for="w1"><span class="crit p">P4</span> Pour chaque défaut : l'exigence, la ligne fautive et la correction proposée.</label><textarea id="w1" data-q="w1" style="min-height:140px"></textarea></div>
+<div class="exo-item"><label for="w2"><span class="crit m">M4</span> Quelles branches du code tes tests n'ont-ils jamais exécutées ?</label><textarea id="w2" data-q="w2" style="min-height:110px"></textarea></div>
+
+<h2 id="base">6. Teste la base de données<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p>Dans MySQL, avec la base <a href="bibliotheque_mysql.sql" download>bibliotheque</a>. Écris le résultat attendu avant chaque exécution.</p>
+<div class="tw"><table><tr><th>N°</th><th>Type</th><th>À faire</th><th>Question</th></tr>
+<tr><td>B1</td><td>Validation</td><td>Insérer un livre de 1449, puis de 1450</td><td>La borne est-elle incluse ?</td></tr>
+<tr><td>B2</td><td>Cohérence</td><td>Insérer un prêt pour un emprunteur inconnu</td><td>Quelle contrainte agit ?</td></tr>
+<tr><td>B3</td><td>Cohérence</td><td>Supprimer un auteur, puis regarder <code>ecrire</code></td><td>Le livre reste-t-il au catalogue, sans auteur ?</td></tr>
+<tr><td>B4</td><td>Validation</td><td>Enregistrer un retour la veille de l'emprunt</td><td>Le message est-il compréhensible pour un utilisateur ?</td></tr>
+<tr><td>B5</td><td>Fonctionnel</td><td>Prêter deux fois le même livre le même jour</td><td>La base le refuse-t-elle ? Devrait-elle ?</td></tr>
+<tr><td>B6</td><td>Fonctionnel</td><td>Prêter un livre à un emprunteur inactif</td><td>Quelle règle manque ?</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Fais une sauvegarde avant de commencer, ou relance le script après. Un test ne doit pas dépendre des dégâts du test précédent.</p></div>
+<p>Pour annuler un essai sans tout recharger :</p>
+<pre class="code" tabindex="0"><b>START TRANSACTION</b>;
+<b>DELETE</b> <b>FROM</b> auteur <b>WHERE</b> id_auteur = 5;
+<b>SELECT</b> * <b>FROM</b> ecrire <b>WHERE</b> id_auteur = 5;  <i class="c"> -- observe</i>
+<b>ROLLBACK</b>;                                  <i class="c"> -- tout revient</i></pre>
+<div class="exo-item"><label for="b1"><span class="crit p">P4</span> Note les résultats de B1 à B6 : attendu, obtenu, verdict.</label><textarea id="b1" data-q="b1" style="min-height:140px"></textarea></div>
+<div class="exo-item"><label for="b2"><span class="crit d">D2</span> B5 et B6 révèlent des règles non protégées. Propose une solution pour chacune.</label><textarea id="b2" data-q="b2" style="min-height:110px"></textarea></div>
+
+<h2 id="droits">7. Teste les droits<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p>Crée les comptes de la <a href="LO2_4_Securite_Maintenance_RGPD.html#droits">leçon sur la sécurité</a>, ajoute un compte <code>direction</code> avec le rôle <code>r_direction</code>, puis essaie une action permise et une action interdite pour chacun.</p>
+<div class="tw"><table><tr><th>Compte</th><th>Action</th><th>Attendu</th></tr>
+<tr><td>Bibliothécaire</td><td>Ajouter un prêt</td><td>Accepté</td></tr><tr><td>Bibliothécaire</td><td>Supprimer un prêt</td><td>Refusé</td></tr><tr><td>Direction</td><td>Lire le rapport par genre</td><td>Accepté</td></tr><tr><td>Direction</td><td>Lire les noms des emprunteurs</td><td>Refusé</td></tr></table></div>
+
+<h2 id="bilan">8. Fais le bilan<span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<div class="exo-item"><label for="z1"><span class="crit p">P4</span> Complète la matrice : pour E1 à E8, indique les tests réalisés et l'état.</label><textarea id="z1" data-q="z1" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="z2"><span class="crit m">M4</span> Évalue ta campagne : part des exigences testées, défauts trouvés, défauts qui auraient pu t'échapper, jeu de données le plus utile et pourquoi.</label><textarea id="z2" data-q="z2" style="min-height:150px"></textarea></div>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Refais ces huit étapes sur ton propre système. Demande à un autre groupe de tester ton formulaire en boîte noire : il trouvera ce que tu ne vois plus.</p></div>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/software-testing/test-case/" lang="en">How to Write Test Cases</a><br><a href="https://www.geeksforgeeks.org/software-testing/testing-documentation-software-engineering/" lang="en">Testing Documentation</a><br><a href="https://www.geeksforgeeks.org/software-testing/software-testing-techniques/" lang="en">Software Testing Techniques</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/black-box-testing" lang="en">Black box testing</a><br><a href="https://www.tpointtech.com/boundary-value-analysis-in-black-box-testing" lang="en">Boundary Value Analysis</a><br><a href="https://www.tpointtech.com/positive-testing" lang="en">Positive Testing</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script><script src="assets/atelier-formulaire.js"></script><script src="assets/carnet-tests.js"></script>
+</body>
+</html>
