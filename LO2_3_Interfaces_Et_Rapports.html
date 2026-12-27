@@ -60,7 +60,11 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <button type="submit">Inscrire</button>
 <div id="demoOut" role="status"></div></form>
 
+<figure class="fig"><svg viewBox="0 0 860 190" role="img" aria-label="Une saisie traverse trois contrôles : écran, serveur, base" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-barrieres" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="60" width="110" height="56" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="65.0" y="84.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Saisie</text><text x="65.0" y="101.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">079 12a</text><path d="M120,88 L158,88" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-barrieres)"/><path d="M310,88 L348,88" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-barrieres)"/><path d="M500,88 L538,88" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-barrieres)"/><path d="M690,88 L728,88" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-barrieres)"/><rect x="160" y="40" width="150" height="96" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="235.0" y="75.5" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">1. L&#x27;écran</text><text x="235.0" y="92.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">masque, liste,</text><text x="235.0" y="110.3" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">boutons</text><rect x="350" y="40" width="150" height="96" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="425.0" y="75.5" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">2. Le serveur</text><text x="425.0" y="92.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">revalide, requête</text><text x="425.0" y="110.3" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">préparée</text><rect x="540" y="40" width="150" height="96" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="615.0" y="75.5" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">3. La base</text><text x="615.0" y="92.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">CHECK, FK,</text><text x="615.0" y="110.3" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">NOT NULL</text><rect x="730" y="60" width="120" height="56" fill="#fff"/><path d="M850,60H730V116H850" fill="none" stroke="#16294D" stroke-width="1.5"/><text x="790.0" y="84.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Donnée</text><text x="790.0" y="101.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">juste</text><text x="235" y="160" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">aide l&#x27;utilisateur</text><text x="425" y="160" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">bloque le contournement</text><text x="615" y="160" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">dernier rempart</text><text x="430" y="20" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">Un refus à chaque étage renvoie un message clair</text></svg></figure>
+
 <h2 id="codeform">Le même formulaire, relié à MySQL<span class="ec" title="Contrôles de saisie : masques, listes déroulantes, boutons d&#x27;option">EC 2.6</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
+<h3>L'ordre de construction</h3>
+<ol><li>Crée la table et ses contraintes.</li><li>Écris le formulaire HTML, sans mise en forme.</li><li>Remplis les listes depuis la base.</li><li>Écris la page PHP qui revalide et enregistre.</li><li>Essaie une saisie juste, puis une fausse par champ.</li><li>Seulement après, soigne l'apparence.</li></ol>
 <p>Commence par la base. Les contraintes restent valables, quel que soit l'écran utilisé.</p>
 <pre class="code" tabindex="0"><b>CREATE</b> <b>TABLE</b> localite (
   id_localite INT <b>AUTO_INCREMENT</b> <b>PRIMARY KEY</b>,
@@ -95,6 +99,15 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
   &lt;label&gt;&lt;input type="radio" name="abo" value="etudiant"&gt; Étudiant&lt;/label&gt;
   &lt;button&gt;Inscrire&lt;/button&gt;
 &lt;/form&gt;</pre>
+<p>La liste des localités ne s'écrit pas à la main. Elle vient de la table, donc elle est toujours à jour :</p>
+<pre class="code" tabindex="0">&lt;select id="loc" name="loc" required&gt;
+  &lt;option value=""&gt;Choisir…&lt;/option&gt;
+  &lt;?php foreach ($pdo-&gt;query("SELECT id_localite, npa, ville FROM localite ORDER BY npa") as $l): ?&gt;
+    &lt;option value="&lt;?= (int) $l["id_localite"] ?&gt;"&gt;
+      &lt;?= htmlspecialchars($l["npa"] . " " . $l["ville"]) ?&gt;
+    &lt;/option&gt;
+  &lt;?php endforeach; ?&gt;
+&lt;/select&gt;</pre>
 <pre class="code" tabindex="0">&lt;?php  // inscrire.php : on revalide TOUJOURS côté serveur
 $tel = preg_replace("/\s+/", "", $_POST["tel"] ?? "");
 if (!preg_match("/^0[0-9]{9}$/", $tel)) {
@@ -120,12 +133,31 @@ try {
 <tr><td>Accessibilité</td><td>Peut-on tout faire au clavier et lire sans effort ?</td><td>Un parcours avec la touche Tab, comparé aux règles internationales WCAG</td></tr></table></div>
 <p>Pense à trois profils : une personne pressée à l'accueil, une personne qui utilise un lecteur d'écran, une personne sur téléphone. L'erreur doit être écrite, jamais signalée seulement par la couleur rouge.</p>
 
+<p>Pour l'accessibilité, commence par un outil gratuit (WAVE ou axe DevTools), puis débranche la souris et refais la tâche au clavier. L'outil trouve les oublis de code ; il ne dit pas si le texte est compréhensible.</p>
 <h2 id="systemes">Relier l'interface à d'autres systèmes<span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
 <div class="tw"><table><tr><th>Lien</th><th>Exemple</th><th>Point à surveiller</th></tr>
 <tr><td>Application web</td><td>Un formulaire PHP écrit dans MySQL</td><td>Requêtes préparées, HTTPS</td></tr>
 <tr><td>API</td><td>L'application mobile demande <code>/api/livres?genre=Roman</code> et reçoit du JSON</td><td>Authentification, limite de requêtes</td></tr>
 <tr><td>Import / export</td><td>Un fichier CSV pour la comptabilité</td><td>Encodage, séparateur, doublons</td></tr>
 <tr><td>Service externe</td><td>Envoi d'e-mails de rappel, paiement</td><td>Que faire si le service ne répond pas ?</td></tr></table></div>
+<h3>Écrire une petite API, pas à pas</h3>
+<ol><li><strong>Choisis la question</strong> : « quels livres pour ce genre ? »</li><li><strong>Choisis l'adresse</strong> : <code>api_livres.php?genre=Roman</code>.</li><li><strong>Contrôle l'entrée</strong> avec la liste des genres permis.</li><li><strong>Renvoie du JSON</strong> avec le bon code : 200 si tout va bien, 400 si la demande est fausse.</li></ol>
+<pre class="code" tabindex="0">&lt;?php  // api_livres.php
+header("Content-Type: application/json; charset=utf-8");
+$genres = ["Roman", "Théâtre", "Récit", "Jeunesse", "Recueil"];
+$genre  = $_GET["genre"] ?? "";
+if (!in_array($genre, $genres, true)) {
+  http_response_code(400);
+  exit(json_encode(["erreur" =&gt; "Genre inconnu"], JSON_UNESCAPED_UNICODE));
+}
+$pdo = new PDO("mysql:host=localhost;dbname=bibliotheque;charset=utf8mb4",
+               "app_biblio", getenv("BIBLIO_PWD"),
+               [PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION]);
+$req = $pdo-&gt;prepare("SELECT isbn, titre, annee_pub FROM livre WHERE genre = ? ORDER BY titre");
+$req-&gt;execute([$genre]);
+echo json_encode($req-&gt;fetchAll(PDO::FETCH_ASSOC), JSON_UNESCAPED_UNICODE);</pre>
+<p>Réponse pour <code>?genre=Jeunesse</code> :</p>
+<pre class="code" tabindex="0">[{"isbn":"9780000000110","titre":"Heidi","annee_pub":1880}]</pre>
 <p>L'autre système ne touche jamais directement aux tables : il passe par l'application ou par une API, qui applique les règles et les droits.</p>
 
 <h2 id="rapports">Rapports et tableaux de bord<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
@@ -140,8 +172,18 @@ try {
 <b>GROUP BY</b> l.genre;</pre>
 <p>Ce que la direction voit, une fois la vue mise en forme (données du script fourni) :</p>
 <div class="tw"><table><caption style="text-align:left;font-weight:700;padding-bottom:8px">Prêts par genre, de janvier à mars 2027</caption><tr><th>Genre</th><th>Prêts</th><th style="width:45%">Part</th><th>En cours</th></tr><tr><td>Roman</td><td>7</td><td><div class="bar" style="width:58%"></div>58 %</td><td>3</td></tr><tr><td>Récit</td><td>2</td><td><div class="bar" style="width:17%"></div>17 %</td><td>0</td></tr><tr><td>Jeunesse</td><td>1</td><td><div class="bar" style="width:8%"></div>8 %</td><td>0</td></tr><tr><td>Recueil</td><td>1</td><td><div class="bar" style="width:8%"></div>8 %</td><td>0</td></tr><tr><td>Théâtre</td><td>1</td><td><div class="bar" style="width:8%"></div>8 %</td><td>0</td></tr></table></div>
+<figure class="fig"><svg viewBox="0 0 860 130" role="img" aria-label="Du stockage à la décision : tables, vue, outil, tableau de bord, décision" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-chainerapport" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="36" width="130" height="56" fill="#fff"/><path d="M140,36H10V92H140" fill="none" stroke="#16294D" stroke-width="1.5"/><text x="75.0" y="60.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Tables</text><text x="75.0" y="77.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">emprunt, livre</text><path d="M140,64 L178,64" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-chainerapport)"/><path d="M320,64 L358,64" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-chainerapport)"/><path d="M500,64 L538,64" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-chainerapport)"/><path d="M680,64 L718,64" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-chainerapport)"/><rect x="180" y="36" width="140" height="56" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="250.0" y="60.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Vue SQL</text><text x="250.0" y="77.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">le calcul</text><rect x="360" y="36" width="140" height="56" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="430.0" y="60.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Outil</text><text x="430.0" y="77.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Metabase, Excel</text><rect x="540" y="36" width="140" height="56" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="610.0" y="60.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Tableau de bord</text><text x="610.0" y="77.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">4 indicateurs</text><rect x="720" y="36" width="130" height="56" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="785.0" y="60.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Décision</text><text x="785.0" y="77.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">acheter, relancer</text></svg></figure>
+<h3>Construire un tableau de bord en cinq étapes</h3>
+<ol><li><strong>La décision</strong> : « Quels genres racheter ce trimestre ? »</li><li><strong>L'indicateur</strong> (KPI) : prêts par genre, part des livres jamais empruntés, taux de retard.</li><li><strong>Le calcul</strong> : une vue SQL par indicateur, vérifiée à la main sur quelques lignes.</li><li><strong>L'affichage</strong> : un chiffre pour un total, des barres pour comparer, une ligne pour une évolution.</li><li><strong>Le seuil</strong> : à partir de quelle valeur faut-il agir ?</li></ol>
+<pre class="code" tabindex="0"><i class="c">-- Taux de retard au 31 mars 2027, en pour cent</i>
+<b>SELECT</b> ROUND(100 * SUM(DATEDIFF(COALESCE(date_retour, <i class="s">'2027-03-31'</i>), date_emprunt) &gt; 21)
+             / COUNT(*), 1) <b>AS</b> taux_retard
+<b>FROM</b> emprunt;</pre>
 <h3>Trois façons de le produire</h3>
 <ul><li><strong>Sans code</strong> : ouvre la vue dans phpMyAdmin ou HeidiSQL, puis exporte en CSV ou PDF.</li><li><strong>Générateur de rapports</strong> : connecte Metabase ou Power BI à la vue, choisis le tableau ou le graphique.</li><li><strong>Avec code</strong> : une page PHP lit la vue et affiche le tableau.</li></ul>
+<h3>Produire le rapport dans Excel, pas à pas</h3>
+<ol><li>Dans HeidiSQL, exécute <code>SELECT * FROM v_rapport_genre;</code>.</li><li>Clic droit sur le résultat, puis « Exporter les lignes de la grille ». Choisis CSV.</li><li>Dans Excel : Données, « À partir d'un fichier texte/CSV ». Vérifie l'encodage UTF-8 et le séparateur.</li><li>Vérifie le total : 12 prêts. S'il est différent, arrête-toi et cherche pourquoi.</li><li>Insertion, graphique à barres. Genre à gauche, nombre de prêts en longueur.</li><li>Ajoute un titre avec la période, l'unité, la date d'édition et ton nom.</li><li>Écris une phrase de conclusion : « Le roman représente 58 % des prêts. »</li><li>Exporte en PDF.</li></ol>
+<p>Avec un générateur comme Metabase ou Power BI, le chemin est le même : se connecter avec un compte en lecture seule, choisir la vue, choisir le graphique, ajouter un filtre de période, partager. L'avantage est la mise à jour automatique.</p>
 <div class="note"><strong class="boxlab">À retenir</strong><p>Un bon indicateur a un titre, une période, une unité et un point de comparaison. Donne au générateur un compte en lecture seule, limité aux vues.</p></div>
 
 <div class="note"><strong class="boxlab">À retenir</strong><p>Une application complète, de la page de connexion à la suppression : <a href="LO2_Application_PHP_GESCOM.html">application web sur GESCOM, pas à pas</a>.</p></div>

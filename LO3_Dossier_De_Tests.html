@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construire son dossier de tests, pas à pas | Unit 4</title>
+<meta name="description" content="La grande bibliothèque est livrée. Avant de l&#x27;accepter, on la teste : dix étapes, 32 tests à relancer, trois défauts à corriger et un rapport à signer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+.res td{font-size:15px}.res .ko td{background:#FBE3E3}.guichet{border:1px solid var(--border);border-radius:5px;margin:18px 0;background:#fff;overflow:hidden}.guichet .bar{display:flex;justify-content:space-between;align-items:center;background:#16294D;color:#fff;padding:10px 18px}.guichet .in2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;padding:20px}.guichet label{display:block;font-weight:500;margin:0 0 5px}.guichet .c{margin-bottom:14px}.guichet dialog{border:1px solid #B26A00;border-radius:5px;padding:22px;max-width:420px}.guichet dialog::backdrop{background:rgba(18,22,28,.5)}.guichet svg{width:100%;height:auto;display:block}.guichet [data-salle]{cursor:pointer}.guichet [data-salle]:focus-visible{outline:3px solid #B26A00}</style>
+</head>
+<body style="--accent:#F2B65A" data-page="Dossier de tests">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO3 · Application guidée · Semaines S24 et S25</div><h1>Construire son dossier de tests, pas à pas</h1><p>La grande bibliothèque est livrée. Avant de l'accepter, on la teste : dix étapes, 32 tests à relancer, trois défauts à corriger et un rapport à signer.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#vue">Ce que tu vas construire</a><a href="#exigences">Étape 1 : numéroter les exigences</a><a href="#plan">Étape 2 : écrire le plan de test</a><a href="#donnees">Étape 3 : choisir les données de test</a><a href="#cas">Étape 4 : écrire un cas de test</a><a href="#executer">Étape 5 : exécuter les 32 tests</a><a href="#blanche">Étape 6 : ouvrir la boîte blanche</a><a href="#ecran">Étape 7 : tester l'interface</a><a href="#systeme">Étape 8 : tester le système entier</a><a href="#corriger">Étape 9 : corriger et rejouer</a><a href="#rapport">Étape 10 : écrire le rapport</a><a href="#modele">Le modèle à remplir</a><a href="#exos">Exercices</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<h2 id="vue">Ce que tu vas construire<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>Un développeur a livré la base de la grande bibliothèque. La directrice te demande : « Est-ce que je peux l'utiliser lundi ? » Ton dossier de tests répond à cette question avec des preuves.</p>
+<figure class="fig"><svg viewBox="0 0 860 220" role="img" aria-label="Cycle de test : planifier, exécuter, comparer, signaler, corriger, retester" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-cycletest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><path d="M150,56 L178,56" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/><path d="M330,56 L358,56" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/><path d="M510,56 L538,56" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/><path d="M690,56 L718,56" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/><rect x="10" y="30" width="140" height="52" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="80.0" y="52.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">1. Planifier</text><text x="80.0" y="69.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">exigence, données</text><rect x="180" y="30" width="150" height="52" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="255.0" y="60.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">2. Écrire l&#x27;attendu</text><rect x="360" y="30" width="150" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="435.0" y="52.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">3. Exécuter</text><text x="435.0" y="69.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">capture</text><polygon points="616,18.0 691.0,56 616,94.0 541.0,56" fill="#FDF1DD" stroke="#B26A00" stroke-width="1.5"/><text x="616" y="52.5" font-size="13" text-anchor="middle" fill="#12161C" font-weight="500">Obtenu =</text><text x="616" y="68.6" font-size="13" text-anchor="middle" fill="#12161C" font-weight="500">attendu ?</text><rect x="720" y="30" width="130" height="52" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="785.0" y="52.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Réussi</text><text x="785.0" y="69.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">archiver</text><text x="704" y="48" font-size="12" text-anchor="middle" fill="#12161C" font-weight="400">oui</text><path d="M610,94 L610,150" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/><text x="620" y="124" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">non</text><rect x="530" y="152" width="160" height="52" rx="3" fill="#FDF1DD" stroke="#16294D" stroke-width="1.5"/><text x="610.0" y="174.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">4. Fiche de défaut</text><text x="610.0" y="191.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">gravité</text><path d="M530,178 L452,178" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/><rect x="290" y="152" width="160" height="52" rx="3" fill="#FDF1DD" stroke="#16294D" stroke-width="1.5"/><text x="370.0" y="174.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">5. Corriger</text><text x="370.0" y="191.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">le script</text><path d="M290,178 L212,178" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/><rect x="50" y="152" width="160" height="52" rx="3" fill="#FDF1DD" stroke="#16294D" stroke-width="1.5"/><text x="130.0" y="174.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">6. Rejouer tous</text><text x="130.0" y="191.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">les tests</text><path d="M130,152 L130,120 L435,120 L435,84" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-cycletest)"/></svg></figure>
+<div class="tw"><table><tr><th>Étape</th><th>Tu produis</th><th>Critère</th></tr>
+<tr><td>1. Numéroter les exigences</td><td>La liste EU et ES</td><td>P4</td></tr>
+<tr><td>2. Écrire le plan</td><td>Une page de plan de test</td><td>P4</td></tr>
+<tr><td>3. Choisir les données</td><td>Un tableau de valeurs justifiées</td><td>P4, M4</td></tr>
+<tr><td>4. Écrire les cas</td><td>Une fiche par test</td><td>P4</td></tr>
+<tr><td>5. Exécuter</td><td>Un carnet : attendu, obtenu, verdict</td><td>P4</td></tr>
+<tr><td>6. Ouvrir le code</td><td>Les branches parcourues</td><td>P4, M4</td></tr>
+<tr><td>7. Tester l'interface</td><td>Aide, pop-ups, zones cliquables, messages</td><td>P4</td></tr>
+<tr><td>8. Tester le système</td><td>Parcours complet, robustesse, vitesse, droits</td><td>P4</td></tr>
+<tr><td>9. Corriger et rejouer</td><td>Une fiche par défaut</td><td>P4</td></tr>
+<tr><td>10. Conclure</td><td>Le rapport et son évaluation</td><td>M4</td></tr></table></div>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Prépare ton poste : installe <a href="grande_bibliotheque_mysql.sql" download>grande_bibliotheque</a> dans MySQL. Le modèle est rappelé dans le <a href="LO2_MPD_Pas_A_Pas.html">MPD pas à pas</a>. Tous les résultats de cette page viennent d'une exécution réelle avec MySQL 8.0.</p></div>
+
+<h2 id="exigences">Étape 1 : numéroter les exigences<span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span></h2>
+<p>Un test vérifie toujours une exigence. Reprends celles de LO1 et donne un numéro à chacune : <strong>EU</strong> pour l'utilisateur, <strong>ES</strong> pour le système.</p>
+<div class="tw"><table><tr><th>N°</th><th>Exigence</th></tr>
+<tr><td>EU1</td><td>La bibliothécaire enregistre un emprunt pour un inscrit et un exemplaire.</td></tr>
+<tr><td>EU2</td><td>Elle voit la date de retour prévue.</td></tr>
+<tr><td>EU3</td><td>Elle obtient la liste des emprunts en retard à une date donnée.</td></tr>
+<tr><td>EU4</td><td>Elle retrouve un livre, même si l'œuvre est anonyme.</td></tr>
+<tr><td>ES1</td><td>La base respecte le MLD : 9 tables, 8 clés étrangères, une clé primaire partout.</td></tr>
+<tr><td>ES2</td><td>L'année d'un livre va de 1450 à 2100, bornes comprises.</td></tr>
+<tr><td>ES3</td><td>Le délai va de 1 à 60 jours.</td></tr>
+<tr><td>ES4</td><td>L'e-mail d'un inscrit est obligatoire, unique et contient un @.</td></tr>
+<tr><td>ES5</td><td>Le nom d'un inscrit n'est jamais vide.</td></tr>
+<tr><td>ES6</td><td>Un emprunt désigne toujours un inscrit et un exemplaire qui existent.</td></tr>
+<tr><td>ES7</td><td>Une opération interrompue ne laisse aucune trace.</td></tr>
+<tr><td>ES8</td><td>La recherche par date répond en moins de 2 secondes avec 50 000 emprunts.</td></tr>
+<tr><td>ES9</td><td>La pénalité est gratuite jusqu'à 3 jours de retard compris. Ensuite, elle vaut 0.50 CHF par jour de retard, avec un maximum de 20 CHF.</td></tr>
+<tr><td>ES10</td><td>Le compte de lecture consulte le catalogue, sans rien modifier ni voir les inscrits.</td></tr></table></div>
+<div class="exo-item"><label for="p1"><span class="crit p">P4</span> À toi : écris deux exigences qui manquent à cette liste, une EU et une ES. Elles doivent pouvoir se tester.</label><textarea id="p1" data-q="p1" style="min-height:120px"></textarea></div>
+
+<h2 id="plan">Étape 2 : écrire le plan de test<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>Le plan se rédige avant le premier test. Réponds à sept questions, une ligne chacune.</p>
+<div class="tw"><table><tr><th>Question</th><th>Plan de la grande bibliothèque</th></tr>
+<tr><td>Quoi ?</td><td>La base, la fonction <code>penalite</code> et l'écran du guichet</td></tr>
+<tr><td>Quoi pas ?</td><td>L'impression des cartes et le site public, livrés plus tard</td></tr>
+<tr><td>Avec quoi ?</td><td>MySQL 8.0 ou 8.4, HeidiSQL, Firefox et Chrome, base relancée avant chaque campagne</td></tr>
+<tr><td>Qui ?</td><td>Une personne exécute, une autre vérifie et signe</td></tr>
+<tr><td>Quand ?</td><td>Séance S24 : tests de la base. Séance S25 : interface, corrections, rapport</td></tr>
+<tr><td>Quand s'arrête-t-on ?</td><td>Chaque exigence a au moins un test, et aucun défaut grave ne reste ouvert</td></tr>
+<tr><td>Que faire d'un défaut ?</td><td>Une fiche, une gravité, une correction, puis tous les tests rejoués</td></tr></table></div>
+<p>La <strong>gravité</strong> se décide à l'avance. <em>Bloquante</em> : la tâche est impossible ou une donnée est perdue. <em>Majeure</em> : le résultat est faux. <em>Mineure</em> : c'est gênant, mais on peut travailler.</p>
+
+<h2 id="donnees">Étape 3 : choisir les données de test<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span></h2>
+<p>Pour chaque exigence, pose trois questions. Quelle valeur normale ? Quelles bornes ? Quelle valeur interdite ? Voici le raisonnement pour le délai, de 1 à 60 jours.</p>
+<div class="tw"><table><tr><th>Valeur</th><th>Classe</th><th>Attendu</th><th>Quel défaut révèle-t-elle ?</th></tr>
+<tr><td>0</td><td>Trop petite, juste avant la borne</td><td>Refus</td><td><code>&gt;= 0</code> écrit à la place de <code>&gt;= 1</code></td></tr>
+<tr><td>1</td><td>Valide, borne basse</td><td>Accepté</td><td><code>&gt; 1</code> écrit à la place de <code>&gt;= 1</code></td></tr>
+<tr><td>21</td><td>Valide, cas courant</td><td>Accepté</td><td>Une contrainte trop stricte</td></tr>
+<tr><td>60</td><td>Valide, borne haute</td><td>Accepté</td><td><code>&lt; 60</code> écrit à la place de <code>&lt;= 60</code></td></tr>
+<tr><td>61</td><td>Trop grande, juste après la borne</td><td>Refus</td><td>Une borne oubliée</td></tr></table></div>
+<p>Une colonne texte a aussi ses cas limites : absente (<code>NULL</code>), vide (<code>''</code>), trop longue, avec une apostrophe (<code>D'Angelo</code>), avec un accent (<code>Müller</code>).</p>
+<div class="exo-item"><label for="p2"><span class="crit m">M4</span> À toi : fais le même tableau pour ES9, la pénalité. Combien de valeurs te faut-il, et pourquoi pas moins ?</label><textarea id="p2" data-q="p2" style="min-height:130px"></textarea></div>
+
+<h2 id="cas">Étape 4 : écrire un cas de test<span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>Voici comment naît une fiche, en six gestes. On teste ES4 : « l'e-mail contient un @ ».</p>
+<ol><li><strong>Choisis l'exigence</strong> : ES4.</li><li><strong>Choisis la valeur</strong> : <code>lina</code>, un texte sans @.</li><li><strong>Écris l'action exacte</strong>, que n'importe qui peut recopier.</li><li><strong>Écris l'attendu</strong> avant d'exécuter : un refus.</li><li><strong>Exécute</strong> et note l'obtenu, sans l'interpréter.</li><li><strong>Compare</strong> et donne le verdict.</li></ol>
+<div class="tw"><table><tr><th>Champ</th><th>Fiche T15</th></tr>
+<tr><td>Exigence</td><td>ES4</td></tr><tr><td>Type, modèle</td><td>Validation, boîte noire</td></tr>
+<tr><td>Conditions de départ</td><td>Base relancée, deux inscrits</td></tr>
+<tr><td>Action</td><td><code>INSERT INTO inscrit (nom_i, prenom_i, email_i) VALUES ('Test', 'Un', 'lina');</code></td></tr>
+<tr><td>Attendu</td><td>Refus par une contrainte, erreur 3819</td></tr>
+<tr><td>Obtenu</td><td>1 ligne insérée</td></tr>
+<tr><td>Verdict</td><td><strong>Échoué</strong> : défaut D01</td></tr>
+<tr><td>Justification</td><td>C'est la plus petite faute de format. Une adresse complète n'aurait rien prouvé.</td></tr></table></div>
+<h3>Les numéros d'erreur à connaître</h3>
+<div class="tw"><table><tr><th>Numéro</th><th>Sens</th><th>Contrainte</th></tr>
+<tr><td>1048</td><td>La valeur ne peut pas être NULL</td><td><code>NOT NULL</code></td></tr>
+<tr><td>1062</td><td>Doublon</td><td><code>PRIMARY KEY</code>, <code>UNIQUE</code></td></tr>
+<tr><td>1451</td><td>On ne peut pas supprimer un parent utilisé</td><td><code>FOREIGN KEY</code></td></tr>
+<tr><td>1452</td><td>Le parent n'existe pas</td><td><code>FOREIGN KEY</code></td></tr>
+<tr><td>3819</td><td>Règle non respectée (4025 dans MariaDB)</td><td><code>CHECK</code></td></tr>
+<tr><td>1142</td><td>Commande interdite à ce compte</td><td><code>GRANT</code></td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Un refus ne suffit pas : il faut <strong>le bon refus</strong>. Une faute de frappe dans ton <code>INSERT</code> donne aussi une erreur, mais elle ne prouve rien sur la contrainte.</p></div>
+
+<h2 id="executer">Étape 5 : exécuter les 32 tests<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p>Tu peux exécuter chaque test à la main. Pour pouvoir tout rejouer après une correction, on les a mis dans des scripts.</p>
+<div class="tw"><table><tr><th>Ordre</th><th>Script</th><th>Ce qu'il fait</th></tr>
+<tr><td>0</td><td><a href="grande_bibliotheque_mysql.sql" download>grande_bibliotheque_mysql.sql</a></td><td>Recrée la base propre</td></tr>
+<tr><td>1</td><td><a href="tests/1_preparer.sql" download>1_preparer.sql</a></td><td>Crée le carnet, les outils de test et la fonction livrée</td></tr>
+<tr><td>2</td><td><a href="tests/2_executer.sql" download>2_executer.sql</a></td><td>Exécute les 32 tests, affiche le carnet, la matrice et le bilan</td></tr>
+<tr><td>3</td><td><a href="tests/3_corriger.sql" download>3_corriger.sql</a></td><td>Corrige les défauts. Ne l'ouvre pas avant l'étape 9.</td></tr>
+<tr><td>4</td><td><a href="tests/4_vitesse_et_droits.sql" download>4_vitesse_et_droits.sql</a></td><td>Teste la vitesse et les droits d'accès</td></tr></table></div>
+<h3>Comment le script teste-t-il un refus ?</h3>
+<p>Il essaie l'action, attrape le numéro de l'erreur, annule tout, puis compare. Voici le cœur de l'outil :</p>
+<pre class="code" tabindex="0">DECLARE CONTINUE HANDLER <b>FOR</b> SQLEXCEPTION
+  GET DIAGNOSTICS CONDITION 1 v_erreur = MYSQL_ERRNO;  <i class="c"> -- garde le numéro</i>
+<b>START TRANSACTION</b>;
+PREPARE essai <b>FROM</b> @requete;
+EXECUTE essai;                                         <i class="c"> -- l'action à tester</i>
+<b>ROLLBACK</b>;                                              <i class="c"> -- la base reste propre</i></pre>
+<p>Ajouter un test tient alors en une ligne : identifiant, exigence, famille, objectif, action, attendu.</p>
+<pre class="code" tabindex="0">CALL tester_action(<i class="s">'T12'</i>, <i class="s">'ES3'</i>, <i class="s">'Validation'</i>, <i class="s">'Délai de 61 jours'</i>,
+  "<b>INSERT INTO</b> emprunt (date_em, delais_em, id_i, ref_e) <b>VALUES</b> (<i class="s">'2027-03-31'</i>, 61, 1, <i class="s">'MIS-02'</i>)",
+  <i class="s">'erreur 3819'</i>);</pre>
+<h3>Le carnet obtenu</h3>
+<div class="tw"><table class="res"><tr><th>Test</th><th>Exigence</th><th>Objectif</th><th>Attendu</th><th>Obtenu</th><th>Verdict</th></tr><tr><td colspan="6"><strong>Structure</strong></td></tr>
+<tr><td>T01</td><td>ES1</td><td>La base contient 9 tables</td><td>9</td><td>9</td><td>Réussi</td></tr>
+<tr><td>T02</td><td>ES1</td><td>La base contient 8 clés étrangères</td><td>8</td><td>8</td><td>Réussi</td></tr>
+<tr><td>T03</td><td>ES1</td><td>Aucune table sans clé primaire</td><td>0</td><td>0</td><td>Réussi</td></tr>
+<tr><td>T04</td><td>ES8</td><td>Un index existe sur la date d'emprunt</td><td>1</td><td>1</td><td>Réussi</td></tr>
+<tr><td colspan="6"><strong>Validation</strong></td></tr>
+<tr><td>T05</td><td>ES2</td><td>Année 1449, juste avant la borne</td><td>erreur 3819</td><td>erreur 3819</td><td>Réussi</td></tr>
+<tr><td>T06</td><td>ES2</td><td>Année 1450, borne basse</td><td>accepté</td><td>accepté</td><td>Réussi</td></tr>
+<tr><td>T07</td><td>ES2</td><td>Année 2100, borne haute</td><td>accepté</td><td>accepté</td><td>Réussi</td></tr>
+<tr><td>T08</td><td>ES2</td><td>Année 2101, juste après la borne</td><td>erreur 3819</td><td>erreur 3819</td><td>Réussi</td></tr>
+<tr><td>T09</td><td>ES3</td><td>Délai de 0 jour</td><td>erreur 3819</td><td>erreur 3819</td><td>Réussi</td></tr>
+<tr><td>T10</td><td>ES3</td><td>Délai de 1 jour</td><td>accepté</td><td>accepté</td><td>Réussi</td></tr>
+<tr><td>T11</td><td>ES3</td><td>Délai de 60 jours</td><td>accepté</td><td>accepté</td><td>Réussi</td></tr>
+<tr><td>T12</td><td>ES3</td><td>Délai de 61 jours</td><td>erreur 3819</td><td>erreur 3819</td><td>Réussi</td></tr>
+<tr><td>T13</td><td>ES4</td><td>E-mail déjà utilisé</td><td>erreur 1062</td><td>erreur 1062</td><td>Réussi</td></tr>
+<tr><td>T14</td><td>ES4</td><td>E-mail absent</td><td>erreur 1048</td><td>erreur 1048</td><td>Réussi</td></tr>
+<tr class=ko><td>T15</td><td>ES4</td><td>E-mail sans @</td><td>erreur 3819</td><td>accepté</td><td><strong>Échoué</strong></td></tr>
+<tr class=ko><td>T16</td><td>ES5</td><td>Nom vide</td><td>erreur 3819</td><td>accepté</td><td><strong>Échoué</strong></td></tr>
+<tr><td colspan="6"><strong>Cohérence</strong></td></tr>
+<tr><td>T17</td><td>ES6</td><td>Emprunt d'un inscrit inconnu</td><td>erreur 1452</td><td>erreur 1452</td><td>Réussi</td></tr>
+<tr><td>T18</td><td>ES6</td><td>Emprunt d'un exemplaire inconnu</td><td>erreur 1452</td><td>erreur 1452</td><td>Réussi</td></tr>
+<tr><td>T19</td><td>ES6</td><td>Supprimer un exemplaire emprunté</td><td>erreur 1451</td><td>erreur 1451</td><td>Réussi</td></tr>
+<tr><td>T20</td><td>ES6</td><td>Supprimer un exemplaire jamais emprunté</td><td>accepté</td><td>accepté</td><td>Réussi</td></tr>
+<tr><td colspan="6"><strong>Fonctionnel</strong></td></tr>
+<tr><td>T21</td><td>EU1</td><td>Enregistrer un emprunt normal</td><td>accepté</td><td>accepté</td><td>Réussi</td></tr>
+<tr><td>T22</td><td>EU2</td><td>Retour prévu : 1er mars + 21 jours</td><td>2027-03-22</td><td>2027-03-22</td><td>Réussi</td></tr>
+<tr><td>T23</td><td>EU3</td><td>Retards au 22 mars, dernier jour permis</td><td>0</td><td>0</td><td>Réussi</td></tr>
+<tr><td>T24</td><td>EU3</td><td>Retards au 23 mars, premier jour de retard</td><td>1</td><td>1</td><td>Réussi</td></tr>
+<tr><td>T25</td><td>EU4</td><td>Une œuvre anonyme apparaît dans la recherche</td><td>1</td><td>1</td><td>Réussi</td></tr>
+<tr><td>T26</td><td>ES7</td><td>Après ROLLBACK, aucun emprunt en plus</td><td>0</td><td>0</td><td>Réussi</td></tr>
+<tr><td colspan="6"><strong>Boîte blanche</strong></td></tr>
+<tr><td>T27</td><td>ES9</td><td>Pénalité pour 0 jour</td><td>0.00</td><td>0.00</td><td>Réussi</td></tr>
+<tr><td>T28</td><td>ES9</td><td>Pénalité pour 2 jours</td><td>0.00</td><td>0.00</td><td>Réussi</td></tr>
+<tr class=ko><td>T29</td><td>ES9</td><td>Pénalité pour 3 jours, fin de la tolérance</td><td>0.00</td><td>1.50</td><td><strong>Échoué</strong></td></tr>
+<tr><td>T30</td><td>ES9</td><td>Pénalité pour 4 jours</td><td>2.00</td><td>2.00</td><td>Réussi</td></tr>
+<tr><td>T31</td><td>ES9</td><td>Pénalité pour 40 jours, maximum atteint</td><td>20.00</td><td>20.00</td><td>Réussi</td></tr>
+<tr><td>T32</td><td>ES9</td><td>Pénalité pour 41 jours, maximum dépassé</td><td>20.00</td><td>20.00</td><td>Réussi</td></tr>
+</table></div>
+<p>Bilan : <strong>32 tests, 29 réussis, 3 échoués</strong>. Un échec n'est pas une mauvaise nouvelle : le défaut est trouvé avant l'ouverture.</p>
+<h3>La matrice de traçabilité</h3>
+<div class="tw"><table><tr><th>Exigence</th><th>Tests</th><th>État</th></tr>
+<tr><td>EU1, EU2</td><td>T21, T22</td><td>Vérifiées</td></tr><tr><td>EU3</td><td>T23, T24</td><td>Vérifiée</td></tr><tr><td>EU4</td><td>T25</td><td>Vérifiée</td></tr>
+<tr><td>ES1</td><td>T01, T02, T03</td><td>Vérifiée</td></tr><tr><td>ES2</td><td>T05 à T08</td><td>Vérifiée</td></tr><tr><td>ES3</td><td>T09 à T12</td><td>Vérifiée</td></tr>
+<tr><td>ES4</td><td>T13, T14, T15</td><td><strong>T15 échoué</strong></td></tr><tr><td>ES5</td><td>T16</td><td><strong>T16 échoué</strong></td></tr><tr><td>ES6</td><td>T17 à T20</td><td>Vérifiée</td></tr>
+<tr><td>ES7</td><td>T26</td><td>Vérifiée</td></tr><tr><td>ES8</td><td>T04, puis étape 8</td><td>À mesurer</td></tr><tr><td>ES9</td><td>T27 à T32</td><td><strong>T29 échoué</strong></td></tr><tr><td>ES10</td><td>Étape 8</td><td>À tester</td></tr></table></div>
+<div class="exo-item"><label for="p3"><span class="crit p">P4</span> À toi : ajoute deux tests au script avec <code>tester_action</code> ou <code>tester_valeur</code>. Choisis une exigence peu testée. Colle ici tes deux lignes et leur résultat.</label><textarea id="p3" data-q="p3" style="min-height:130px"></textarea></div>
+
+<h2 id="blanche">Étape 6 : ouvrir la boîte blanche<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>T29 a échoué. En boîte noire, on sait seulement que 3 jours coûtent 1.50 au lieu de 0. Pour comprendre, on ouvre le code.</p>
+<pre class="code" tabindex="0"><b>IF</b> p_jours &lt; 3 <b>THEN</b>                <i class="c"> -- branche 1</i>
+  RETURN 0;
+ELSEIF p_jours * 0.50 &gt; 20 <b>THEN</b>    <i class="c"> -- branche 2</i>
+  RETURN 20;
+<b>ELSE</b>                                <i class="c"> -- branche 3</i>
+  RETURN p_jours * 0.50;
+<b>END</b> <b>IF</b>;</pre>
+<p>Dessine la règle voulue par le client, puis compare avec le code, condition par condition.</p>
+<figure class="fig"><svg viewBox="0 0 860 300" role="img" aria-label="Fonction pénalité : trois branches selon le nombre de jours de retard" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-penalite" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="20" y="40" width="140" height="50" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="90.0" y="69.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">p_jours</text><path d="M160,65 L208,65" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-penalite)"/><polygon points="300,17.0 392.0,65 300,113.0 208.0,65" fill="#FDF1DD" stroke="#B26A00" stroke-width="1.5"/><text x="300" y="69.5" font-size="13" text-anchor="middle" fill="#12161C" font-weight="500">jours &lt;= 3 ?</text><path d="M392,65 L478,65" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-penalite)"/><text x="434" y="56" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">non</text><polygon points="570,17.0 662.0,65 570,113.0 478.0,65" fill="#FDF1DD" stroke="#B26A00" stroke-width="1.5"/><text x="570" y="61.5" font-size="13" text-anchor="middle" fill="#12161C" font-weight="500">jours x 0.50</text><text x="570" y="77.6" font-size="13" text-anchor="middle" fill="#12161C" font-weight="500">&gt; 20 ?</text><path d="M300,113 L300,178" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-penalite)"/><text x="310" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">oui</text><path d="M570,113 L570,178" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-penalite)"/><text x="580" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">oui</text><path d="M662,65 L765,65 L765,178" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-penalite)"/><text x="700" y="56" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">non</text><rect x="210" y="180" width="180" height="56" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="300.0" y="204.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Branche 1</text><text x="300.0" y="221.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">0.00 CHF</text><rect x="480" y="180" width="180" height="56" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="570.0" y="204.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Branche 2</text><text x="570.0" y="221.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">20.00 CHF</text><rect x="676" y="180" width="176" height="56" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="764.0" y="204.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Branche 3</text><text x="764.0" y="221.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">jours x 0.50</text><text x="300" y="262" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">tester 0, 2 et 3</text><text x="570" y="262" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">tester 41</text><text x="764" y="262" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">tester 4 et 40</text><text x="430" y="290" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">Schéma de la règle voulue par le client.</text></svg></figure>
+<div class="tw"><table><tr><th>Branche</th><th>Tests qui y passent</th><th>Verdict</th></tr>
+<tr><td>1. Gratuit</td><td>T27 (0 jour), T28 (2 jours)</td><td>Réussis</td></tr>
+<tr><td>2. Maximum</td><td>T32 (41 jours)</td><td>Réussi</td></tr>
+<tr><td>3. Calcul</td><td>T30 (4 jours), T31 (40 jours), et T29 par erreur</td><td>T29 devait passer par la branche 1</td></tr></table></div>
+<p>La <strong>couverture des branches</strong> est de 3 sur 3, soit 100 %. Pourtant, sans la valeur 3, le défaut serait passé inaperçu. Couvrir le code ne suffit pas : il faut aussi les bonnes valeurs.</p>
+<div class="exo-item"><label for="p4"><span class="crit m">M4</span> Avec 0, 10 et 50 jours, les trois branches sont parcourues. Ces trois tests suffisent-ils ? Explique.</label><textarea id="p4" data-q="p4" style="min-height:120px"></textarea></div>
+
+<h2 id="ecran">Étape 7 : tester l'interface<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p>Un écran a ses propres défauts. Quatre éléments sont souvent oubliés :</p>
+<figure class="fig"><svg viewBox="0 0 860 330" role="img" aria-label="Écran annoté : menu, zone cliquable, champ validé, message, pop-up et aide" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-anatomie" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="150" y="14" width="560" height="300" fill="#fff" stroke="#16294D" stroke-width="1.5"/><rect x="150" y="14" width="560" height="34" fill="#16294D"/><text x="166" y="36" font-size="14" text-anchor="start" fill="#fff" font-weight="700">Bibliothèque</text><text x="520" y="36" font-size="14" text-anchor="start" fill="#fff" font-weight="400">Prêts   Catalogue   Aide</text><text x="170" y="76" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Référence *</text><rect x="170" y="84" width="200" height="30" rx="3" fill="#fff" stroke="#A32020" stroke-width="1.5"/><text x="270.0" y="103.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="400">MIS-99</text><text x="170" y="132" font-size="12" text-anchor="start" fill="#A32020" font-weight="400">Référence inconnue. Exemple : MIS-01</text><rect x="170" y="150" width="130" height="34" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="235.0" y="171.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Enregistrer</text><rect x="170" y="214" width="200" height="80" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="270.0" y="258.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Plan des salles</text><rect x="420" y="150" width="260" height="140" rx="3" fill="#fff" stroke="#B26A00" stroke-width="1.5"/><text x="550" y="180" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Supprimer ce prêt ?</text><text x="550" y="204" font-size="12" text-anchor="middle" fill="#12161C" font-weight="400">Cette action est définitive.</text><rect x="436" y="226" width="110" height="34" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="491.0" y="247.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Annuler</text><rect x="556" y="226" width="110" height="34" rx="3" fill="#A32020" stroke="#16294D" stroke-width="1.5"/><text x="611.0" y="247.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Supprimer</text><path d="M738,30 L690,30" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-anatomie)"/><path d="M130,99 L168,99" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-anatomie)"/><path d="M130,254 L168,254" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-anatomie)"/><path d="M738,200 L682,200" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-anatomie)"/><text x="744" y="28" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">menu d&#x27;aide</text><text x="744" y="46" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">(4)</text><text x="66" y="95" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">champ validé</text><text x="66" y="113" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">(1)</text><text x="66" y="250" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">zone cliquable</text><text x="66" y="268" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">(2)</text><text x="744" y="198" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">pop-up (3)</text></svg></figure>
+<div class="tw"><table><tr><th>Élément</th><th>Tests à faire</th></tr>
+<tr><td>Validation d'un champ</td><td>Valeur juste, fausse, vide. Le message nomme-t-il le champ ? La saisie est-elle conservée ?</td></tr>
+<tr><td>Zone cliquable (hot-spot)</td><td>Toute la surface réagit-elle ? Mène-t-elle au bon endroit ? Peut-on l'atteindre au clavier ?</td></tr>
+<tr><td>Pop-up</td><td>Annuler ne change rien ? Échap ferme ? Le texte dit-il ce qui va se passer ?</td></tr>
+<tr><td>Menu d'aide</td><td>S'ouvre-t-il ? Parle-t-il de l'écran affiché ? Donne-t-il un exemple ?</td></tr></table></div>
+<h3>À toi : teste le guichet</h3>
+<p>Ce que le client a demandé :</p>
+<div class="tw"><table><tr><th>N°</th><th>Exigence de l'écran</th></tr>
+<tr><td>I1</td><td>Après une erreur, la saisie reste dans les champs.</td></tr><tr><td>I2</td><td>Chaque message nomme le champ et dit comment corriger.</td></tr>
+<tr><td>I3</td><td>« Aide » décrit l'écran du guichet.</td></tr><tr><td>I4</td><td>La touche Échap ferme chaque fenêtre, sans rien changer.</td></tr>
+<tr><td>I5</td><td>Sur le plan, toute la surface d'une salle est cliquable.</td></tr><tr><td>I6</td><td>Chaque salle affiche son propre nom.</td></tr>
+<tr><td>I7</td><td>La suppression demande une confirmation.</td></tr></table></div>
+<div class="guichet"><div class="bar"><strong>Guichet</strong><button type="button" class="ghost" id="gBtnAide" style="background:#fff">Aide</button></div>
+<div class="in2"><form id="gForm" novalidate>
+<div class="c"><label for="gRef">Référence de l'exemplaire</label><input type="text" id="gRef" autocomplete="off"></div>
+<div class="c"><label for="gDelai">Délai en jours</label><input type="text" inputmode="numeric" id="gDelai"></div>
+<div class="btns"><button type="submit">Enregistrer</button><button type="button" class="ghost" id="gSuppr">Supprimer l'emprunt 1</button></div>
+<p id="gMsg" role="status" style="min-height:1.6em"></p></form>
+<div><p style="margin-top:0"><strong>Plan des salles</strong> : clique sur une salle.</p>
+<svg id="gPlan" viewBox="0 0 320 190" role="group" aria-label="Plan des salles" font-family="DM Sans,system-ui,sans-serif" font-size="14" text-anchor="middle">
+<g data-salle="Salle 1 : romans" tabindex="0" role="button" aria-label="Romans"><rect x="4" y="4" width="150" height="86" fill="#E6F4F1" stroke="#0F766E"/><text x="79" y="52">Romans</text></g>
+<g data-salle="Salle 1 : romans" tabindex="0" role="button" aria-label="Poésie"><rect x="166" y="4" width="150" height="86" fill="#E6F4F1" stroke="#0F766E"/><text x="241" y="52">Poésie</text></g>
+<rect x="4" y="100" width="312" height="86" fill="#E6F4F1" stroke="#0F766E"/>
+<g data-salle="Salle 3 : récits" tabindex="0" role="button" aria-label="Récits"><rect x="124" y="130" width="72" height="26" fill="#E6F4F1"/><text x="160" y="148">Récits</text></g></svg>
+<p id="gSalle" role="status" style="min-height:1.6em"></p></div></div>
+<dialog id="gAide" aria-labelledby="gAideT"><h3 id="gAideT" style="margin-top:0">Aide : le catalogue</h3><p>Pour ajouter un livre au catalogue, saisis son titre, son année et son type, puis clique sur « Ajouter ».</p><button type="button" id="gAideFermer">Fermer</button></dialog>
+<dialog id="gPopup" aria-labelledby="gPopT"><h3 id="gPopT" style="margin-top:0">Supprimer l'emprunt n° 1 ?</h3><p>Cette action est définitive.</p><div class="btns"><button type="button" class="ghost" id="gNon">Annuler</button><button type="button" id="gOui">Supprimer</button></div></dialog></div>
+<p>L'écran contient <strong>au moins six défauts</strong>, et certaines exigences sont respectées. Note aussi les tests réussis : ils font partie de ton dossier.</p>
+<div class="exo-item"><label for="u1"><span class="crit p">P4</span> Pour chaque exigence I1 à I7 : ce que tu as fait, l'attendu, l'obtenu, le verdict.</label><textarea id="u1" data-q="u1" style="min-height:190px"></textarea></div>
+<div class="exo-item"><label for="u2"><span class="crit p">P4</span> Ouvre le <a href="assets/ecran-tests.js">code de l'écran</a>. Quels défauts y trouves-tu, et quelles lignes corriges-tu ? Lesquels viennent de la page elle-même ?</label><textarea id="u2" data-q="u2" style="min-height:130px"></textarea></div>
+
+<h2 id="systeme">Étape 8 : tester le système entier<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<h3>Le parcours complet</h3>
+<p>Un test système suit une vraie journée. Une seule personne le joue du début à la fin.</p>
+<div class="tw"><table><tr><th>Étape</th><th>Action</th><th>Attendu</th></tr>
+<tr><td>1</td><td>Inscrire Sofia Keller</td><td>Trois inscrits</td></tr>
+<tr><td>2</td><td>Lui prêter SAI-01 le 02.03.2027, 21 jours</td><td>Trois emprunts</td></tr>
+<tr><td>3</td><td>Afficher le retour prévu</td><td>23.03.2027</td></tr>
+<tr><td>4</td><td>Afficher les retards au 31.03.2027</td><td>Rochat et Keller</td></tr>
+<tr><td>5</td><td>Calculer sa pénalité au 31.03.2027, 8 jours de retard</td><td>4.00 CHF</td></tr></table></div>
+<pre class="code" tabindex="0"><b>START TRANSACTION</b>;
+<b>INSERT INTO</b> inscrit (nom_i, prenom_i, email_i) <b>VALUES</b> (<i class="s">'Keller'</i>, <i class="s">'Sofia'</i>, <i class="s">'s.keller@example.ch'</i>);
+<b>INSERT INTO</b> emprunt (date_em, delais_em, id_i, ref_e) <b>VALUES</b> (<i class="s">'2027-03-02'</i>, 21, LAST_INSERT_ID(), <i class="s">'SAI-01'</i>);
+<b>SELECT</b> i.nom_i, l.titre_l, DATE_ADD(e.date_em, INTERVAL e.delais_em DAY) <b>AS</b> retour_prevu,
+       DATEDIFF(<i class="s">'2027-03-31'</i>, e.date_em) - e.delais_em           <b>AS</b> jours_retard,
+       penalite(DATEDIFF(<i class="s">'2027-03-31'</i>, e.date_em) - e.delais_em) <b>AS</b> a_payer
+<b>FROM</b> emprunt e
+<b>JOIN</b> inscrit i    <b>ON</b> i.id_i = e.id_i
+<b>JOIN</b> exemplaire x <b>ON</b> x.ref_e = e.ref_e
+<b>JOIN</b> livre l      <b>ON</b> l.id_l = x.id_l
+<b>WHERE</b> DATEDIFF(<i class="s">'2027-03-31'</i>, e.date_em) &gt; e.delais_em
+<b>ORDER BY</b> jours_retard <b>DESC</b>;
+<b>ROLLBACK</b>;</pre>
+<div class="tw"><table><tr><th>nom_i</th><th>titre_l</th><th>retour_prevu</th><th>jours_retard</th><th>a_payer</th></tr><tr><td>Rochat</td><td>Les Misérables</td><td>2027-03-22</td><td>9</td><td>4.50</td></tr><tr><td>Keller</td><td>Une saison en enfer</td><td>2027-03-23</td><td>8</td><td>4.00</td></tr></table></div>
+<h3>La robustesse : que se passe-t-il quand tout va mal ?</h3>
+<div class="tw"><table><tr><th>Situation</th><th>Comment la provoquer</th><th>Attendu</th></tr>
+<tr><td>Coupure pendant l'enregistrement</td><td>Lance <code>START TRANSACTION</code>, un <code>INSERT</code>, puis ferme HeidiSQL</td><td>À la reconnexion, la ligne n'existe pas</td></tr>
+<tr><td>Double clic sur « Enregistrer »</td><td>Clique deux fois très vite</td><td>Un seul emprunt</td></tr>
+<tr><td>Texte étrange</td><td>Saisis <code>D'Angelo</code>, <code>Müller</code>, <code>&lt;b&gt;</code></td><td>Le texte est gardé et affiché tel quel</td></tr>
+<tr><td>Deux personnes en même temps</td><td>Ouvre deux connexions et modifie la même ligne</td><td>La deuxième attend, aucune donnée mélangée</td></tr>
+<tr><td>Serveur arrêté</td><td>Arrête le service MySQL, puis ouvre l'application</td><td>Un message clair, sans détail technique</td></tr>
+<tr><td>Panne grave</td><td>Restaure la sauvegarde d'hier dans une base de test</td><td>Même nombre de lignes qu'hier</td></tr></table></div>
+<h3>Vitesse et droits</h3>
+<p>Lance <code>4_vitesse_et_droits.sql</code>. Il crée 50 000 emprunts fictifs dans une table à part, puis un compte de lecture.</p>
+<div class="tw"><table><tr><th>Test</th><th>Exigence</th><th>Attendu</th><th>Obtenu</th><th>Verdict</th></tr>
+<tr><td>V1. Recherche sans index</td><td>ES8</td><td>Lire toute la table</td><td><code>type = ALL</code>, environ 50 000 lignes</td><td>Point de départ</td></tr>
+<tr><td>V2. Recherche avec index</td><td>ES8</td><td>Moins de 2 secondes</td><td><code>type = ref</code>, 20 lignes, quelques millisecondes</td><td>Réussi</td></tr>
+<tr><td>D1. Lire le catalogue</td><td>ES10</td><td>3 lignes</td><td>3 lignes</td><td>Réussi</td></tr>
+<tr><td>D2. Supprimer un livre</td><td>ES10</td><td>Erreur 1142</td><td>Erreur 1142</td><td>Réussi</td></tr>
+<tr><td>D3. Lire les e-mails des inscrits</td><td>ES10</td><td>Erreur 1142</td><td>Erreur 1142</td><td>Réussi</td></tr></table></div>
+<p>Le temps exact change d'un ordinateur à l'autre. Note le tien, avec le modèle de ta machine.</p>
+
+<h2 id="corriger">Étape 9 : corriger et rejouer<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<div class="tw"><table><tr><th>Défaut</th><th>Test</th><th>Constat</th><th>Cause</th><th>Gravité</th></tr>
+<tr><td>D01</td><td>T15</td><td>L'e-mail « lina » est accepté</td><td>Aucune contrainte sur le format</td><td>Majeure : les rappels ne partiront pas</td></tr>
+<tr><td>D02</td><td>T16</td><td>Un nom vide est accepté</td><td><code>NOT NULL</code> refuse l'absence, pas le texte vide</td><td>Majeure : on ne sait plus à qui est le prêt</td></tr>
+<tr><td>D03</td><td>T29</td><td>3 jours de retard coûtent 1.50</td><td><code>&lt; 3</code> à la place de <code>&lt;= 3</code></td><td>Majeure : on fait payer à tort</td></tr></table></div>
+<p>Avant d'ajouter une contrainte, cherche les données déjà fausses. Sinon, MySQL refuse la modification.</p>
+<pre class="code" tabindex="0"><i class="c">-- 1. Y a-t-il déjà des lignes fausses ? Attendu : aucune</i>
+<b>SELECT</b> id_i, nom_i, email_i <b>FROM</b> inscrit
+<b>WHERE</b> email_i <b>NOT</b> <b>LIKE</b> <i class="s">'_%@_%._%'</i> <b>OR</b> TRIM(nom_i) = <i class="s">''</i>;
+
+<i class="c">-- 2. Corriger</i>
+<b>ALTER</b> <b>TABLE</b> inscrit <b>ADD</b> <b>CONSTRAINT</b> ck_inscrit_email <b>CHECK</b> (email_i <b>LIKE</b> <i class="s">'_%@_%._%'</i>);
+<b>ALTER</b> <b>TABLE</b> inscrit <b>ADD</b> <b>CONSTRAINT</b> ck_inscrit_nom   <b>CHECK</b> (CHAR_LENGTH(TRIM(nom_i)) &gt;= 1);</pre>
+<p>La fonction corrigée se trouve dans <code>3_corriger.sql</code>. Lance ce script une fois, puis relance <code>2_executer.sql</code> en entier.</p>
+<div class="tw"><table><tr><th>Campagne</th><th>Tests</th><th>Réussis</th><th>Échoués</th></tr><tr><td>1, version livrée</td><td>32</td><td>29</td><td>3</td></tr><tr><td>2, après correction</td><td>32</td><td>32</td><td>0</td></tr></table></div>
+<p>On rejoue les 32 tests, et pas seulement les trois échoués. Cela prouve que la correction n'a rien cassé : c'est la <strong>non-régression</strong>.</p>
+
+<h2 id="rapport">Étape 10 : écrire le rapport<span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<pre class="code" tabindex="0">RAPPORT DE TEST                       Grande bibliothèque, version 1.1
+Période : S24 et S25                  Environnement : MySQL 8.0, HeidiSQL
+
+1. RÉSUMÉ
+   La base peut être utilisée. L'écran du guichet doit être corrigé d'abord.
+
+2. RÉSULTATS
+   Base de données    32 tests    32 réussis après correction
+   Vitesse, droits     4 tests     4 réussis
+   Interface           à compléter avec tes résultats I1 à I7
+
+3. DÉFAUTS
+   D01, D02, D03      corrigés et rejoués
+
+4. COUVERTURE
+   14 exigences, 14 testées. Branches de penalite : 3 sur 3.
+
+5. LIMITES
+   Un seul poste a été utilisé. La charge à plusieurs n'est pas mesurée.
+   Le format de l'e-mail est vérifié, pas son existence.
+
+6. RECOMMANDATION
+   Ouvrir la base. Corriger l'écran, puis refaire les tests I1 à I7.
+
+Testé par : ____________   Vérifié par : ____________   Date : __________</pre>
+<h3>Évaluer sa campagne, pour M4</h3>
+<div class="tw"><table><tr><th>Question</th><th>Réponse argumentée</th></tr>
+<tr><td>Les données étaient-elles bien choisies ?</td><td>Oui pour les bornes : T29 a trouvé un défaut qu'une valeur au hasard aurait manqué.</td></tr>
+<tr><td>Qu'est-ce qui n'a pas été testé ?</td><td>Vingt postes en même temps. Conséquence : la vitesse réelle un samedi reste inconnue.</td></tr>
+<tr><td>Un test pouvait-il se tromper ?</td><td>T01 compte 9 tables, mais ne vérifie pas leurs noms. Un test plus précis comparerait la liste.</td></tr>
+<tr><td>Que ferais-tu ensuite ?</td><td>Un test de charge, et un essai avec une vraie bibliothécaire.</td></tr></table></div>
+
+<h2 id="modele">Le modèle à remplir<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p><a href="modele_dossier_de_tests.docx" download>Télécharge le modèle Word</a>. Il contient les pages vides : plan, exigences, données, fiches, carnet, matrice, défauts et rapport. Utilise-le pour ton projet.</p>
+<div class="tw"><table><tr><th>Avant de rendre, vérifie</th><th>Oui ?</th></tr>
+<tr><td>Chaque exigence a au moins un test</td><td>☐</td></tr>
+<tr><td>Chaque attendu est écrit avant l'exécution</td><td>☐</td></tr>
+<tr><td>Il y a des valeurs normales, limites, fausses et absentes</td><td>☐</td></tr>
+<tr><td>Il y a de la boîte noire et de la boîte blanche</td><td>☐</td></tr>
+<tr><td>Aide, pop-ups, zones cliquables et messages sont testés</td><td>☐</td></tr>
+<tr><td>Chaque échec a une fiche, une correction et un nouveau test</td><td>☐</td></tr>
+<tr><td>Le rapport dit ce qui n'a pas été testé, et pourquoi</td><td>☐</td></tr></table></div>
+
+<h2 id="exos">Exercices</h2>
+<div class="exo-item"><label for="e1"><span class="crit p">P4</span> Une carte d'inscrit porte un code de 8 chiffres exactement. Donne cinq valeurs de test, l'attendu et la raison de chaque choix.</label><textarea id="e1" data-q="e1" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P4</span> Écris la fiche complète d'un test pour ES10 : le compte de lecture essaie de modifier le titre d'un livre.</label><textarea id="e2" data-q="e2" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit p">P4</span> Le client change ES9 : la tolérance passe à 5 jours et le maximum à 30 CHF. Quels tests changes-tu, et avec quelles valeurs ?</label><textarea id="e3" data-q="e3" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e4"><span class="crit m">M4</span> T19 est réussi : « erreur 1451 ». Un collègue voulait se contenter de « il y a une erreur ». Montre avec un exemple pourquoi c'est risqué.</label><textarea id="e4" data-q="e4" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e5"><span class="crit m">M4</span> Tu n'as plus qu'une heure et dix tests à faire sur 32. Lesquels gardes-tu ? Justifie par le risque.</label><textarea id="e5" data-q="e5" style="min-height:150px"></textarea></div>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Construis le dossier de tests de ton propre système avec le modèle Word. Vise au moins vingt tests : structure, validation, fonctions, interface, droits. Échange-le ensuite avec un autre groupe, qui l'exécute sans ton aide.</p></div>
+<p>Tu veux t'entraîner encore ? Fais l'<a href="LO3_Atelier_Tests.html">atelier de tests</a>, puis la <a href="LO3_Tests_Base_De_Donnees.html#mission">mission sur GESCOM</a>.</p>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/software-testing/test-plan-software-testing/" lang="en">Test Plan</a><br><a href="https://www.geeksforgeeks.org/software-testing/software-testing-database-testing/" lang="en">Database Testing</a><br><a href="https://www.geeksforgeeks.org/software-testing/differences-between-black-box-testing-vs-white-box-testing/" lang="en">Black Box vs White Box Testing</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/testing-documentation" lang="en">Testing Documentation</a><br><a href="https://www.tpointtech.com/white-box-testing-in-software-engineering" lang="en">White Box Testing</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_check.asp" lang="en">MySQL CHECK Constraint</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script><script src="assets/ecran-tests.js"></script>
+</body>
+</html>

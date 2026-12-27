@@ -7,6 +7,8 @@ Site de cours de l'Unité 4 (Pearson BTEC HND Computing, A/618/7400), École Sch
 - `Essential_Content_Couverture.html` : les 28 points du référentiel et la leçon qui couvre chacun
 - `app_gescom/` et `app_gescom.zip` : application PHP de l'application guidée
 - `bibliotheque_mysql.sql`, `grande_bibliotheque_mysql.sql`, `gescom_mysql.sql` : bases d'exercice (MySQL 8 ou MariaDB)
+- `tests/` : campagne de tests de la grande bibliothèque (quatre scripts à lancer dans l'ordre)
+- `modele_dossier_de_tests.docx` : modèle à remplir pour LO3
 - `assets/` : scripts du labo SQL et des ateliers
 
 ## Ajouter une page
