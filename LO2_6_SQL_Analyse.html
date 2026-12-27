@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyser les données : classements, évolutions, totaux | Unit 4</title>
+<meta name="description" content="Les fonctions, WITH, les classements et les cumuls : tout ce qu&#x27;il faut pour écrire un vrai rapport de direction.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+.res td,.res th{padding:7px 12px}.res{width:auto;min-width:50%}.reslab{font-size:14px;color:var(--muted);margin:12px 0 -8px}</style>
+</head>
+<body style="--accent:#8FB4F0" data-page="LO2.6">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO2 · Leçon 6 · Semaines S21 et S22</div><h1>Analyser les données : classements, évolutions, totaux</h1><p>Les fonctions, WITH, les classements et les cumuls : tout ce qu'il faut pour écrire un vrai rapport de direction.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#fonctions">La boîte à outils des fonctions</a><a href="#with">WITH : donner un nom à une étape</a><a href="#recursif">WITH RECURSIVE : suivre une hiérarchie</a><a href="#fenetres">Les fonctions de fenêtre : calculer sans perdre les lignes</a><a href="#totaux">Totaux, sous-totaux et tableaux croisés</a><a href="#recherche">Chercher et afficher page par page</a><a href="#rapport">Assembler le rapport de la direction, pas à pas</a><a href="#exos">Exercices</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<p>La direction demande : « Quels livres marchent le mieux ? Est-ce que les prêts augmentent ? » Une jointure ne suffit plus. Cette leçon te donne les outils, puis assemble le rapport étape par étape.</p>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Relance d'abord <a href="bibliotheque_mysql.sql" download>le script de la bibliothèque</a>. Tous les résultats affichés ici viennent de MySQL 8.0. La plupart des requêtes marchent aussi dans le <a href="LO2_Labo_SQL.html">Labo SQL</a>, sauf les fonctions de date et <code>ROLLUP</code>.</p></div>
+
+<h2 id="fonctions">La boîte à outils des fonctions<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<h3>Texte</h3>
+<div class="tw"><table><tr><th>Besoin</th><th>Écriture</th><th>Résultat</th></tr>
+<tr><td>Coller</td><td><code>CONCAT_WS(', ', 'Ramuz', 'Charles')</code></td><td>Ramuz, Charles</td></tr>
+<tr><td>Mettre en majuscules, nettoyer</td><td><code>UPPER(TRIM('  heidi '))</code></td><td>HEIDI</td></tr>
+<tr><td>Prendre le début ou la fin</td><td><code>LEFT('MIS-01', 3)</code>, <code>RIGHT('MIS-01', 2)</code></td><td>MIS, 01</td></tr>
+<tr><td>Remplacer</td><td><code>REPLACE('079 123', ' ', '')</code></td><td>079123</td></tr>
+<tr><td>Compter les caractères</td><td><code>CHAR_LENGTH('Théâtre')</code></td><td>7</td></tr>
+<tr><td>Compléter à gauche</td><td><code>LPAD(7, 3, '0')</code></td><td>007</td></tr>
+<tr><td>Réunir plusieurs lignes</td><td><code>GROUP_CONCAT(titre SEPARATOR ' / ')</code></td><td>Une seule cellule par groupe</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p><code>LENGTH</code> compte les octets, pas les lettres : <code>LENGTH('Théâtre')</code> donne 9. Pour contrôler une saisie, prends <code>CHAR_LENGTH</code>.</p></div>
+<h3>Nombres et valeurs absentes</h3>
+<div class="tw"><table><tr><th>Besoin</th><th>Écriture</th><th>Résultat</th></tr>
+<tr><td>Arrondir</td><td><code>ROUND(12.345, 2)</code></td><td>12.35</td></tr>
+<tr><td>Arrondir vers le haut, vers le bas</td><td><code>CEIL(2.1)</code>, <code>FLOOR(2.9)</code></td><td>3, 2</td></tr>
+<tr><td>Reste d'une division</td><td><code>MOD(17, 5)</code></td><td>2</td></tr>
+<tr><td>Ajouter la TVA suisse de 8,1 %</td><td><code>ROUND(50 * 1.081, 2)</code></td><td>54.05</td></tr>
+<tr><td>Remplacer un NULL</td><td><code>COALESCE(NULL, 'inconnu')</code></td><td>inconnu</td></tr>
+<tr><td>Éviter une division par zéro</td><td><code>10 / NULLIF(0, 0)</code></td><td>NULL</td></tr></table></div>
+<h3>Dates</h3>
+<div class="tw"><table><tr><th>Besoin</th><th>Écriture</th><th>Résultat</th></tr>
+<tr><td>Ajouter une durée</td><td><code>DATE_ADD('2027-03-02', INTERVAL 21 DAY)</code></td><td>2027-03-23</td></tr>
+<tr><td>Nombre de jours entre deux dates</td><td><code>DATEDIFF('2027-03-31', '2027-03-02')</code></td><td>29</td></tr>
+<tr><td>Nombre d'années complètes</td><td><code>TIMESTAMPDIFF(YEAR, '2008-06-15', '2027-03-31')</code></td><td>18</td></tr>
+<tr><td>Afficher à la suisse</td><td><code>DATE_FORMAT('2027-03-02', '%d.%m.%Y')</code></td><td>02.03.2027</td></tr>
+<tr><td>Garder l'année et le mois</td><td><code>DATE_FORMAT('2027-03-02', '%Y-%m')</code></td><td>2027-03</td></tr>
+<tr><td>Dernier jour du mois</td><td><code>LAST_DAY('2027-02-10')</code></td><td>2027-02-28</td></tr></table></div>
+<p>Un exemple qui les réunit : le texte d'une lettre de rappel.</p>
+<pre class="code" tabindex="0"><b>SELECT</b> CONCAT(e.prenom, <i class="s">' '</i>, UPPER(e.nom))                                   <b>AS</b> destinataire,
+       l.titre,
+       DATE_FORMAT(DATE_ADD(p.date_emprunt, INTERVAL 21 DAY), <i class="s">'%d.%m.%Y'</i>)   <b>AS</b> attendu_le,
+       GREATEST(DATEDIFF(<i class="s">'2027-03-31'</i>, p.date_emprunt) - 21, 0)             <b>AS</b> jours_de_retard
+<b>FROM</b> emprunt p
+<b>JOIN</b> emprunteur e <b>ON</b> e.id_emprunteur = p.id_emprunteur
+<b>JOIN</b> livre l      <b>ON</b> l.isbn = p.isbn
+<b>WHERE</b> p.date_retour <b>IS</b> <b>NULL</b>
+<b>ORDER BY</b> jours_de_retard <b>DESC</b>;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>destinataire</th><th>titre</th><th>attendu_le</th><th>jours_de_retard</th></tr><tr><td>Jonas MEIER</td><td>Homo faber</td><td>15.03.2027</td><td>16</td></tr><tr><td>Lina ROCHAT</td><td>Le Grand Cahier</td><td>23.03.2027</td><td>8</td></tr><tr><td>Amina FAVRE</td><td>Derborence</td><td>08.04.2027</td><td>0</td></tr></table></div>
+
+<h2 id="with">WITH : donner un nom à une étape<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<p>Une sous-requête dans une sous-requête devient vite illisible. <code>WITH</code> sort chaque étape et lui donne un nom. On appelle cela une <strong>CTE</strong> (<em lang="en">common table expression</em>). Elle n'existe que le temps de la requête.</p>
+<p>Reprenons « les emprunteurs qui empruntent plus que la moyenne ». On lit de haut en bas, comme une recette :</p>
+<pre class="code" tabindex="0"><b>WITH</b> prets <b>AS</b> (                         <i class="c"> -- étape 1 : compter par personne</i>
+  <b>SELECT</b> id_emprunteur, COUNT(*) <b>AS</b> nb
+  <b>FROM</b> emprunt <b>GROUP BY</b> id_emprunteur
+),
+moyenne <b>AS</b> (                            <i class="c"> -- étape 2 : calculer la moyenne</i>
+  <b>SELECT</b> AVG(nb) <b>AS</b> moy <b>FROM</b> prets
+)
+<b>SELECT</b> e.nom, p.nb, ROUND(m.moy, 1) <b>AS</b> moyenne    <i class="c"> -- étape 3 : comparer</i>
+<b>FROM</b> prets p
+<b>CROSS</b> <b>JOIN</b> moyenne m
+<b>JOIN</b> emprunteur e <b>ON</b> e.id_emprunteur = p.id_emprunteur
+<b>WHERE</b> p.nb &gt; m.moy
+<b>ORDER BY</b> e.nom;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>nom</th><th>nb</th><th>moyenne</th></tr><tr><td>Favre</td><td>3</td><td>2.4</td></tr><tr><td>Meier</td><td>3</td><td>2.4</td></tr><tr><td>Rochat</td><td>3</td><td>2.4</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th>CTE</th><th>Vue</th><th>Sous-requête</th></tr>
+<tr><td>Durée de vie</td><td>Une requête</td><td>Permanente</td><td>Une requête</td></tr>
+<tr><td>Réutilisable dans la même requête</td><td>Oui</td><td>Oui</td><td>Non, il faut la recopier</td></tr>
+<tr><td>Bon usage</td><td>Un calcul en plusieurs étapes</td><td>Un rapport demandé souvent</td><td>Une petite question</td></tr></table></div>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Pour déboguer, exécute chaque étape seule : remplace la fin par <code>SELECT * FROM prets;</code>.</p></div>
+
+<h2 id="recursif">WITH RECURSIVE : suivre une hiérarchie<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<p>Un rayon contient des sous-rayons, qui contiennent d'autres sous-rayons. Combien de niveaux ? On ne sait pas. Une CTE <strong>récursive</strong> continue tant qu'elle trouve des enfants.</p>
+<figure class="fig"><svg viewBox="0 0 860 250" role="img" aria-label="Hiérarchie des rayons : Adultes contient Fiction et Documentaires ; Fiction contient Romans suisses et Théâtre ; Jeunesse contient Albums" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-rayons" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><path d="M280,52 L180,96" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-rayons)"/><path d="M330,52 L430,96" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-rayons)"/><path d="M150,138 L100,182" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-rayons)"/><path d="M190,138 L290,182" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-rayons)"/><path d="M690,52 L690,96" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-rayons)"/><rect x="220" y="14" width="180" height="38" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="310.0" y="37.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Adultes</text><rect x="600" y="14" width="180" height="38" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="690.0" y="37.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Jeunesse</text><rect x="80" y="98" width="180" height="40" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="170.0" y="122.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Fiction</text><rect x="350" y="98" width="180" height="40" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="440.0" y="122.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Documentaires</text><rect x="600" y="98" width="180" height="40" rx="3" fill="#E6F4F1" stroke="#16294D" stroke-width="1.5"/><text x="690.0" y="122.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Albums</text><rect x="10" y="184" width="170" height="40" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="95.0" y="208.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Romans suisses</text><rect x="210" y="184" width="170" height="40" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="295.0" y="208.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Théâtre</text><text x="850" y="38" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">niveau 1</text><text x="850" y="122" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">niveau 2</text><text x="850" y="208" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">niveau 3</text></svg></figure>
+<pre class="code" tabindex="0"><b>CREATE</b> <b>TABLE</b> rayon (
+  id_rayon  INT <b>PRIMARY KEY</b>,
+  nom       VARCHAR(40) <b>NOT</b> <b>NULL</b>,
+  id_parent INT <b>NULL</b>,
+  <b>FOREIGN KEY</b> (id_parent) <b>REFERENCES</b> rayon(id_rayon)
+);
+<b>INSERT INTO</b> rayon <b>VALUES</b>
+  (1, <i class="s">'Adultes'</i>, <b>NULL</b>), (2, <i class="s">'Jeunesse'</i>, <b>NULL</b>),
+  (3, <i class="s">'Fiction'</i>, 1),    (4, <i class="s">'Documentaires'</i>, 1),
+  (5, <i class="s">'Romans suisses'</i>, 3), (6, <i class="s">'Théâtre'</i>, 3), (7, <i class="s">'Albums'</i>, 2);</pre>
+<pre class="code" tabindex="0"><b>WITH</b> RECURSIVE arbre <b>AS</b> (
+  <b>SELECT</b> id_rayon, 1 <b>AS</b> niveau, CAST(nom <b>AS</b> CHAR(200)) <b>AS</b> chemin   <i class="c"> -- départ : les racines</i>
+  <b>FROM</b> rayon <b>WHERE</b> id_parent <b>IS</b> <b>NULL</b>
+  <b>UNION</b> ALL
+  <b>SELECT</b> r.id_rayon, a.niveau + 1, CONCAT(a.chemin, <i class="s">' &gt; '</i>, r.nom)  <i class="c"> -- suite : les enfants</i>
+  <b>FROM</b> rayon r <b>JOIN</b> arbre a <b>ON</b> r.id_parent = a.id_rayon
+)
+<b>SELECT</b> niveau, chemin <b>FROM</b> arbre <b>ORDER BY</b> chemin;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>niveau</th><th>chemin</th></tr><tr><td>1</td><td>Adultes</td></tr><tr><td>2</td><td>Adultes &gt; Documentaires</td></tr><tr><td>2</td><td>Adultes &gt; Fiction</td></tr><tr><td>3</td><td>Adultes &gt; Fiction &gt; Romans suisses</td></tr><tr><td>3</td><td>Adultes &gt; Fiction &gt; Théâtre</td></tr><tr><td>1</td><td>Jeunesse</td></tr><tr><td>2</td><td>Jeunesse &gt; Albums</td></tr></table></div>
+<p>La même idée fabrique un calendrier. C'est utile, car un mois sans prêt n'apparaît dans aucun <code>GROUP BY</code>.</p>
+<pre class="code" tabindex="0"><b>WITH</b> RECURSIVE mois <b>AS</b> (
+  <b>SELECT</b> DATE(<i class="s">'2027-01-01'</i>) <b>AS</b> debut
+  <b>UNION</b> ALL
+  <b>SELECT</b> DATE_ADD(debut, INTERVAL 1 MONTH) <b>FROM</b> mois <b>WHERE</b> debut &lt; <i class="s">'2027-04-01'</i>
+)
+<b>SELECT</b> DATE_FORMAT(m.debut, <i class="s">'%Y-%m'</i>) <b>AS</b> mois, COUNT(p.id_emprunt) <b>AS</b> prets
+<b>FROM</b> mois m
+<b>LEFT</b> <b>JOIN</b> emprunt p <b>ON</b> p.date_emprunt &gt;= m.debut
+                   <b>AND</b> p.date_emprunt &lt; DATE_ADD(m.debut, INTERVAL 1 MONTH)
+<b>GROUP BY</b> m.debut
+<b>ORDER BY</b> m.debut;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>mois</th><th>prets</th></tr><tr><td>2027-01</td><td>3</td></tr><tr><td>2027-02</td><td>6</td></tr><tr><td>2027-03</td><td>3</td></tr><tr><td>2027-04</td><td>0</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Prévois toujours l'arrêt, ici <code>WHERE debut &lt; '2027-04-01'</code>. Sans lui, MySQL s'arrête en erreur après 1000 tours.</p></div>
+
+<h2 id="fenetres">Les fonctions de fenêtre : calculer sans perdre les lignes<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<p><code>GROUP BY</code> réduit un groupe à une seule ligne. Une <strong>fonction de fenêtre</strong> fait le calcul sur le groupe, mais garde toutes les lignes. Tu la reconnais au mot <code>OVER</code>.</p>
+<figure class="fig"><svg viewBox="0 0 860 270" role="img" aria-label="GROUP BY réduit cinq lignes à deux. OVER garde les cinq lignes et ajoute le total du groupe à chacune" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-fenetre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><text x="130" y="24" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">La table</text><text x="410" y="24" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">GROUP BY genre</text><text x="710" y="24" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">OVER (PARTITION BY genre)</text><rect x="20" y="40" width="220" height="26" fill="#E6F4F1" stroke="#C5CDD4"/><text x="30" y="58" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Roman</text><text x="130" y="58" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Aline</text><rect x="20" y="70" width="220" height="26" fill="#E6F4F1" stroke="#C5CDD4"/><text x="30" y="88" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Roman</text><text x="130" y="88" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Stiller</text><rect x="20" y="100" width="220" height="26" fill="#E6F4F1" stroke="#C5CDD4"/><text x="30" y="118" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Roman</text><text x="130" y="118" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Farinet</text><rect x="20" y="130" width="220" height="26" fill="#FDF1DD" stroke="#C5CDD4"/><text x="30" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Récit</text><text x="130" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Voyage</text><rect x="20" y="160" width="220" height="26" fill="#FDF1DD" stroke="#C5CDD4"/><text x="30" y="178" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Récit</text><text x="130" y="178" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Carnets</text><path d="M244,115 L306,115" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-fenetre)"/><rect x="310" y="70" width="200" height="26" fill="#E6F4F1" stroke="#C5CDD4"/><text x="320" y="88" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Roman</text><text x="460" y="88" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">3</text><rect x="310" y="130" width="200" height="26" fill="#FDF1DD" stroke="#C5CDD4"/><text x="320" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Récit</text><text x="460" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">2</text><rect x="570" y="40" width="280" height="26" fill="#E6F4F1" stroke="#C5CDD4"/><text x="580" y="58" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Roman</text><text x="660" y="58" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Aline</text><text x="790" y="58" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">3</text><rect x="570" y="70" width="280" height="26" fill="#E6F4F1" stroke="#C5CDD4"/><text x="580" y="88" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Roman</text><text x="660" y="88" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Stiller</text><text x="790" y="88" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">3</text><rect x="570" y="100" width="280" height="26" fill="#E6F4F1" stroke="#C5CDD4"/><text x="580" y="118" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Roman</text><text x="660" y="118" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Farinet</text><text x="790" y="118" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">3</text><rect x="570" y="130" width="280" height="26" fill="#FDF1DD" stroke="#C5CDD4"/><text x="580" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Récit</text><text x="660" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Voyage</text><text x="790" y="148" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">2</text><rect x="570" y="160" width="280" height="26" fill="#FDF1DD" stroke="#C5CDD4"/><text x="580" y="178" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Récit</text><text x="660" y="178" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Carnets</text><text x="790" y="178" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">2</text><text x="130" y="220" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">5 lignes</text><text x="410" y="220" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">2 lignes : le détail est perdu</text><text x="710" y="220" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">5 lignes, avec le total du groupe</text></svg></figure>
+<div class="tw"><table><tr><th>Partie</th><th>Rôle</th><th>Exemple</th></tr>
+<tr><td><code>PARTITION BY</code></td><td>Découper en groupes</td><td>Un groupe par genre</td></tr>
+<tr><td><code>ORDER BY</code></td><td>Ordonner dans chaque groupe</td><td>Du plus prêté au moins prêté</td></tr></table></div>
+<h3>Classer</h3>
+<pre class="code" tabindex="0"><b>WITH</b> prets <b>AS</b> (
+  <b>SELECT</b> l.titre, l.genre, COUNT(p.id_emprunt) <b>AS</b> nb
+  <b>FROM</b> livre l <b>LEFT</b> <b>JOIN</b> emprunt p <b>ON</b> p.isbn = l.isbn
+  <b>GROUP BY</b> l.isbn, l.titre, l.genre
+)
+<b>SELECT</b> titre, nb,
+       ROW_NUMBER() OVER (<b>ORDER BY</b> nb <b>DESC</b>, titre) <b>AS</b> numero,
+       RANK()       OVER (<b>ORDER BY</b> nb <b>DESC</b>)        <b>AS</b> rang,
+       DENSE_RANK() OVER (<b>ORDER BY</b> nb <b>DESC</b>)        <b>AS</b> rang_dense
+<b>FROM</b> prets
+<b>ORDER BY</b> numero
+<b>LIMIT</b> 6;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>titre</th><th>nb</th><th>numero</th><th>rang</th><th>rang_dense</th></tr><tr><td>Derborence</td><td>3</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Homo faber</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>L'Usage du monde</td><td>2</td><td>3</td><td>2</td><td>2</td></tr><tr><td>Anthologie romande</td><td>1</td><td>4</td><td>4</td><td>3</td></tr><tr><td>Heidi</td><td>1</td><td>5</td><td>4</td><td>3</td></tr><tr><td>La Promesse</td><td>1</td><td>6</td><td>4</td><td>3</td></tr></table></div>
+<div class="tw"><table><tr><th>Fonction</th><th>En cas d'égalité</th><th>Usage</th></tr>
+<tr><td><code>ROW_NUMBER</code></td><td>Numéros différents</td><td>Numéroter, garder une seule ligne</td></tr>
+<tr><td><code>RANK</code></td><td>Même rang, puis un saut</td><td>Classement sportif</td></tr>
+<tr><td><code>DENSE_RANK</code></td><td>Même rang, sans saut</td><td>« Les trois meilleurs niveaux »</td></tr></table></div>
+<h3>Garder le premier de chaque groupe</h3>
+<p>On ne peut pas écrire une fenêtre dans <code>WHERE</code>, car elle est calculée après. On la met dans une CTE, puis on filtre.</p>
+<pre class="code" tabindex="0"><b>WITH</b> classe <b>AS</b> (
+  <b>SELECT</b> l.genre, l.titre, COUNT(p.id_emprunt) <b>AS</b> nb,
+         RANK() OVER (PARTITION BY l.genre <b>ORDER BY</b> COUNT(p.id_emprunt) <b>DESC</b>) <b>AS</b> rang
+  <b>FROM</b> livre l <b>LEFT</b> <b>JOIN</b> emprunt p <b>ON</b> p.isbn = l.isbn
+  <b>GROUP BY</b> l.isbn, l.genre, l.titre
+)
+<b>SELECT</b> genre, titre, nb <b>FROM</b> classe <b>WHERE</b> rang = 1 <b>ORDER BY</b> genre;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>genre</th><th>titre</th><th>nb</th></tr><tr><td>Roman</td><td>Derborence</td><td>3</td></tr><tr><td>Théâtre</td><td>La Visite de la vieille dame</td><td>1</td></tr><tr><td>Récit</td><td>L'Usage du monde</td><td>2</td></tr><tr><td>Jeunesse</td><td>Heidi</td><td>1</td></tr><tr><td>Recueil</td><td>Anthologie romande</td><td>1</td></tr></table></div>
+<p>Le tri par genre n'est pas alphabétique : <code>genre</code> est un <code>ENUM</code>, rangé dans l'ordre de sa déclaration. Pour l'alphabet, écris <code>ORDER BY CAST(genre AS CHAR)</code>.</p>
+<h3>Comparer au mois précédent et cumuler</h3>
+<pre class="code" tabindex="0"><b>WITH</b> mensuel <b>AS</b> (
+  <b>SELECT</b> DATE_FORMAT(date_emprunt, <i class="s">'%Y-%m'</i>) <b>AS</b> mois, COUNT(*) <b>AS</b> prets
+  <b>FROM</b> emprunt <b>GROUP BY</b> mois
+)
+<b>SELECT</b> mois, prets,
+       prets - LAG(prets) OVER (<b>ORDER BY</b> mois)                <b>AS</b> evolution,
+       SUM(prets) OVER (<b>ORDER BY</b> mois)                        <b>AS</b> cumul,
+       ROUND(100 * prets / SUM(prets) OVER (), 1)             <b>AS</b> part_pct
+<b>FROM</b> mensuel
+<b>ORDER BY</b> mois;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>mois</th><th>prets</th><th>evolution</th><th>cumul</th><th>part_pct</th></tr><tr><td>2027-01</td><td>3</td><td>NULL</td><td>3</td><td>25.0</td></tr><tr><td>2027-02</td><td>6</td><td>3</td><td>9</td><td>50.0</td></tr><tr><td>2027-03</td><td>3</td><td>-3</td><td>12</td><td>25.0</td></tr></table></div>
+<p><code>LAG</code> lit la ligne d'avant, <code>LEAD</code> celle d'après. Le premier mois n'a rien avant lui : l'évolution est <code>NULL</code>, pas zéro.</p>
+
+<h2 id="totaux">Totaux, sous-totaux et tableaux croisés<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
+<h3>ROLLUP ajoute la ligne « Total »</h3>
+<pre class="code" tabindex="0"><b>SELECT</b> <b>IF</b>(GROUPING(l.genre) = 1, <i class="s">'TOTAL'</i>, l.genre) <b>AS</b> genre, COUNT(p.id_emprunt) <b>AS</b> prets
+<b>FROM</b> livre l <b>LEFT</b> <b>JOIN</b> emprunt p <b>ON</b> p.isbn = l.isbn
+<b>GROUP BY</b> l.genre <b>WITH</b> ROLLUP;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>genre</th><th>prets</th></tr><tr><td>Jeunesse</td><td>1</td></tr><tr><td>Récit</td><td>2</td></tr><tr><td>Recueil</td><td>1</td></tr><tr><td>Roman</td><td>7</td></tr><tr><td>Théâtre</td><td>1</td></tr><tr><td>TOTAL</td><td>12</td></tr></table></div>
+<p><code>GROUPING</code> vaut 1 sur la ligne ajoutée. Sans elle, le total s'appellerait <code>NULL</code>.</p>
+<h3>Mettre les mois en colonnes</h3>
+<p>MySQL n'a pas de commande <code>PIVOT</code>. On additionne des 1 et des 0 :</p>
+<pre class="code" tabindex="0"><b>SELECT</b> l.genre,
+       SUM(MONTH(p.date_emprunt) = 1) <b>AS</b> janvier,
+       SUM(MONTH(p.date_emprunt) = 2) <b>AS</b> fevrier,
+       SUM(MONTH(p.date_emprunt) = 3) <b>AS</b> mars,
+       COUNT(*)                       <b>AS</b> total
+<b>FROM</b> emprunt p <b>JOIN</b> livre l <b>ON</b> l.isbn = p.isbn
+<b>WHERE</b> p.date_emprunt &gt;= <i class="s">'2027-01-01'</i> <b>AND</b> p.date_emprunt &lt; <i class="s">'2028-01-01'</i>
+<b>GROUP BY</b> l.genre <b>ORDER BY</b> total <b>DESC</b>, l.genre;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>genre</th><th>janvier</th><th>fevrier</th><th>mars</th><th>total</th></tr><tr><td>Roman</td><td>1</td><td>3</td><td>3</td><td>7</td></tr><tr><td>Récit</td><td>1</td><td>1</td><td>0</td><td>2</td></tr><tr><td>Théâtre</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>Jeunesse</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Recueil</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></table></div>
+<p>Dans un autre SGBD, écris <code>SUM(CASE WHEN … THEN 1 ELSE 0 END)</code> : cette forme fonctionne partout.</p>
+
+<h2 id="recherche">Chercher et afficher page par page<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Exigences d&#x27;interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité">EC 2.7</span></h2>
+<h3>La pagination</h3>
+<p>Une application n'affiche pas 50 000 lignes. Elle en demande dix à la fois. Le tri doit être unique, sinon un livre peut apparaître sur deux pages.</p>
+<pre class="code" tabindex="0"><i class="c">-- Page 2, avec 4 livres par page : on saute (2 - 1) x 4 lignes</i>
+<b>SELECT</b> titre, annee_pub <b>FROM</b> livre
+<b>ORDER BY</b> annee_pub, isbn
+<b>LIMIT</b> 4 OFFSET 4;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>titre</th><th>annee_pub</th></tr><tr><td>La Visite de la vieille dame</td><td>1956</td></tr><tr><td>Homo faber</td><td>1957</td></tr><tr><td>La Promesse</td><td>1958</td></tr><tr><td>L'Usage du monde</td><td>1963</td></tr></table></div>
+<h3>La recherche en texte intégral</h3>
+<p><code>LIKE '%monde%'</code> lit toute la table, car le <code>%</code> au début empêche l'usage de l'index. Un index <code>FULLTEXT</code> cherche des mots, comme un moteur de recherche.</p>
+<pre class="code" tabindex="0"><b>ALTER</b> <b>TABLE</b> livre <b>ADD</b> FULLTEXT <b>INDEX</b> ft_titre (titre);
+
+<b>SELECT</b> titre <b>FROM</b> livre
+<b>WHERE</b> MATCH(titre) AGAINST (<i class="s">'+grand* -cahier'</i> <b>IN</b> BOOLEAN MODE);</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>titre</th></tr><tr><td>La Grande Peur dans la montagne</td></tr></table></div>
+<p>Le <code>+</code> exige un mot, le <code>-</code> l'interdit, l'étoile accepte toutes les fins. Les mots de moins de trois lettres sont ignorés.</p>
+
+<h2 id="rapport">Assembler le rapport de la direction, pas à pas<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
+<p>La question : « Pour chaque mois, combien de prêts, quelle évolution, et quel genre domine ? »</p>
+<ol><li><strong>Écris l'en-tête du résultat</strong> avant le SQL : mois, prêts, évolution, genre dominant.</li>
+<li><strong>Première brique</strong> : les prêts par mois et par genre. Exécute-la seule et vérifie que la somme fait 12.</li>
+<li><strong>Deuxième brique</strong> : le total par mois, à partir de la première.</li>
+<li><strong>Troisième brique</strong> : le rang des genres dans chaque mois.</li>
+<li><strong>Assemble</strong>, puis range le tout dans une vue pour le tableau de bord.</li></ol>
+<pre class="code" tabindex="0"><b>CREATE</b> <b>OR</b> REPLACE <b>VIEW</b> v_rapport_mensuel <b>AS</b>
+<b>WITH</b> par_genre <b>AS</b> (                                       <i class="c"> -- brique 1</i>
+  <b>SELECT</b> DATE_FORMAT(p.date_emprunt, <i class="s">'%Y-%m'</i>) <b>AS</b> mois, l.genre, COUNT(*) <b>AS</b> nb
+  <b>FROM</b> emprunt p <b>JOIN</b> livre l <b>ON</b> l.isbn = p.isbn
+  <b>GROUP BY</b> mois, l.genre
+),
+par_mois <b>AS</b> (                                             <i class="c"> -- brique 2</i>
+  <b>SELECT</b> mois, SUM(nb) <b>AS</b> prets <b>FROM</b> par_genre <b>GROUP BY</b> mois
+),
+rangs <b>AS</b> (                                                <i class="c"> -- brique 3</i>
+  <b>SELECT</b> mois, genre, nb, RANK() OVER (PARTITION BY mois <b>ORDER BY</b> nb <b>DESC</b>) <b>AS</b> rang
+  <b>FROM</b> par_genre
+)
+<b>SELECT</b> m.mois, m.prets,
+       m.prets - LAG(m.prets) OVER (<b>ORDER BY</b> m.mois) <b>AS</b> evolution,
+       (<b>SELECT</b> GROUP_CONCAT(r.genre <b>ORDER BY</b> r.genre SEPARATOR <i class="s">', '</i>)
+        <b>FROM</b> rangs r <b>WHERE</b> r.mois = m.mois <b>AND</b> r.rang = 1) <b>AS</b> genre_dominant
+<b>FROM</b> par_mois m;
+
+<b>SELECT</b> * <b>FROM</b> v_rapport_mensuel <b>ORDER BY</b> mois;</pre>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>mois</th><th>prets</th><th>evolution</th><th>genre_dominant</th></tr><tr><td>2027-01</td><td>3</td><td>NULL</td><td>Roman, Récit, Jeunesse</td></tr><tr><td>2027-02</td><td>6</td><td>3</td><td>Roman</td></tr><tr><td>2027-03</td><td>3</td><td>-3</td><td>Roman</td></tr></table></div>
+<p>En janvier, trois genres sont à égalité. Le rapport les montre tous : cacher une égalité serait trompeur. La conclusion prudente : « Le roman domine depuis février, mais douze prêts ne suffisent pas pour une décision d'achat. »</p>
+<p>La suite : <a href="LO2_Tableau_De_Bord_Pas_A_Pas.html">brancher cette vue sur un tableau de bord</a>.</p>
+
+<h2 id="exos">Exercices</h2>
+<div class="exo-item"><label for="e1"><span class="crit p">P3</span> Affiche chaque emprunteur avec son nombre de prêts et son rang. Deux personnes à égalité ont le même rang. Garde aussi ceux qui n'ont rien emprunté.</label><textarea id="e1" data-q="e1" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P3</span> Affiche, pour chaque auteur, tous ses titres dans une seule cellule, séparés par une barre.</label><textarea id="e2" data-q="e2" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit p">P2</span> Pour chaque emprunteur, affiche seulement son prêt le plus récent, avec le titre du livre.</label><textarea id="e3" data-q="e3" style="min-height:140px"></textarea></div>
+<div class="exo-item"><label for="e4"><span class="crit p">P2</span> Pour chaque livre prêté plusieurs fois, affiche le nombre de jours entre un prêt et le suivant.</label><textarea id="e4" data-q="e4" style="min-height:140px"></textarea></div>
+<div class="exo-item"><label for="e5"><span class="crit m">M3</span> Affiche tous les jours du 1er au 7 mars 2027 avec le nombre de prêts, zéro compris. À quelle décision ce tableau peut-il servir ?</label><textarea id="e5" data-q="e5" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="e6"><span class="crit d">D2</span> Compare trois façons de trouver le livre le plus ancien de chaque genre : sous-requête, jointure sur un regroupement, fonction de fenêtre. Évalue la lisibilité, le traitement des égalités et la vitesse avec <code>EXPLAIN</code>.</label><textarea id="e6" data-q="e6" style="min-height:150px"></textarea></div>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Écris pour ton client un rapport d'évolution avec au moins une CTE et une fonction de fenêtre. Vérifie chaque brique à la main avant d'assembler.</p></div>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/sql/cte-in-sql/" lang="en">CTE in SQL</a><br><a href="https://www.geeksforgeeks.org/mysql/mysql-recursive-cte-common-table-expressions/" lang="en">MySQL Recursive CTE</a><br><a href="https://www.geeksforgeeks.org/mysql/mysql-window-functions/" lang="en">MySQL Window Functions</a><br><a href="https://www.geeksforgeeks.org/sql/grouping-data-with-rollup-in-sql/" lang="en">Grouping Data with ROLLUP</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/sql-windows-functions" lang="en">SQL Window Functions</a><br><a href="https://www.tpointtech.com/mysql-row_number-function" lang="en">MySQL ROW_NUMBER</a><br><a href="https://www.tpointtech.com/cte-sql" lang="en">CTE SQL</a><br><a href="https://www.tpointtech.com/mysql-rollup" lang="en">MySQL ROLLUP</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_ref_functions.asp" lang="en">MySQL Functions</a><br><a href="https://www.w3schools.com/mysql/mysql_dates.asp" lang="en">MySQL Dates</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>

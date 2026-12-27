@@ -57,6 +57,12 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>E8</td><td>« Aide » ouvre une aide qui décrit ce formulaire.</td></tr></table></div>
 
 <h2 id="plan">2. Prépare ton plan<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
+<p>Voici une fiche déjà remplie, pour une autre règle : « le titre contient de 1 à 255 caractères ». Écris les tiennes sur ce modèle.</p>
+<div class="tw"><table><tr><th>Test</th><th>Donnée</th><th>Attendu</th><th>Pourquoi cette donnée ?</th></tr>
+<tr><td>X1</td><td>Titre vide</td><td>Refusé, message « Écris un titre »</td><td>Juste sous la limite basse</td></tr>
+<tr><td>X2</td><td>« A »</td><td>Accepté</td><td>La limite basse</td></tr>
+<tr><td>X3</td><td>255 lettres</td><td>Accepté</td><td>La limite haute</td></tr>
+<tr><td>X4</td><td>256 lettres</td><td>Refusé, rien n'est coupé</td><td>Juste au-dessus</td></tr></table></div>
 <div class="exo-item"><label for="p1"><span class="crit p">P4</span> Quel est ton périmètre ? Qui teste, avec quel navigateur, dans quel ordre, et quand considères-tu la campagne terminée ?</label><textarea id="p1" data-q="p1" style="min-height:110px"></textarea></div>
 <div class="exo-item"><label for="p2"><span class="crit p">P4</span> Pour E1, E2, E4 et E5, note les classes d'équivalence et les valeurs limites que tu vas essayer.</label><textarea id="p2" data-q="p2" style="min-height:130px"></textarea></div>
 

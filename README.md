@@ -9,6 +9,10 @@ Site de cours de l'Unité 4 (Pearson BTEC HND Computing, A/618/7400), École Sch
 - `bibliotheque_mysql.sql`, `grande_bibliotheque_mysql.sql`, `gescom_mysql.sql` : bases d'exercice (MySQL 8 ou MariaDB)
 - `tests/` : campagne de tests de la grande bibliothèque (quatre scripts à lancer dans l'ordre)
 - `modele_dossier_de_tests.docx` : modèle à remplir pour LO3
+- `modele_documentation_technique.docx`, `modele_guide_utilisateur.docx` : modèles à remplir pour LO4
+- `nouveaux_livres.csv` : fichier avec erreurs volontaires, pour l'import contrôlé
+- `sportconnect_dossier_eleve.docx`, `sportconnect_inscriptions.csv` : cas pratique SportConnect
+- `assets/quiz-questions.js` : questions du quiz
 - `assets/` : scripts du labo SQL et des ateliers
 
 ## Ajouter une page

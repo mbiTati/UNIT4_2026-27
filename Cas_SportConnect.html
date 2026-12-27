@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immersion SportConnect : une base de données en trois heures | Unit 4</title>
+<meta name="description" content="Un brief, trois rôles, trois scripts et des événements surprises. À la fin, une base qui répond au client.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+</style>
+</head>
+<body style="--accent:#7FD6E8" data-page="SportConnect">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">Cas pratique · LO1 à LO4</div><h1>Immersion SportConnect : une base de données en trois heures</h1><p>Un brief, trois rôles, trois scripts et des événements surprises. À la fin, une base qui répond au client.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#brief">Le brief du client</a><a href="#temps">Le déroulé</a><a href="#roles">Trois rôles, un par personne</a><a href="#scripts">Trois scripts, trois chemins</a><a href="#exemples">Trois exemples pour bien démarrer</a><a href="#requetes">Les cinq questions du client</a><a href="#cartes">Les cartes surprises</a><a href="#restitution">La restitution : cinq minutes par groupe</a><a href="#rapport">Ton rapport individuel</a></nav>
+<main>
+<h2 id="brief">Le brief du client<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span></h2>
+<div class="tw"><table><tr><th>Projet</th><th>SportConnect</th></tr>
+<tr><td>Client</td><td>Un club multisports de Genève, 200 membres</td></tr>
+<tr><td>Besoin</td><td>Trouver un partenaire d'entraînement compatible : même sport, niveau proche, une heure libre en commun. Puis réserver un terrain ensemble.</td></tr>
+<tr><td>Aujourd'hui</td><td>Un formulaire en ligne remplit un fichier. Le secrétariat cherche les partenaires à la main.</td></tr>
+<tr><td>Le client dit</td><td>« Un membre peut pratiquer plusieurs sports, mais pas toujours aussi bien. Une réservation dure une heure et commence à l'heure pile. Tout le monde doit confirmer. »</td></tr>
+<tr><td>Contraintes</td><td>Petit budget, téléphones personnels, données protégées par la LPD et le RGPD</td></tr>
+<tr><td>À rendre</td><td>Une base d'au moins quatre tables liées, cinq requêtes, six tests et deux pages de documentation</td></tr></table></div>
+<p>Télécharge le <a href="sportconnect_dossier_eleve.docx" download>dossier élève</a> (Word) et le <a href="sportconnect_inscriptions.csv" download>fichier des inscriptions</a> (CSV). Toutes les personnes sont inventées.</p>
+
+<h2 id="temps">Le déroulé</h2>
+<figure class="fig"><svg viewBox="0 0 860 210" role="img" aria-label="Immersion de trois heures : concevoir, construire, interroger et tester, documenter, puis restitution. Des cartes arrivent pendant le travail" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-immersion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="70" width="276" height="46" fill="#5EEAD4"/><text x="148.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Concevoir</text><rect x="290" y="70" width="182" height="46" fill="#8FB4F0"/><text x="381.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Construire</text><rect x="476" y="70" width="159" height="46" fill="#F5C46B"/><text x="555.5" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Interroger, tester</text><rect x="639" y="70" width="56" height="46" fill="#C4A7F5"/><text x="667.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Écrire</text><rect x="710" y="70" width="136" height="46" fill="#E3E8EC"/><text x="778.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Restitution</text><text x="14" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+0</text><text x="288" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+75</text><text x="474" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+125</text><text x="637" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+165</text><text x="697" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+180</text><rect x="162" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="178" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M178,54V70" stroke="#16294D"/><rect x="309" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="325" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M325,54V70" stroke="#16294D"/><rect x="384" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="400" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M400,54V70" stroke="#16294D"/><rect x="514" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="530" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M530,54V70" stroke="#16294D"/><rect x="584" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="600" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M600,54V70" stroke="#16294D"/><text x="430" y="180" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">Les cartes restent face cachée. Personne ne sait ce qu’elles contiennent.</text></svg></figure>
+<p>Travaille comme dans une vraie équipe : le temps avance même si tu n'as pas fini. À chaque repère, le groupe rend ce qu'il a.</p>
+
+<h2 id="roles">Trois rôles, un par personne</h2>
+<div class="tw"><table><tr><th>Rôle</th><th>Mission</th><th>Ce que cette personne est seule à faire</th></tr>
+<tr><td>Architecte</td><td>Garde le modèle juste et complet</td><td>Modifier le schéma officiel du groupe</td></tr>
+<tr><td>Responsable SQL</td><td>Construit la base et les requêtes</td><td>Exécuter un script dans la base commune</td></tr>
+<tr><td>Responsable qualité</td><td>Teste et tient le registre</td><td>Déclarer un test réussi, noter une décision</td></tr></table></div>
+<p>Tout le monde réfléchit à tout. Le rôle dit seulement qui a le dernier geste.</p>
+
+<h2 id="scripts">Trois scripts, trois chemins<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span><span class="ec" title="Outils et techniques de conception relationnelle">EC 1.4</span><span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
+<figure class="fig"><svg viewBox="0 0 860 250" role="img" aria-label="Trois groupes, trois chemins vers la même base : partir du modèle, partir des sorties, partir du fichier" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-troisvoies" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="14" width="190" height="52" rx="3" fill="#CFE0FA" stroke="#16294D" stroke-width="1.5"/><text x="105.0" y="36.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Groupe A</text><text x="105.0" y="53.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Modèle d’abord</text><path d="M200,40 L238,40" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="240" y="14" width="190" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="335.0" y="44.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Les phrases du client</text><path d="M430,40 L468,40" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="470" y="14" width="160" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="550.0" y="44.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le modèle</text><rect x="10" y="94" width="190" height="52" rx="3" fill="#D7EFD9" stroke="#16294D" stroke-width="1.5"/><text x="105.0" y="116.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Groupe B</text><text x="105.0" y="133.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Sorties d’abord</text><path d="M200,120 L238,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="240" y="94" width="190" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="335.0" y="124.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Les écrans et rapports</text><path d="M430,120 L468,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="470" y="94" width="160" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="550.0" y="124.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le modèle</text><rect x="10" y="174" width="190" height="52" rx="3" fill="#FBE0CC" stroke="#16294D" stroke-width="1.5"/><text x="105.0" y="196.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Groupe C</text><text x="105.0" y="213.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Fichier d’abord</text><path d="M200,200 L238,200" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="240" y="174" width="190" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="335.0" y="204.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le fichier de septembre</text><path d="M430,200 L468,200" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="470" y="174" width="160" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="550.0" y="204.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le modèle</text><path d="M630,40 L690,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><path d="M630,120 L690,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><path d="M630,200 L690,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="692" y="84" width="158" height="72" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="771.0" y="107.5" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Une base</text><text x="771.0" y="124.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">qui répond</text><text x="771.0" y="142.3" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">au client</text></svg></figure>
+<h3>Groupe A : « le modèle d'abord »</h3>
+<div class="tw"><table><tr><th>Repère</th><th>Ce que le groupe produit</th></tr>
+<tr><td>T+0 à T+30</td><td>Dix exigences numérotées et les règles de gestion</td></tr>
+<tr><td>T+30 à T+75</td><td>MCD, puis MLD en 3FN</td></tr>
+<tr><td>T+75 à T+125</td><td>Script de création et données d'essai</td></tr>
+<tr><td>T+125 à T+165</td><td>Cinq requêtes et six tests</td></tr>
+<tr><td>T+165 à T+180</td><td>Une page technique, une page utilisateur</td></tr></table></div>
+<p><strong>Obligation :</strong> aucune table n'est créée avant la signature du MLD par les trois membres.</p>
+<h3>Groupe B : « les sorties d'abord »</h3>
+<div class="tw"><table><tr><th>Repère</th><th>Ce que le groupe produit</th></tr>
+<tr><td>T+0 à T+30</td><td>Trois croquis : partenaires proposés, agenda d'un terrain, rapport du comité</td></tr>
+<tr><td>T+30 à T+75</td><td>La liste des données nécessaires à chaque croquis, puis le modèle</td></tr>
+<tr><td>T+75 à T+165</td><td>Script, requêtes et tests, un croquis après l'autre</td></tr>
+<tr><td>T+165 à T+180</td><td>Une page technique, une page utilisateur</td></tr></table></div>
+<p><strong>Obligation :</strong> chaque colonne sert à au moins un croquis ou à une règle. Sinon, elle disparaît.</p>
+<h3>Groupe C : « le fichier d'abord »</h3>
+<div class="tw"><table><tr><th>Repère</th><th>Ce que le groupe produit</th></tr>
+<tr><td>T+0 à T+30</td><td>La liste des anomalies du fichier, ligne par ligne</td></tr>
+<tr><td>T+30 à T+75</td><td>Les étapes 1FN, 2FN, 3FN, puis le modèle</td></tr>
+<tr><td>T+75 à T+125</td><td>Script et reprise des lignes correctes</td></tr>
+<tr><td>T+125 à T+165</td><td>Cinq requêtes et six tests</td></tr>
+<tr><td>T+165 à T+180</td><td>Une page technique, une page utilisateur</td></tr></table></div>
+<p><strong>Obligation :</strong> aucune ligne n'est corrigée en silence. Chaque refus et chaque correction sont notés.</p>
+
+<h2 id="exemples">Trois exemples pour bien démarrer<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span><span class="ec" title="Documentation technique : flux de données et flowcharts">EC 4.2</span></h2>
+<p>Ils viennent d'un autre cas, la bibliothèque, pour te montrer la forme sans te donner la réponse.</p>
+<div class="tw"><table><tr><th>À produire</th><th>Exemple</th></tr>
+<tr><td>Une exigence</td><td>EU3. La bibliothécaire voit la liste des prêts de plus de 21 jours, du plus ancien au plus récent.</td></tr>
+<tr><td>Une décision dans le registre</td><td>T+52. On garde la date de retour vide tant que le livre est dehors. Raison : on doit distinguer « rendu » de « en cours ». Décidé par les trois.</td></tr>
+<tr><td>Un test</td><td>T4, lié à EU3. Donnée : un prêt de 21 jours et un prêt de 22 jours. Attendu : seul le second apparaît. Obtenu : conforme. Réussi.</td></tr></table></div>
+
+<h2 id="requetes">Les cinq questions du client<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
+<ol><li>Quels partenaires proposer à Nora Bianchi, et quand ?</li><li>Quels terrains sont libres lundi à 19 h ?</li><li>Quelles réservations attendent encore une confirmation ?</li><li>Quels membres n'ont jamais réservé ?</li><li>Quels sports faut-il développer ? Donne le chiffre et ta recommandation.</li></ol>
+
+<h2 id="cartes">Les cartes surprises</h2>
+<p>Ton enseignante distribue des cartes face cachée. Elles arrivent à un moment précis, comme dans la vraie vie : une nouvelle demande, une absence, un incident. Ne retourne aucune carte avant le signal. Les trois groupes reçoivent le même événement et réagissent selon leur script.</p>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Ce qui te sauvera, c'est ton registre. Écris chaque décision au moment où tu la prends, avec sa raison.</p></div>
+
+<h2 id="restitution">La restitution : cinq minutes par groupe</h2>
+<ol><li>Montre la requête qui répond à la première question du client.</li><li>Raconte une carte et ce qu'elle a changé dans votre base.</li><li>Dis ce que votre chemin a rendu facile, et ce qu'il a rendu difficile.</li></ol>
+<p>Compare ensuite les trois modèles au tableau. Sont-ils identiques ? Où sont les différences, et laquelle est la meilleure pour le client ?</p>
+
+<h2 id="rapport">Ton rapport individuel</h2>
+<p>1000 mots au maximum, à remettre avant la séance suivante. Il s'appuie sur ce que tu as vécu.</p>
+<div class="tw"><table><tr><th>Partie</th><th>Mots</th><th>Critères travaillés</th><th>Contenu</th></tr>
+<tr><td>1. Le modèle</td><td>250</td><td>P1, M1</td><td>Exigences, schéma final, une règle de normalisation expliquée avec ton cas</td></tr>
+<tr><td>2. La base</td><td>250</td><td>P3, M2, M3</td><td>Deux requêtes commentées, une protection, la décision que permet le rapport</td></tr>
+<tr><td>3. Les tests</td><td>200</td><td>P4, M4</td><td>Deux tests justifiés, un défaut trouvé, ce qui n'a pas été testé</td></tr>
+<tr><td>4. L'évaluation</td><td>300</td><td>D1, D3</td><td>Avantages et limites de votre solution, deux améliorations classées par priorité</td></tr></table></div>
+<p>Ce cas est un entraînement. Ton projet du <a href="Projet_Club_De_Sport.html">club de sport</a> reste un travail séparé, avec son propre client et ses propres besoins.</p>
+<h3>Avant de remettre</h3>
+<ul><li>J'utilise au moins deux exemples vécus pendant l'immersion.</li><li>Chaque requête citée a été exécutée.</li><li>J'explique mes choix avec mes mots.</li><li>Mon texte fait 1000 mots au maximum.</li></ul>
+
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script>
+</body>
+</html>
