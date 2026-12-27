@@ -1240,6 +1240,7 @@ Favre   Derborence       2027-03-18</pre>
       <button class="filter-btn" data-filter="LO2">LO2</button>
       <button class="filter-btn" data-filter="LO3">LO3</button>
       <button class="filter-btn" data-filter="LO4">LO4</button>
+      <button class="filter-btn" data-filter="JEUX">Jeux</button>
       <button class="filter-btn" data-filter="PROJET">Projet</button>
       <button class="filter-btn" data-filter="RESS">Ressources</button>
     </div>
@@ -1284,7 +1285,7 @@ Favre   Derborence       2027-03-18</pre>
      title   → titre affiché sur la carte
      desc    → description courte (une phrase)
      href    → nom du fichier HTML (ex : "LO2_nouvelle_page.html")
-     tag     → "LO1" | "LO2" | "LO3" | "LO4" | "PROJET" | "RESS"
+     tag     → "LO1" | "LO2" | "LO3" | "LO4" | "JEUX" | "PROJET" | "RESS"
      status  → "ready" (cliquable) | "soon" (grisée, non cliquable)
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -1501,6 +1502,64 @@ const ROUTES = [
     status: "ready"
   },
 
+  /* ── Jeux ── */
+  {
+    title:  "Les sept jeux du cours",
+    desc:   "La page d'entrée : choisis ton jeu, 20 minutes chacun.",
+    href:   "Jeux.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+  {
+    title:  "Jeu 1 : ranger le placard",
+    desc:   "Un tas de matériel devient une base de données, sans écrire une ligne de code.",
+    href:   "Jeu_1_Placard.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+  {
+    title:  "Jeu 2 : le MCD humain",
+    desc:   "Une corde, des personnes, des cartes : trouve les cardinalités et regarde la classe jouer la règle.",
+    href:   "Jeu_2_MCD_Humain.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+  {
+    title:  "Jeu 3 : escape game de la normalisation",
+    desc:   "Quatre portes, quatre cadenas. Chaque forme normale donne un code.",
+    href:   "Jeu_3_Escape_Normalisation.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+  {
+    title:  "Jeu 4 : le duel SQL",
+    desc:   "Remets les requêtes dans l'ordre, construis une jointure à la main, puis défie une autre équipe.",
+    href:   "Jeu_4_Duel_SQL.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+  {
+    title:  "Jeu 5 : attaque et défense : l'injection SQL",
+    desc:   "Une équipe force une boutique d'essai, l'autre la répare. Puis l'assaut final tranche.",
+    href:   "Jeu_5_Injection.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+  {
+    title:  "Jeu 6 : la chasse aux bugs",
+    desc:   "Dix défauts sont cachés dans une appli de location. Un bug ne compte que si tu le prouves.",
+    href:   "Jeu_6_Chasse_Aux_Bugs.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+  {
+    title:  "Jeu 7 : le guide à l'aveugle",
+    desc:   "Un robot suit ton guide mot à mot. Ensuite, c'est ton binôme, et tu n'as plus le droit de parler.",
+    href:   "Jeu_7_Guide_Aveugle.html",
+    tag:    "JEUX",
+    status: "ready"
+  },
+
   /* ── PROJET ── */
   {
     title:  "Cahier des charges : le club de sport",
@@ -1592,6 +1651,7 @@ const CATEGORIES = {
   LO2:    { color: "#16294D" },
   LO3:    { color: "#D97706" },
   LO4:    { color: "#6D28D9" },
+  JEUX:   { color: "#B26A00" },
   PROJET: { color: "#0E7490" },
   RESS:   { color: "#64707E" }
 };
