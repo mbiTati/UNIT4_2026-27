@@ -38,7 +38,7 @@ var SYN = "You have an error in your SQL syntax";
 function syn(titre, texte, conseil, t) {
   ko({ code: 1064, my: SYN, titre: titre, texte: texte, conseil: conseil || "", a: t ? t.a : null, b: t ? t.b : null, syntaxe: true });
 }
-function hors(titre, texte, conseil) { ko({ hors: true, titre: titre, texte: texte, conseil: conseil || "Essaie-la dans HeidiSQL ou MySQL Workbench." }); }
+function hors(titre, texte, conseil) { ko({ hors: true, titre: titre, texte: texte, conseil: conseil || "Essaie-la dans HeidiSQL ou DBeaver." }); }
 
 /* ---------- découpage en mots ---------- */
 function lex(src) {
@@ -1234,7 +1234,7 @@ M.traduireErreur = function (e, T, ctx) {
     if (has(ORAFN, fn.toUpperCase())) return err(1305, my, fn + " est une fonction d'Oracle", "MySQL ne la connaît pas.", ORAFN[fn.toUpperCase()], tf);
     var etoile = T.some(function (t, i) { return t === tf && op(T[i + 1], "(") && op(T[i + 2], "*"); });
     if (pf) return err(etoile ? 1064 : 1305, etoile ? SYN : my, "Fonction inconnue : " + fn, "MySQL ne connaît pas cette fonction.", "Voulais-tu écrire " + pf + " ?", tf);
-    return new Err({ hors: true, titre: "La fonction " + fn + " n'est pas dans le labo", texte: "Elle existe peut-être dans MySQL.", conseil: "Essaie cette requête dans HeidiSQL ou MySQL Workbench." });
+    return new Err({ hors: true, titre: "La fonction " + fn + " n'est pas dans le labo", texte: "Elle existe peut-être dans MySQL.", conseil: "Essaie cette requête dans HeidiSQL ou DBeaver." });
   }
   if (/misuse of (aliased )?(aggregate|window)/.test(s)) { var ta = T.filter(function (t, i) { return AGG[t.u] && op(T[i + 1], "("); })[0] || T[0]; return err(1111, "Invalid use of group function", "Un calcul de groupe au mauvais endroit", "COUNT, SUM, AVG, MIN et MAX se calculent après la formation des groupes.", "Utilise-les dans SELECT, HAVING ou ORDER BY, sans les mettre l'un dans l'autre.", ta); }
   if (/sub-select returns/.test(s)) return err(1241, "Operand should contain 1 column(s)", "La sous-requête donne trop de colonnes", "Pour comparer, il faut une seule colonne.", "Garde une seule colonne après le SELECT de la sous-requête.", { a: T[0].a, b: T[T.length - 1].b });
@@ -1247,7 +1247,7 @@ M.diagnostic = function (s, T) {
   var B = this.cur, noms = {}, i, t, n, p, m;
   if (B) B.ordre.forEach(function (k) { noms[k] = 1; B.t[k].cols.forEach(function (c) { noms[low(c.nom)] = 1; }); });
   function E(titre, texte, conseil, z) { return new Err({ code: 1064, my: SYN, syntaxe: true, titre: titre, texte: texte, conseil: conseil, a: z.a, b: z.b, interne: s }); }
-  if (!/syntax error|incomplete input|unrecognized token/.test(s)) return new Err({ hors: true, interne: s, titre: "Le labo ne sait pas exécuter cette requête", texte: "Ce n'est peut-être pas une erreur : le labo ne connaît pas tout MySQL.", conseil: "Essaie-la dans HeidiSQL ou MySQL Workbench." });
+  if (!/syntax error|incomplete input|unrecognized token/.test(s)) return new Err({ hors: true, interne: s, titre: "Le labo ne sait pas exécuter cette requête", texte: "Ce n'est peut-être pas une erreur : le labo ne connaît pas tout MySQL.", conseil: "Essaie-la dans HeidiSQL ou DBeaver." });
   for (i = 0; i < T.length; i++) {
     t = T[i]; n = T[i + 1];
     if (op(t, ",") && (!n || op(n, ")") || (n.t === "w" && /^(FROM|WHERE|GROUP|ORDER|HAVING|LIMIT)$/.test(n.u)))) return E("Une virgule en trop", "Il y a une virgule juste avant " + (n ? n.v : "la fin") + ".", "Supprime cette virgule.", t);

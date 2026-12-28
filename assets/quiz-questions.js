@@ -321,7 +321,7 @@ window.QUIZ_QUESTIONS = [
    "Un lecteur PDF",
    "Un tableur sans connexion"
   ],
-  "x": "HeidiSQL et MySQL Workbench sont des clients pour administrer la base."
+  "x": "HeidiSQL et DBeaver sont des clients pour administrer la base."
  },
  {
   "e": "2.2",
