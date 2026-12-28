@@ -1,5 +1,5 @@
 -- ==================================================================
--- Unité 4 · S16 · Cas pratique : le registre de la ludothèque, avant normalisation
+-- Unité 4 · Cas pratique : le registre de la ludothèque, avant normalisation
 -- Le même tableau que sur la fiche « Le coffre de la ludothèque ».
 -- Ce script efface puis recrée la base : tu peux le relancer sans risque.
 -- ==================================================================

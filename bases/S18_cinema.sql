@@ -1,6 +1,6 @@
 -- ==================================================================
--- Unité 4 · S18 · Le cinéma : la base du rituel SQL
--- Trois requêtes chaque matin, de S18 à S29.
+-- Unité 4 · Le cinéma : la base du rituel SQL
+-- La base du rituel SQL, de S20 à S25.
 -- Films, réalisateurs et spectateurs sont inventés.
 -- Ce script efface puis recrée la base : tu peux le relancer sans risque.
 -- ==================================================================

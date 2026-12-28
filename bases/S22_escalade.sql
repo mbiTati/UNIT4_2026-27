@@ -1,5 +1,5 @@
 -- ==================================================================
--- Unité 4 · S22 · Cas pratique : la salle d’escalade
+-- Unité 4 · Cas pratique : la salle d’escalade
 -- Refais les chiffres des trois graphiques avec tes propres requêtes.
 -- Ce script efface puis recrée la base : tu peux le relancer sans risque.
 -- ==================================================================

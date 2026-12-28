@@ -1,5 +1,5 @@
 -- ==================================================================
--- Unité 4 · S15 · Exercice BDD : le registre du refuge, dans un seul tableau
+-- Unité 4 · Exercice BDD : le registre du refuge, dans un seul tableau
 -- Regarde ce qui se répète avant de proposer trois tables.
 -- Ce script efface puis recrée la base : tu peux le relancer sans risque.
 -- ==================================================================

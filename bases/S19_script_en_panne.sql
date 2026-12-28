@@ -1,5 +1,5 @@
 -- ==================================================================
--- Unité 4 · S19 · Exercice BDD : ce script contient cinq erreurs
+-- Unité 4 · Exercice BDD : ce script contient cinq erreurs
 -- Corrige la première erreur, relance tout, lis la suivante.
 -- Ce script efface puis recrée la base : tu peux le relancer sans risque.
 -- ==================================================================

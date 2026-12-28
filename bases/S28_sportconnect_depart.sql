@@ -1,5 +1,5 @@
 -- ==================================================================
--- Unité 4 · S28 · Immersion : le point de départ
+-- Unité 4 · Immersion : le point de départ
 -- Le fichier de septembre, chargé tel quel. À vous de créer les vraies tables.
 -- Ce script efface puis recrée la base : tu peux le relancer sans risque.
 -- ==================================================================

@@ -1,5 +1,5 @@
 -- ==================================================================
--- Unité 4 · S20 · La jointure vivante : les neuf cartes, dans la base
+-- Unité 4 · La jointure vivante : les neuf cartes, dans la base
 -- Les mêmes personnes et les mêmes prêts que sur les cartes.
 -- Ce script efface puis recrée la base : tu peux le relancer sans risque.
 -- ==================================================================
