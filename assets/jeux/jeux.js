@@ -85,19 +85,19 @@ var Jeu = (function () {
     zone.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && pris && e.target.hasAttribute("data-cible")) { e.preventDefault(); var x = pris; lache(); poser(x, e.target); } if (e.key === "Escape") lache(); });
     zone.addEventListener("pointerdown", function (e) {
       var p = e.target.closest("[data-piece]"); if (!p || p.disabled || e.button) return;
-      var x0 = e.clientX, y0 = e.clientY, f = null, sur = null, r = p.getBoundingClientRect(); saute = false;
+      var x0 = e.clientX, y0 = e.clientY, f = null, sur = null, dernier = null, defile = null, r = p.getBoundingClientRect(); saute = false;
       function bouge(ev) {
         if (ev.pointerId !== e.pointerId) return;
         if (!f) { if (Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 7) return; lache(); f = p.cloneNode(true); f.removeAttribute("data-piece"); f.className = p.className + " fantome"; f.style.width = r.width + "px"; f.style.background = "#fff"; f.style.border = "1px solid #0F766E"; f.style.borderRadius = "5px"; document.body.appendChild(f); p.style.opacity = ".35"; }
         f.style.left = r.left + ev.clientX - x0 + "px"; f.style.top = r.top + ev.clientY - y0 + "px";
         var el = document.elementFromPoint(ev.clientX, ev.clientY), c = el && el.closest("[data-cible]"); if (c && !zone.contains(c)) c = null;
         if (sur !== c) { if (sur) sur.classList.remove("dessus"); if (c) c.classList.add("dessus"); sur = c; }
-        if (ev.clientY > innerHeight - 50) scrollBy(0, 12); else if (ev.clientY < 60) scrollBy(0, -12);
+        dernier = ev; if (!defile) defile = setInterval(function () { var y = dernier.clientY, d = y > innerHeight - 60 ? 9 : y < 60 ? -9 : 0; if (d) { scrollBy(0, d); bouge(dernier); } }, 16);
       }
       function finit(ev) {
         if (ev.pointerId !== e.pointerId) return;
         document.removeEventListener("pointermove", bouge); document.removeEventListener("pointerup", finit); document.removeEventListener("pointercancel", finit);
-        if (!f) return; f.remove(); p.style.opacity = ""; if (sur) sur.classList.remove("dessus");
+        clearInterval(defile); if (!f) return; f.remove(); p.style.opacity = ""; if (sur) sur.classList.remove("dessus");
         saute = true; setTimeout(function () { saute = false; }, 60);
         if (sur && ev.type === "pointerup") poser(p, sur, { x: ev.clientX, y: ev.clientY });
       }

@@ -25,7 +25,7 @@ var Manches = (function () {
   function placer(o) {
     return function (z) {
       var n = o.lignes.length, faits = {};
-      var l = h("div.corresp", o.lignes.map(function (x, i) { return h("div.corr", { "data-cible": i, "aria-label": typeof x[0] === "string" ? x[0] : "Ligne " + (i + 1) }, h("span", x[0]), h("span.trou", "?")); }));
+      var l = h("div.corresp" + (n > 6 ? ".double2" : ""), o.lignes.map(function (x, i) { return h("div.corr", { "data-cible": i, "aria-label": typeof x[0] === "string" ? x[0] : "Ligne " + (i + 1) }, h("span", x[0]), h("span.trou", "?")); }));
       z.append(h("h2", o.titre), h("p", o.intro), h("div.mots.colles", o.cartes.map(function (c) { return h("button.mono", { type: "button", "data-piece": c }, c); })), l);
       Jeu.glisser(z, function (p, c) {
         var i = +c.dataset.cible, d = o.lignes[i], k = p.dataset.piece; if (faits[i]) return;
@@ -74,7 +74,7 @@ var Manches = (function () {
   /* Étapes à remettre dans l'ordre : etapes = [[texte, explication, indices à poser avant (par défaut, toutes les étapes précédentes)]] */
   function ordre(o) {
     return function (z) {
-      var faits = {}, n = o.etapes.length, suite = h("ol.pose" + (o.classe ? "." + o.classe : "")), tas = h("div.tas", Jeu.melange(o.etapes.map(function (e, i) { return i; })).map(function (i) {
+      var faits = {}, n = o.etapes.length, suite = h("ol.pose" + (o.classe ? "." + o.classe : "")), tas = h("div.reserve", Jeu.melange(o.etapes.map(function (e, i) { return i; })).map(function (i) {
         return h("button.ghost" + (o.mono ? ".mono" : ""), { type: "button", "data-i": i, clic: function () {
           var e = o.etapes[i], manque = (e[2] || o.etapes.slice(0, i).map(function (x, k) { return k; })).filter(function (k) { return !faits[k]; });
           if (manque.length) { Jeu.points(-1); Jeu.secoue(this); Jeu.dire(typeof o.aide === "function" ? o.aide(i, manque) : o.aide || "Trop tôt. Il manque quelque chose avant cette étape.", "ko"); return; }

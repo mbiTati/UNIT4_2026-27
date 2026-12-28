@@ -18,7 +18,7 @@ Site de cours de l'Unité 4 (Pearson BTEC HND Computing, A/618/7400), École Sch
 - `nouveaux_livres.csv` : fichier avec erreurs volontaires, pour l'import contrôlé
 - `sportconnect_dossier_eleve.docx`, `sportconnect_inscriptions.csv` : cas pratique SportConnect
 - `assets/quiz-questions.js` : questions du quiz
-- `Jeux.html`, `Jeu_…` : 29 jeux, rangés par point du référentiel (scripts dans `assets/jeux/`)
+- `Jeux.html`, `Jeu_…` : 34 jeux, rangés par point du référentiel (scripts dans `assets/jeux/`)
 - `assets/` : scripts du labo SQL et des ateliers
 
 ## Ajouter une page
