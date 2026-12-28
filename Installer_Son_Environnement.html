@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installer son environnement de travail | Unit 4</title>
-<meta name="description" content="Pour LO1 et le labo SQL, un navigateur suffit. À partir de S18, il te faut un serveur MySQL et un logiciel pour lui parler.">
+<meta name="description" content="Pour LO1 et le labo SQL, un navigateur suffit. À partir de S20, il te faut un serveur MySQL et un logiciel pour lui parler.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -60,15 +60,15 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 </head>
 <body style="--accent:#C4CFE0" data-page="Installation">
 <header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
-<div class="kicker">Ressources · À faire avant S18</div><h1>Installer son environnement de travail</h1><p>Pour LO1 et le labo SQL, un navigateur suffit. À partir de S18, il te faut un serveur MySQL et un logiciel pour lui parler.</p></div></header>
+<div class="kicker">Ressources · À faire avant S20</div><h1>Installer son environnement de travail</h1><p>Pour LO1 et le labo SQL, un navigateur suffit. À partir de S20, il te faut un serveur MySQL et un logiciel pour lui parler.</p></div></header>
 <div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#quoi">De quoi as-tu besoin ?</a><a href="#choisir">Choisir une seule solution</a><a href="#etapes">Vérifier en cinq étapes</a><a href="#php">Vérifier PHP, pour l'application web</a><a href="#terminal">Le terminal, seulement pour la sauvegarde</a><a href="#pannes">Pannes fréquentes</a></nav>
 <main>
 <h2 id="quoi">De quoi as-tu besoin ?<span class="ec" title="Choisir le SGBD et la plateforme">EC 2.1</span><span class="ec" title="Examiner les options de développement logiciel">EC 2.2</span></h2>
 <div class="tw"><table><tr><th>Quand</th><th>Outil</th><th>Pour quoi faire</th></tr>
-<tr><td>S15 à S17</td><td>Un navigateur et <a href="https://app.diagrams.net/">draw.io</a></td><td>Lire les cours, dessiner MCD et maquettes</td></tr>
-<tr><td>Dès S18</td><td>Un serveur MySQL : WAMP, XAMPP ou MySQL seul</td><td>Créer et interroger les bases</td></tr>
-<tr><td>Dès S18</td><td><a href="https://www.heidisql.com/download.php">HeidiSQL</a> ou MySQL Workbench</td><td>Écrire le SQL, voir les tables</td></tr>
-<tr><td>S19 et S22</td><td>PHP (déjà dans WAMP et XAMPP)</td><td>Seulement si tu choisis la voie avec code</td></tr></table></div>
+<tr><td>S15 à S19</td><td>Un navigateur et <a href="https://app.diagrams.net/">draw.io</a></td><td>Lire les cours, dessiner MCD et maquettes</td></tr>
+<tr><td>Dès S20</td><td>Un serveur MySQL : WAMP, XAMPP ou MySQL seul</td><td>Créer et interroger les bases</td></tr>
+<tr><td>Dès S20</td><td><a href="https://www.heidisql.com/download.php">HeidiSQL</a> ou MySQL Workbench</td><td>Écrire le SQL, voir les tables</td></tr>
+<tr><td>S20 à S23</td><td>PHP (déjà dans WAMP et XAMPP)</td><td>Seulement si tu choisis la voie avec code</td></tr></table></div>
 
 <h2 id="choisir">Choisir une seule solution</h2>
 <div class="tw"><table><tr><th>Solution</th><th>Contient</th><th>À savoir</th></tr>
@@ -92,7 +92,7 @@ php -m                   (pdo_mysql doit être dans la liste)</pre>
 <p>Avec XAMPP, le dossier est <code>C:\xampp\php</code>. Pour lancer <code>php</code> depuis n'importe quel dossier, ajoute ce chemin à la variable <code>Path</code> de Windows, puis ouvre une nouvelle fenêtre. Tu es prêt pour l'<a href="LO2_Application_PHP_GESCOM.html">application GESCOM</a>.</p>
 
 <h2 id="terminal">Le terminal, seulement pour la sauvegarde<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
-<p>Tu n'as pas besoin de travailler sur écran noir. Il sert en S23, pour <code>mysqldump</code>. Si Windows répond que la commande est inconnue, place-toi d'abord dans le dossier <code>bin</code> de MySQL :</p>
+<p>Tu n'as pas besoin de travailler sur écran noir. Il sert en S22, pour <code>mysqldump</code>. Si Windows répond que la commande est inconnue, place-toi d'abord dans le dossier <code>bin</code> de MySQL :</p>
 <pre class="code" tabindex="0">cd C:\wamp64\bin\mysql\mysql8.4.0\bin
 mysqldump -u root bibliotheque &gt; "%USERPROFILE%\Documents\biblio.sql"</pre>
 <p>Adapte le numéro de version à ton dossier. Avec XAMPP, c'est <code>C:\xampp\mysql\bin</code>. Si ton compte a un mot de passe, ajoute <code>-p</code>.</p>

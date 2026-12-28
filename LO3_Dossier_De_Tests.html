@@ -60,7 +60,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 </head>
 <body style="--accent:#F2B65A" data-page="Dossier de tests">
 <header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
-<div class="kicker">LO3 · Application guidée · Semaines S24 et S25</div><h1>Construire son dossier de tests, pas à pas</h1><p>La grande bibliothèque est livrée. Avant de l'accepter, on la teste : dix étapes, 32 tests à relancer, trois défauts à corriger et un rapport à signer.</p></div></header>
+<div class="kicker">LO3 · Application guidée · Semaine S24</div><h1>Construire son dossier de tests, pas à pas</h1><p>La grande bibliothèque est livrée. Avant de l'accepter, on la teste : dix étapes, 32 tests à relancer, trois défauts à corriger et un rapport à signer.</p></div></header>
 <div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#vue">Ce que tu vas construire</a><a href="#exigences">Étape 1 : numéroter les exigences</a><a href="#plan">Étape 2 : écrire le plan de test</a><a href="#donnees">Étape 3 : choisir les données de test</a><a href="#cas">Étape 4 : écrire un cas de test</a><a href="#executer">Étape 5 : exécuter les 32 tests</a><a href="#blanche">Étape 6 : ouvrir la boîte blanche</a><a href="#ecran">Étape 7 : tester l'interface</a><a href="#systeme">Étape 8 : tester le système entier</a><a href="#corriger">Étape 9 : corriger et rejouer</a><a href="#rapport">Étape 10 : écrire le rapport</a><a href="#modele">Le modèle à remplir</a><a href="#exos">Exercices</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
 <main>
 <nav class="pts" aria-label="Les points de LO3"><a href="Parcours_LO3.html">Le plan de LO3</a><ol><li><a href="Point_3_1.html" title="Que tester, avec quoi">3.1</a></li><li><a href="Point_3_2.html" title="Relier aux exigences">3.2</a></li><li><a href="Point_3_3.html" title="Plans et boîtes" aria-current=page>3.3</a></li><li><a href="Point_3_4.html" title="Système et robustesse">3.4</a></li><li><a href="Immersion_LO3.html" title="SportConnect, tests">Immersion</a></li></ol></nav><h2 id="vue">Ce que tu vas construire<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
@@ -105,7 +105,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Quoi pas ?</td><td>L'impression des cartes et le site public, livrés plus tard</td></tr>
 <tr><td>Avec quoi ?</td><td>MySQL 8.0 ou 8.4, HeidiSQL, Firefox et Chrome, base relancée avant chaque campagne</td></tr>
 <tr><td>Qui ?</td><td>Une personne exécute, une autre vérifie et signe</td></tr>
-<tr><td>Quand ?</td><td>Séance S24 : tests de la base. Séance S25 : interface, corrections, rapport</td></tr>
+<tr><td>Quand ?</td><td>Séance S24 : tests de la base. Ensuite, seul : interface, corrections, rapport</td></tr>
 <tr><td>Quand s'arrête-t-on ?</td><td>Chaque exigence a au moins un test, et aucun défaut grave ne reste ouvert</td></tr>
 <tr><td>Que faire d'un défaut ?</td><td>Une fiche, une gravité, une correction, puis tous les tests rejoués</td></tr></table></div>
 <p>La <strong>gravité</strong> se décide à l'avance. <em>Bloquante</em> : la tâche est impossible ou une donnée est perdue. <em>Majeure</em> : le résultat est faux. <em>Mineure</em> : c'est gênant, mais on peut travailler.</p>
@@ -322,7 +322,7 @@ ELSEIF p_jours * 0.50 &gt; 20 <b>THEN</b>    <i class="c"> -- branche 2</i>
 
 <h2 id="rapport">Étape 10 : écrire le rapport<span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
 <pre class="code" tabindex="0">RAPPORT DE TEST                       Grande bibliothèque, version 1.1
-Période : S24 et S25                  Environnement : MySQL 8.0, HeidiSQL
+Période : S24                         Environnement : MySQL 8.0, HeidiSQL
 
 1. RÉSUMÉ
    La base peut être utilisée. L'écran du guichet doit être corrigé d'abord.

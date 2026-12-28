@@ -60,7 +60,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 </head>
 <body style="--accent:#C4CFE0" data-page="Bases à importer">
 <header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
-<div class="kicker">Ressources · S15 à S29</div><h1>Les bases de données à importer</h1><p>Chaque semaine a sa base. Télécharge le script, exécute-le, et tu peux commencer à écrire tes requêtes.</p></div></header>
+<div class="kicker">Ressources · S15 à S25</div><h1>Les bases de données à importer</h1><p>Chaque semaine a sa base. Télécharge le script, exécute-le, et tu peux commencer à écrire tes requêtes.</p></div></header>
 <div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#liste">Choisis ta base</a><a href="#importer">Importer un script</a><a href="#verifier">Vérifier l'import</a></nav>
 <main>
 <h2 id="liste">Choisis ta base</h2>
@@ -68,13 +68,13 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>S15</td><td><a href="bases/S15_registre_refuge.sql" download>Le registre du refuge</a></td><td>1 table</td></tr>
 <tr><td>S16</td><td><a href="bases/S16_registre_ludotheque.sql" download>Le registre de la ludothèque</a></td><td>1 table</td></tr>
 <tr><td>Dès S16</td><td><a href="bibliotheque_mysql.sql" download>La bibliothèque, base d’exemple du cours</a></td><td>5 tables</td></tr>
-<tr><td>Dès S18</td><td><a href="bases/S18_cinema.sql" download>Le cinéma, pour les requêtes du matin</a></td><td>8 tables</td></tr>
-<tr><td>S19</td><td><a href="bases/S19_script_en_panne.sql" download>Le script de l’atelier, à réparer</a></td><td>cinq erreurs</td></tr>
-<tr><td>S20</td><td><a href="bases/S20_jointure_vivante.sql" download>La jointure vivante : les cartes de la classe</a></td><td>2 tables</td></tr>
-<tr><td>Dès S20</td><td><a href="gescom_mysql.sql" download>GESCOM, le magasin de vélos</a></td><td>17 tables</td></tr>
-<tr><td>S22</td><td><a href="bases/S22_escalade.sql" download>La salle d’escalade</a></td><td>3 tables</td></tr>
-<tr><td>S25</td><td><a href="grande_bibliotheque_mysql.sql" download>La grande bibliothèque, à tester</a></td><td>9 tables</td></tr>
-<tr><td>S28</td><td><a href="bases/S28_sportconnect_depart.sql" download>SportConnect : le fichier de septembre, tel quel</a></td><td>1 table</td></tr>
+<tr><td>Dès S20</td><td><a href="bases/S18_cinema.sql" download>Le cinéma, pour les requêtes du matin</a></td><td>8 tables</td></tr>
+<tr><td>S20</td><td><a href="bases/S19_script_en_panne.sql" download>Le script de l’atelier, à réparer</a></td><td>cinq erreurs</td></tr>
+<tr><td>S21</td><td><a href="bases/S20_jointure_vivante.sql" download>La jointure vivante : les cartes de la classe</a></td><td>2 tables</td></tr>
+<tr><td>Dès S21</td><td><a href="gescom_mysql.sql" download>GESCOM, le magasin de vélos</a></td><td>17 tables</td></tr>
+<tr><td>S23</td><td><a href="bases/S22_escalade.sql" download>La salle d’escalade</a></td><td>3 tables</td></tr>
+<tr><td>S24</td><td><a href="grande_bibliotheque_mysql.sql" download>La grande bibliothèque, à tester</a></td><td>9 tables</td></tr>
+<tr><td>S23</td><td><a href="bases/S28_sportconnect_depart.sql" download>SportConnect : le fichier de septembre, tel quel</a></td><td>1 table</td></tr>
 </table></div>
 <p>Les bases du refuge, de la ludothèque et de SwissSound te seront données en classe. Pour ton projet Club de Sport, il n'y a pas de script : c'est toi qui construis la base.</p>
 <p>Toutes les personnes de ces bases sont inventées.</p>
@@ -95,7 +95,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <div class="tw"><table><tr><th>Ce que tu vois</th><th>Ce qu'il faut faire</th></tr>
 <tr><td>Les accents sont remplacés par des signes étranges</td><td>L'encodage choisi n'était pas UTF-8. Relance l'import.</td></tr>
 <tr><td>La base n'apparaît pas dans la liste</td><td>Actualise la liste : <kbd>F5</kbd> dans HeidiSQL.</td></tr>
-<tr><td>Le script de S19 s'arrête sur une erreur</td><td>C'est normal : c'est l'exercice.</td></tr></table></div>
+<tr><td>Le script à réparer s'arrête sur une erreur</td><td>C'est normal : c'est l'exercice.</td></tr></table></div>
 <div class="note"><strong class="boxlab">À retenir</strong><p>Le même script peut afficher un autre numéro d'erreur avec XAMPP, car XAMPP utilise MariaDB. Par exemple, une règle <code>CHECK</code> refusée donne 3819 avec MySQL et 4025 avec MariaDB.</p></div>
 
 </main></div>
