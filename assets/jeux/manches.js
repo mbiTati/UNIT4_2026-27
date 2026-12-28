@@ -1,4 +1,4 @@
-/* Manches réutilisées par les jeux 8 à 15 : tapis de tri, cartes à placer, questions, requêtes à écrire. */
+/* Manches réutilisées par les jeux : tapis de tri, cartes à placer, questions, étapes à ordonner, erreurs à trouver, requêtes à écrire. */
 var Manches = (function () {
   var h = Jeu.h;
   /* sélectionne la seule pièce du tapis, pour qu'un toucher sur un bac suffise */
@@ -71,6 +71,33 @@ var Manches = (function () {
     }
     return q(0);
   }
+  /* Étapes à remettre dans l'ordre : etapes = [[texte, explication, indices à poser avant (par défaut, toutes les étapes précédentes)]] */
+  function ordre(o) {
+    return function (z) {
+      var faits = {}, n = o.etapes.length, suite = h("ol.pose" + (o.classe ? "." + o.classe : "")), tas = h("div.tas", Jeu.melange(o.etapes.map(function (e, i) { return i; })).map(function (i) {
+        return h("button.ghost" + (o.mono ? ".mono" : ""), { type: "button", "data-i": i, clic: function () {
+          var e = o.etapes[i], manque = (e[2] || o.etapes.slice(0, i).map(function (x, k) { return k; })).filter(function (k) { return !faits[k]; });
+          if (manque.length) { Jeu.points(-1); Jeu.secoue(this); Jeu.dire(typeof o.aide === "function" ? o.aide(i, manque) : o.aide || "Trop tôt. Il manque quelque chose avant cette étape.", "ko"); return; }
+          faits[i] = 1; n--; this.remove(); suite.appendChild(h("li.vient" + (o.mono ? ".mono" : ""), e[0])); Jeu.points(1); Jeu.dire(e[1], "ok"); if (!n) { if (o.apres) o.apres(z); Jeu.suite(o.suite); }
+        } }, o.etapes[i][0]);
+      }));
+      z.append(h("h2", o.titre), h("p", o.intro), h("div.duo", tas, suite)); Jeu.dire("Touche ce qui vient en premier.");
+    };
+  }
+  /* Plusieurs erreurs à trouver : l = [[texte, explication ou null si c'est correct, version corrigée]] */
+  function fautes(o) {
+    return function (z) {
+      var n = o.l.filter(function (x) { return x[1]; }).length, total = n;
+      z.append(h("h2", o.titre), h("p", o.intro), h("div.lignes" + (o.texte ? ".texte" : ""), o.l.map(function (x) {
+        return h("button.ligne", { type: "button", clic: function () {
+          if (this.classList.contains("mal")) return;
+          if (!x[1]) { Jeu.points(-1); Jeu.secoue(this); Jeu.dire(o.aide || "Ici, rien à changer. Cherche ailleurs.", "ko"); return; }
+          this.classList.add("mal"); if (x[2]) this.after(h("div.ligne.juste.vient", x[2])); n--; Jeu.points(2); Jeu.dire(x[1] + (n ? " Encore " + n + "." : " Tout est trouvé."), "ok"); if (!n) Jeu.suite(o.suite);
+        } }, x[0]);
+      })));
+      Jeu.dire("Il y a " + total + " problèmes à trouver. Une fausse alerte coûte 1 point.");
+    };
+  }
   /* ---------- requêtes exécutées pour de vrai (sql.js) sur la base Onde Bleue ---------- */
   var SQL;
   function base() { var db = new SQL.Database(); db.create_function("YEAR", function (d) { return d === null ? null : +String(d).slice(0, 4); }); db.create_function("MONTH", function (d) { return d === null ? null : +String(d).slice(5, 7); }); db.run(ONDE); return db; }
@@ -99,5 +126,5 @@ var Manches = (function () {
     return q(0);
   }
   function avecBase(fn) { initSqlJs().then(function (S) { SQL = S; fn(); }, function () { document.getElementById("scene").textContent = "La base n'a pas pu démarrer. Recharge la page ou essaie un autre navigateur."; }); }
-  return { tapis: tapis, placer: placer, questions: questions, pieges: pieges, ecrire: ecrire, avecBase: avecBase };
+  return { tapis: tapis, placer: placer, questions: questions, pieges: pieges, ordre: ordre, fautes: fautes, ecrire: ecrire, avecBase: avecBase };
 })();
