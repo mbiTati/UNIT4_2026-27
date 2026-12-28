@@ -2,35 +2,35 @@
 window.QUIZ_POINTS = {
  "1.1": {
   "nom": "Bases relationnelles et non relationnelles : principes et usages",
-  "lien": "LO1_1_Fondamentaux_BDD.html#relationnel"
+  "lien": "Point_1_1.html#redondance"
  },
  "1.2": {
   "nom": "Rôle des bases de données : back-end, e-commerce, data mining, blockchain",
-  "lien": "LO1_1_Fondamentaux_BDD.html#sgbd"
+  "lien": "Point_1_2.html#backend"
  },
  "1.3": {
   "nom": "Déterminer les exigences utilisateur et système",
-  "lien": "LO1_1_Fondamentaux_BDD.html#exigences"
+  "lien": "Point_1_3.html#exigences"
  },
  "1.4": {
   "nom": "Outils et techniques de conception relationnelle",
-  "lien": "LO1_2_MCD_MLD_Normalisation.html#outils"
+  "lien": "Point_1_4.html#outils"
  },
  "1.5": {
   "nom": "Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN",
-  "lien": "LO1_2_MCD_MLD_Normalisation.html#mcd"
+  "lien": "Point_1_3.html#dictionnaire"
  },
  "1.6": {
   "nom": "Conception de l'intégrité, des validations, de la sécurité, des contrôles et de l'interface",
-  "lien": "LO1_3_Integrite_Interfaces_Sorties.html#integrite"
+  "lien": "Point_1_6.html#integrite"
  },
  "1.7": {
   "nom": "Conception des sorties selon les besoins utilisateur",
-  "lien": "LO1_3_Integrite_Interfaces_Sorties.html#sorties"
+  "lien": "Point_1_7.html#sorties"
  },
  "1.8": {
   "nom": "Aperçu des bases orientées objet et de leurs outils de conception",
-  "lien": "LO1_1_Fondamentaux_BDD.html#objet"
+  "lien": "Point_1_8.html#objet"
  },
  "2.1": {
   "nom": "Choisir le SGBD et la plateforme",

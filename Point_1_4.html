@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les outils et les étapes de conception | Unit 4</title>
+<meta name="description" content="MCD, MLD, MPD : trois dessins pour trois questions. Et le bon outil pour chacun.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
+</style>
+</head>
+<body style="--accent:#5EEAD4" data-page="1.4">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO1 · Point 1.4</div><h1>Les outils et les étapes de conception</h1><p>MCD, MLD, MPD : trois dessins pour trois questions. Et le bon outil pour chacun.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#outils">Partie 1. Trois dessins, trois questions</a><a href="#notations">Partie 2. La même phrase, trois notations</a><a href="#choisir">Partie 3. Choisir son outil</a><a href="#drawio">Partie 4. Démonstration dans draw.io</a><a href="#erreurs">Les erreurs à éviter</a><a href="#questions">Six questions pour vérifier</a><a href="#exos">Exercices, chacun pour soi</a><a href="#groupes">En groupes de trois : trois notations</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<nav class="pts" aria-label="Les points de LO1"><a href="Parcours_LO1.html">Le plan de LO1</a><ol><li><a href="LO1_0_Introduction_BDD.html" title="Le robot et le placard">Intro</a></li><li><a href="Point_1_1.html" title="Relationnel et non relationnel">1.1</a></li><li><a href="Point_1_2.html" title="Le rôle des bases">1.2</a></li><li><a href="Point_1_3.html" title="Les besoins">1.3</a></li><li><a href="Point_1_4.html" title="Les outils de conception" aria-current=page>1.4</a></li><li><a href="Point_1_5.html" title="Le MCD">1.5 MCD</a></li><li><a href="Point_1_5_MLD.html" title="Le MLD et les clés">1.5 MLD</a></li><li><a href="Point_1_5_3FN.html" title="La 3FN">1.5 3FN</a></li><li><a href="Point_1_5_Types_Index.html" title="Types et index">1.5 types</a></li><li><a href="Point_1_6.html" title="Règles, sécurité, écrans">1.6</a></li><li><a href="Point_1_7.html" title="Les sorties">1.7</a></li><li><a href="Point_1_8.html" title="L’orienté objet">1.8</a></li><li><a href="Immersion_LO1.html" title="SportConnect, conception">Immersion</a></li></ol></nav><section class="fiche" aria-label="Ce point en bref"><div class="item"><div class="no">1.4</div><p>Outils et techniques de conception relationnelle</p><p class="angl" lang="en">Design tools and techniques</p></div><div><h2>À la fin, tu sais</h2><ul><li>dire ce que montre un MCD, un MLD et un MPD</li><li>lire le même schéma en Merise, en UML et en ERD anglais</li><li>choisir un outil de dessin</li><li>commencer un schéma dans draw.io</li></ul><p class="deroule">Cours : 45 min. Puis le jeu, les questions et les exercices.</p></div></section><h2 id="outils">Partie 1. Trois dessins, trois questions<span class="ec" title="Outils et techniques de conception relationnelle">EC 1.4</span></h2>
+<p class="duree">12 minutes</p>
+<p>On ne construit pas une maison en commençant par les tuyaux. On dessine d'abord les pièces, puis les murs, puis les matériaux. Une base se conçoit de la même façon.</p>
+<div class="tw"><table><tr><th>Étape</th><th>Question</th><th>Résultat</th><th>Outil</th></tr>
+<tr><td>Dictionnaire de données</td><td>Quelles données existent ?</td><td>Un tableau : nom, type, règle, exemple</td><td>Tableur</td></tr>
+<tr><td>MCD (conceptuel)</td><td>De quoi parle-t-on, et comment c'est lié ?</td><td>Entités, associations, cardinalités</td><td>Papier, draw.io, Looping</td></tr>
+<tr><td>MLD (logique)</td><td>Quelles tables, quelles clés ?</td><td>Tables, clés primaires et étrangères</td><td>draw.io, texte</td></tr>
+<tr><td>MPD (physique)</td><td>Comment l'écrire pour MySQL ?</td><td>Types exacts, index, script SQL</td><td>MySQL Workbench</td></tr></table></div>
+<figure class="fig"><svg viewBox="0 0 860 220" role="img" aria-label="Le processus de conception, des exigences au script, avec retour en arrière après les tests" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-processus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="8" y="30" width="122" height="64" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="69.0" y="58.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Exigences</text><text x="69.0" y="75.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">entretiens</text><rect x="152" y="30" width="122" height="64" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="213.0" y="58.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Dictionnaire</text><text x="213.0" y="75.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">et règles</text><rect x="296" y="30" width="122" height="64" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="357.0" y="58.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">MCD</text><text x="357.0" y="75.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">le sens</text><rect x="440" y="30" width="122" height="64" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="501.0" y="58.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">MLD</text><text x="501.0" y="75.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">les tables</text><rect x="584" y="30" width="122" height="64" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="645.0" y="58.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">MPD</text><text x="645.0" y="75.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">les types</text><rect x="728" y="30" width="122" height="64" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="789.0" y="58.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Script SQL</text><text x="789.0" y="75.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">et tests</text><path d="M130,62 L150,62" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-processus)"/><path d="M274,62 L294,62" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-processus)"/><path d="M418,62 L438,62" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-processus)"/><path d="M562,62 L582,62" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-processus)"/><path d="M706,62 L726,62" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-processus)"/><text x="69" y="116" font-size="13" text-anchor="middle" fill="#3C4753" font-weight="400">Que veut-on ?</text><text x="213" y="116" font-size="13" text-anchor="middle" fill="#3C4753" font-weight="400">Quelles données ?</text><text x="357" y="116" font-size="13" text-anchor="middle" fill="#3C4753" font-weight="400">Comment liées ?</text><text x="501" y="116" font-size="13" text-anchor="middle" fill="#3C4753" font-weight="400">Quelles clés ?</text><text x="645" y="116" font-size="13" text-anchor="middle" fill="#3C4753" font-weight="400">Quels types ?</text><text x="789" y="116" font-size="13" text-anchor="middle" fill="#3C4753" font-weight="400">Est-ce juste ?</text><path d="M789,130 L789,170 L69,170 L69,130" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-processus)"/><text x="430" y="192" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">Un test échoue ou une exigence change : on revient à la bonne étape, puis on redescend.</text></svg></figure>
+<p>La flèche qui revient en arrière est normale. Un test ou une question du client peut changer le premier dessin.</p>
+<details class="mesnotes"><summary>Mes notes sur cette partie</summary><textarea data-note="1" data-titre="Partie 1, MCD, MLD, MPD" aria-label="Mes notes : Partie 1, MCD, MLD, MPD"></textarea></details>
+<h2 id="notations">Partie 2. La même phrase, trois notations<span class="ec" title="Outils et techniques de conception relationnelle">EC 1.4</span></h2>
+<p class="duree">13 minutes</p>
+<p>« Un client passe zéro, une ou plusieurs commandes. Une commande est passée par un seul client. »</p>
+<figure class="fig"><svg viewBox="0 0 860 330" role="img" aria-label="La même phrase en Merise, en UML et en pattes de corbeau" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><text x="20" y="52" font-size="15" text-anchor="start" fill="#12161C" font-weight="700">Merise</text><rect x="150" y="24" width="150" height="46" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="225.0" y="51.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">CLIENT</text><rect x="650" y="24" width="170" height="46" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="735.0" y="51.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">COMMANDE</text><path d="M300,47 L650,47" fill="none" stroke="#566270" stroke-width="1.5"/><ellipse cx="475" cy="47" rx="66" ry="26" fill="#0F766E" stroke="#0F766E" stroke-width="1.5"/><text x="475" y="51.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">PASSER</text><text x="312" y="38" font-size="15" text-anchor="start" fill="#B3261E" font-weight="700">0,n</text><text x="638" y="38" font-size="15" text-anchor="end" fill="#B3261E" font-weight="700">1,1</text><text x="20" y="162" font-size="15" text-anchor="start" fill="#12161C" font-weight="700">UML</text><rect x="150" y="134" width="150" height="46" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="225.0" y="161.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Client</text><rect x="650" y="134" width="170" height="46" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="735.0" y="161.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Commande</text><path d="M300,157 L650,157" fill="none" stroke="#566270" stroke-width="1.5"/><text x="475" y="148" font-size="14" text-anchor="middle" fill="#12161C" font-weight="400">passe</text><text x="312" y="148" font-size="15" text-anchor="start" fill="#B3261E" font-weight="700">1</text><text x="638" y="148" font-size="15" text-anchor="end" fill="#B3261E" font-weight="700">0..*</text><text x="20" y="272" font-size="15" text-anchor="start" fill="#12161C" font-weight="700">ERD anglais</text><rect x="150" y="244" width="150" height="46" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="225.0" y="271.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">client</text><rect x="650" y="244" width="170" height="46" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="735.0" y="271.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">commande</text><path d="M300,267 L650,267" fill="none" stroke="#566270" stroke-width="1.5"/><path d="M634,267 L650,258 M634,267 L650,267 M634,267 L650,276" stroke="#16294D" stroke-width="1.8" fill="none"/><circle cx="625" cy="267" r="7" fill="#F1F5F4" stroke="#16294D" stroke-width="1.8"/><path d="M312,258 V276 M320,258 V276" stroke="#16294D" stroke-width="1.8"/><text x="330" y="250" font-size="13" text-anchor="start" fill="#566270" font-weight="400">un et un seul</text><text x="612" y="250" font-size="13" text-anchor="end" fill="#566270" font-weight="400">zéro ou plusieurs</text></svg></figure>
+<div class="tw"><table><tr><th></th><th>Merise</th><th>UML</th><th>ERD, pattes de corbeau</th></tr>
+<tr><td>Où ?</td><td>France, Suisse romande</td><td>Partout, avec la programmation objet</td><td>Partout, dans les outils de bases</td></tr>
+<tr><td>Le lien</td><td>Un ovale avec un verbe</td><td>Un trait, avec un verbe dessus</td><td>Un trait</td></tr>
+<tr><td>Le nombre</td><td><code>0,n</code> du côté de l'entité qui participe</td><td><code>0..*</code> du côté opposé</td><td>Trois branches du côté « plusieurs »</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Merise et UML n'écrivent pas le nombre au même endroit. En Merise, <code>0,n</code> est à côté de CLIENT. En UML, <code>0..*</code> est à côté de COMMANDE. Le sens est le même.</p></div>
+<details class="mesnotes"><summary>Mes notes sur cette partie</summary><textarea data-note="2" data-titre="Partie 2, les notations" aria-label="Mes notes : Partie 2, les notations"></textarea></details>
+<h2 id="choisir">Partie 3. Choisir son outil<span class="ec" title="Outils et techniques de conception relationnelle">EC 1.4</span></h2>
+<p class="duree">10 minutes</p>
+<h3>Choisir son outil</h3>
+<div class="tw"><table><tr><th>Outil</th><th>Sert à</th><th>Pour toi</th></tr>
+<tr><td>Looping, JMerise</td><td>Dessiner un MCD Merise, puis produire le MLD et un script</td><td>Vérifier ton MCD. Fais d'abord le MLD à la main.</td></tr>
+<tr><td>draw.io, Lucidchart</td><td>Dessiner librement tout type de schéma</td><td>MCD, DFD, flowchart, maquettes</td></tr>
+<tr><td>MySQL Workbench</td><td>Dessiner un MPD et le relier à MySQL</td><td>MPD et reverse engineering</td></tr>
+<tr><td>PowerDesigner, ER/Studio</td><td>Modéliser les grands systèmes d'une entreprise</td><td>À connaître : outils payants</td></tr>
+<tr><td>HeidiSQL, phpMyAdmin, pgAdmin, SSMS</td><td>Administrer une base qui existe déjà</td><td>Ce ne sont pas des outils de conception</td></tr></table></div>
+<p>Merise a été créée en France à la fin des années 1970. Le modèle entité-association vient de Peter Chen (1976). UML est arrivé dans les années 1990 avec la programmation objet. Les trois se comparent dans la <a href="LO1_MCD_Pas_A_Pas.html#notations">leçon sur les notations</a>.</p>
+<p>En anglais, on utilise souvent un seul <strong>ERD</strong> (Entity Relationship Diagram). Le principe est le même que le MCD ; seule la notation change, avec des « pattes de corbeau » au lieu des couples <code>1,n</code>.</p>
+<h3>Construire vers le bas, ou vers le haut ?</h3>
+<div class="tw"><table><tr><th>Technique</th><th>Départ</th><th>Quand ?</th></tr>
+<tr><td>Descendante (top-down)</td><td>Le récit du client : on cherche les entités, puis leurs données</td><td>Un nouveau système</td></tr>
+<tr><td>Ascendante (bottom-up)</td><td>Les documents : on liste les données, puis on les regroupe avec les dépendances</td><td>Des factures et des fichiers existent déjà</td></tr></table></div>
+<p>En pratique, on fait les deux et on compare. S'ils ne donnent pas le même schéma, il reste une question à poser.</p>
+<details class="mesnotes"><summary>Mes notes sur cette partie</summary><textarea data-note="3" data-titre="Partie 3, les outils" aria-label="Mes notes : Partie 3, les outils"></textarea></details>
+<h2 id="drawio">Partie 4. Démonstration dans draw.io<span class="ec" title="Outils et techniques de conception relationnelle">EC 1.4</span></h2>
+<p class="duree">10 minutes</p>
+<p>draw.io est gratuit et ne demande pas de compte. La page <a href="Outil_De_Dessin.html">Dessiner dans draw.io</a> donne trois modèles prêts : MCD, MLD et MPD. Lucidchart marche aussi, avec un compte.</p>
+<ol><li>Ouvre le <a href="Outil_De_Dessin.html#mcd">modèle MCD</a>.</li><li>Double-clique sur une entité pour changer son nom.</li><li>Copie une entité avec Ctrl+D.</li><li>Relie-la à une association en tirant une flèche bleue.</li><li>Enregistre sous <code>nom_exercice_mcd.drawio</code>.</li></ol>
+<details class="mesnotes"><summary>Mes notes sur cette partie</summary><textarea data-note="4" data-titre="Partie 4, draw.io" aria-label="Mes notes : Partie 4, draw.io"></textarea></details>
+<h2 id="erreurs">Les erreurs à éviter</h2>
+<div class="tw"><table class="err"><tr><th>Erreur</th><th>Correction</th></tr>
+<tr><td>Commencer directement dans MySQL Workbench.</td><td>Tu dessines des tables avant de savoir de quoi parle le client. Commence par le MCD.</td></tr>
+<tr><td>Mettre des clés étrangères dans le MCD.</td><td>Le MCD montre des liens. Les clés étrangères arrivent dans le MLD.</td></tr>
+<tr><td>Écrire <code>VARCHAR(50)</code> dans le MCD.</td><td>Les types MySQL arrivent dans le MPD.</td></tr>
+<tr><td>Mélanger deux notations sur le même dessin.</td><td>Choisis-en une et garde-la.</td></tr></table></div>
+<aside class="jeu"><img src="assets/robot/robot_01.jpg" alt="" style="--pos:9%"><div><strong>À toi de jouer : <a href="Jeu_17_Memory_Des_Schemas.html">le memory des schémas</a></strong><p>Associe chaque schéma à son nom.</p></div></aside>
+<h2 id="questions">Six questions pour vérifier</h2>
+<div class="qz" data-r="1"><fieldset><legend>1. Quel dessin contient des entités et des associations ?</legend><div class="ch"><button type="button">Le MLD</button><button type="button">Le MCD</button><button type="button">Le MPD</button></div><p class="ex" role="status" data-t="Le MCD parle du métier. Les tables arrivent après."></p></fieldset></div><div class="qz" data-r="2"><fieldset><legend>2. Où apparaissent les types comme DECIMAL(8,2) ?</legend><div class="ch"><button type="button">Dans le MCD</button><button type="button">Dans le dictionnaire du client</button><button type="button">Dans le MPD</button></div><p class="ex" role="status" data-t="Le modèle physique est écrit pour un SGBD précis."></p></fieldset></div><div class="qz" data-r="0"><fieldset><legend>3. En UML, que veut dire 0..* ?</legend><div class="ch"><button type="button">Zéro, un ou plusieurs</button><button type="button">Exactement zéro</button><button type="button">Au moins un</button></div><p class="ex" role="status" data-t="C&#x27;est l&#x27;équivalent de 0,n en Merise."></p></fieldset></div><div class="qz" data-r="1"><fieldset><legend>4. Un ERD anglais montre trois petites branches du côté de COMMANDE. Que lis-tu ?</legend><div class="ch"><button type="button">Une commande a trois clients</button><button type="button">Un client peut avoir plusieurs commandes</button><button type="button">Une erreur de dessin</button></div><p class="ex" role="status" data-t="La patte de corbeau se place du côté « plusieurs »."></p></fieldset></div><div class="qz" data-r="2"><fieldset><legend>5. Quel outil ne sert pas à concevoir ?</legend><div class="ch"><button type="button">draw.io</button><button type="button">Looping</button><button type="button">phpMyAdmin</button></div><p class="ex" role="status" data-t="phpMyAdmin administre une base qui existe déjà."></p></fieldset></div><div class="qz" data-r="0"><fieldset><legend>6. Tu reçois 40 factures papier et aucun récit. Quelle technique ?</legend><div class="ch"><button type="button">Ascendante</button><button type="button">Descendante</button><button type="button">Aucune</button></div><p class="ex" role="status" data-t="Tu pars des données visibles, puis tu les regroupes."></p></fieldset></div><p class="score" role="status"></p>
+<h2 id="exos">Exercices, chacun pour soi</h2>
+<div class="exo-item"><label for="e1"><span class="crit p">P1</span> Range ces éléments dans MCD, MLD ou MPD : clé étrangère, association, <code>NOT NULL</code>, cardinalité 1,n, <code>INT AUTO_INCREMENT</code>, table de liaison, entité.</label><textarea id="e1" data-q="e1" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P1</span> Dessine en Merise, puis en UML : « Un professeur enseigne dans une ou plusieurs classes. Une classe a un ou plusieurs professeurs. » Écris ici les nombres et leur place.</label><textarea id="e2" data-q="e2" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit m">M1</span> Une petite association de quartier te demande une base. Compare draw.io, Looping et MySQL Workbench en une phrase chacun, puis choisis.</label><textarea id="e3" data-q="e3" style="min-height:120px"></textarea></div>
+<h2 id="groupes">En groupes de trois : trois notations</h2>
+<p>25 minutes. Les trois groupes reçoivent la même phrase et la dessinent dans une notation différente :</p>
+<div class="note"><strong class="boxlab">À retenir</strong><p>« Une école organise des cours. Un cours a lieu dans une seule salle. Une salle reçoit plusieurs cours, ou aucun. Un élève suit plusieurs cours et chaque cours a au moins un élève. »</p></div>
+<div class="gr3"><div><h4>Groupe 1. Merise</h4><p>Entités, ovales, couples 0,n.</p></div><div><h4>Groupe 2. UML</h4><p>Classes, traits, 0..* du bon côté.</p></div><div><h4>Groupe 3. ERD</h4><p>Pattes de corbeau. Ajoutez la table de liaison.</p></div></div>
+<p>Affichez les trois dessins côte à côte. Un membre de chaque groupe lit le dessin d'un autre groupe à voix haute.</p>
+
+<p><button type="button" class="ghost" id="dlnotes">Télécharger mes notes</button></p>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Installe ton outil de dessin et crée un dossier avec trois fichiers vides : MCD, MLD et MPD du club.</p></div>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/dbms/what-is-mapping-cardinalities-er-diagrams/" lang="en">Mapping Cardinalities in ER Diagrams</a><br><a href="https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/" lang="en">Mapping from ER Model to Relational Model</a><br><a href="https://www.geeksforgeeks.org/sql/how-to-draw-entity-relationship-diagrams/" lang="en">Steps to Draw an ER Diagram</a><br><a href="https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/" lang="en">Normal Forms in DBMS</a><br><a href="https://www.geeksforgeeks.org/dbms/difference-between-2nf-and-3nf-in-dbms/" lang="en">Difference between 2NF and 3NF</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/dbms-er-model-concept" lang="en">DBMS ER model concept</a><br><a href="https://www.tpointtech.com/dbms-reduction-of-er-diagram-into-table" lang="en">Convert ER into table</a><br><a href="https://www.tpointtech.com/normalisation-in-sql" lang="en">Normalisation in SQL</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_foreignkey.asp" lang="en">MySQL FOREIGN KEY Constraint</a></td></tr></table></div><nav class="suite" aria-label="Continuer"><a class="go" href="Point_1_5.html"><small>Point suivant</small>1.5 Le MCD</a><a href="Parcours_LO1.html"><small>Vue d’ensemble</small>Le plan de LO1</a></nav><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script><script>
+(function(){
+  [].slice.call(document.querySelectorAll('.anim')).forEach(function(a){
+    var cap=JSON.parse(a.getAttribute('data-cap')),n=cap.length,k=1,tm=null,p=a.querySelector('.cap'),no=a.querySelector('.bt span'),b=a.querySelectorAll('.bt button');
+    var els=[].slice.call(a.querySelectorAll('[data-s],[data-mv],[data-hl]'));
+    function dans(v,k){return v.split(' ').some(function(r){var x=r.split('-');return k>=+x[0]&&(x.length<2||x[1]===''||k<=+x[1])&&(x.length>1||k===+x[0])})}
+    function voir(){els.forEach(function(e){var s=e.getAttribute('data-s'),m=e.getAttribute('data-mv'),h=e.getAttribute('data-hl');
+      if(s)e.classList.toggle('off',!dans(s,k)); if(h)e.classList.toggle('hot',dans(h,k));
+      if(m){var t='';m.split(' ').forEach(function(x){var y=x.split(':');if(k>=+y[0])t='translate('+y[1].split(',').join('px,')+'px)'});e.style.transform=t}});
+      p.textContent=cap[k-1];no.textContent=k+' / '+n;b[0].disabled=k===1;b[1].disabled=k===n}
+    function stop(){clearInterval(tm);tm=null;b[2].textContent='Lecture'}
+    b[0].addEventListener('click',function(){stop();if(k>1){k--;voir()}});b[1].addEventListener('click',function(){stop();if(k<n){k++;voir()}});
+    b[2].addEventListener('click',function(){if(tm){stop();return}if(k===n){k=1;voir()}b[2].textContent='Pause';tm=setInterval(function(){if(k<n){k++;voir()}if(k===n)stop()},4200)});voir()});
+  var qs=[].slice.call(document.querySelectorAll('.qz')),sc=document.querySelector('.score'),bon=0,fait=0;
+  qs.forEach(function(q){var bs=[].slice.call(q.querySelectorAll('.ch button')),r=+q.getAttribute('data-r'),ex=q.querySelector('.ex');
+    bs.forEach(function(x,i){x.addEventListener('click',function(){bs.forEach(function(y,j){y.disabled=true;if(j===r)y.classList.add('ok')});if(i!==r)x.classList.add('ko');else bon++;fait++;
+      ex.innerHTML='<strong>'+(i===r?'Juste. ':'Pas tout à fait. ')+'</strong>'+ex.getAttribute('data-t');
+      sc.textContent=fait<qs.length?bon+' bonne'+(bon>1?'s':'')+' réponse'+(bon>1?'s':'')+' sur '+fait+'.':'Résultat : '+bon+' sur '+qs.length+'. '+(bon===qs.length?'Tu peux passer aux exercices.':'Relis les explications, puis recharge la page pour recommencer.')})})});
+  var pg=document.body.getAttribute('data-page'),ns=[].slice.call(document.querySelectorAll('[data-note]'));
+  ns.forEach(function(t){var c='u4:notes:'+pg+':'+t.getAttribute('data-note');try{t.value=localStorage.getItem(c)||''}catch(e){}if(t.value)t.parentNode.open=true;t.addEventListener('input',function(){try{localStorage.setItem(c,t.value)}catch(e){}})});
+  var dl=document.getElementById('dlnotes');if(dl)dl.addEventListener('click',function(){var s='Mes notes : '+document.querySelector('h1').textContent+'\n\n'+ns.map(function(t){return t.getAttribute('data-titre')+'\n'+(t.value.trim()||'(vide)')}).join('\n\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download='notes_'+pg.replace(/[^\w.]+/g,'_')+'.txt';a.click()});
+})();
+</script>
+</body>
+</html>

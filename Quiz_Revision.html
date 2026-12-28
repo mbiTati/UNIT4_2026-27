@@ -37,6 +37,23 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
 .qz{border:1px solid var(--border);border-top:4px solid var(--teal);border-radius:5px;padding:24px;margin:20px 0}.qz h3{margin:6px 0 18px;font-size:21px;line-height:1.35}.choix{display:block;width:100%;text-align:left;margin:10px 0}.choix.bon,.choix.bon:hover{background:#DDF3EF;border-color:#0F766E;color:#0D5E57;font-weight:700}.choix.faux,.choix.faux:hover{background:#FBE3E3;border-color:#A32020;color:#7A1717}#qzRetour{min-height:3.2em}#qzRang{color:var(--muted);font-size:14px;margin:0}#qzFin{background:#E8F5F2;padding:20px;border-radius:5px;font-size:18px}[hidden]{display:none!important}</style>
 </head>
 <body style="--accent:#C4CFE0" data-page="Quiz">
@@ -45,7 +62,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#jouer">Choisis ta série</a><a href="#progres">Mes progrès</a><a href="#binome">Jouer à deux</a></nav>
 <main>
 <h2 id="jouer">Choisis ta série</h2>
-<p>Les questions changent à chaque partie. Se tromper ici ne coûte rien : l'explication te dit quoi relire.</p>
+<p>Les questions changent à chaque partie. Se tromper ici ne coûte rien : l'explication te dit quoi relire.</p>
 <div class="btns"><button type="button" data-serie="tout">Toute l'unité</button><button type="button" class="ghost" data-serie="1">LO1 · Concevoir</button><button type="button" class="ghost" data-serie="2">LO2 · Développer</button><button type="button" class="ghost" data-serie="3">LO3 · Tester</button><button type="button" class="ghost" data-serie="4">LO4 · Documenter</button><button type="button" class="ghost" data-serie="revoir">Mes points à revoir</button></div>
 <div class="qz" id="qzCarte"><p id="qzRang"></p><h3 id="qzTexte"></h3><div id="qzChoix"></div><p id="qzRetour" role="status"></p><button type="button" id="qzSuite" hidden>Question suivante</button></div>
 <p id="qzFin" role="status" hidden></p>
@@ -109,6 +126,28 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
     liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
   }
   window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script><script>
+(function(){
+  [].slice.call(document.querySelectorAll('.anim')).forEach(function(a){
+    var cap=JSON.parse(a.getAttribute('data-cap')),n=cap.length,k=1,tm=null,p=a.querySelector('.cap'),no=a.querySelector('.bt span'),b=a.querySelectorAll('.bt button');
+    var els=[].slice.call(a.querySelectorAll('[data-s],[data-mv],[data-hl]'));
+    function dans(v,k){return v.split(' ').some(function(r){var x=r.split('-');return k>=+x[0]&&(x.length<2||x[1]===''||k<=+x[1])&&(x.length>1||k===+x[0])})}
+    function voir(){els.forEach(function(e){var s=e.getAttribute('data-s'),m=e.getAttribute('data-mv'),h=e.getAttribute('data-hl');
+      if(s)e.classList.toggle('off',!dans(s,k)); if(h)e.classList.toggle('hot',dans(h,k));
+      if(m){var t='';m.split(' ').forEach(function(x){var y=x.split(':');if(k>=+y[0])t='translate('+y[1].split(',').join('px,')+'px)'});e.style.transform=t}});
+      p.textContent=cap[k-1];no.textContent=k+' / '+n;b[0].disabled=k===1;b[1].disabled=k===n}
+    function stop(){clearInterval(tm);tm=null;b[2].textContent='Lecture'}
+    b[0].addEventListener('click',function(){stop();if(k>1){k--;voir()}});b[1].addEventListener('click',function(){stop();if(k<n){k++;voir()}});
+    b[2].addEventListener('click',function(){if(tm){stop();return}if(k===n){k=1;voir()}b[2].textContent='Pause';tm=setInterval(function(){if(k<n){k++;voir()}if(k===n)stop()},4200)});voir()});
+  var qs=[].slice.call(document.querySelectorAll('.qz')),sc=document.querySelector('.score'),bon=0,fait=0;
+  qs.forEach(function(q){var bs=[].slice.call(q.querySelectorAll('.ch button')),r=+q.getAttribute('data-r'),ex=q.querySelector('.ex');
+    bs.forEach(function(x,i){x.addEventListener('click',function(){bs.forEach(function(y,j){y.disabled=true;if(j===r)y.classList.add('ok')});if(i!==r)x.classList.add('ko');else bon++;fait++;
+      ex.innerHTML='<strong>'+(i===r?'Juste. ':'Pas tout à fait. ')+'</strong>'+ex.getAttribute('data-t');
+      sc.textContent=fait<qs.length?bon+' bonne'+(bon>1?'s':'')+' réponse'+(bon>1?'s':'')+' sur '+fait+'.':'Résultat : '+bon+' sur '+qs.length+'. '+(bon===qs.length?'Tu peux passer aux exercices.':'Relis les explications, puis recharge la page pour recommencer.')})})});
+  var pg=document.body.getAttribute('data-page'),ns=[].slice.call(document.querySelectorAll('[data-note]'));
+  ns.forEach(function(t){var c='u4:notes:'+pg+':'+t.getAttribute('data-note');try{t.value=localStorage.getItem(c)||''}catch(e){}if(t.value)t.parentNode.open=true;t.addEventListener('input',function(){try{localStorage.setItem(c,t.value)}catch(e){}})});
+  var dl=document.getElementById('dlnotes');if(dl)dl.addEventListener('click',function(){var s='Mes notes : '+document.querySelector('h1').textContent+'\n\n'+ns.map(function(t){return t.getAttribute('data-titre')+'\n'+(t.value.trim()||'(vide)')}).join('\n\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download='notes_'+pg.replace(/[^\w.]+/g,'_')+'.txt';a.click()});
 })();
 </script><script src="assets/quiz-questions.js"></script><script src="assets/quiz.js"></script>
 </body>

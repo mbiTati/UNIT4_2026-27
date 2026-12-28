@@ -37,6 +37,23 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
 .res td,.res th{padding:7px 12px}.res{width:auto;min-width:50%}.reslab{font-size:14px;color:var(--muted);margin:12px 0 -8px}</style>
 </head>
 <body style="--accent:#8FB4F0" data-page="Maintenance">
@@ -46,7 +63,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <main>
 <h2 id="situation">La situation<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
 <p>La base de la bibliothèque est en service. Un fournisseur envoie un fichier de nouveaux livres, la directrice demande une nouvelle information, et un collègue vient de supprimer la table des prêts. Tu es responsable de la maintenance. Voici six missions, à faire dans l'ordre.</p>
-<div class="note"><strong class="boxlab">À retenir</strong><p>Travaille sur ta base d'exercice : relance <a href="bibliotheque_mysql.sql" download>le script</a>, puis télécharge <a href="nouveaux_livres.csv" download>nouveaux_livres.csv</a>. Toutes les commandes ont été exécutées avec MySQL 8.0. Les bases de la sauvegarde et des droits sont dans la <a href="LO2_4_Securite_Maintenance_RGPD.html">leçon 4</a>.</p></div>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Travaille sur ta base d'exercice : relance <a href="bibliotheque_mysql.sql" download>le script</a>, puis télécharge <a href="nouveaux_livres.csv" download>nouveaux_livres.csv</a>. Toutes les commandes ont été exécutées avec MySQL 8.0. Les bases de la sauvegarde et des droits sont dans la <a href="LO2_4_Securite_Maintenance_RGPD.html">leçon 4</a>.</p></div>
 <h3>Le calendrier d'entretien</h3>
 <div class="tw"><table><tr><th>Quand</th><th>Tâche</th><th>Preuve</th></tr>
 <tr><td>Chaque nuit</td><td>Sauvegarde complète, copiée hors site</td><td>Date et taille du fichier</td></tr>
@@ -55,11 +72,11 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Chaque trimestre</td><td>Relire les comptes et leurs droits, installer les mises à jour</td><td>Liste des comptes supprimés</td></tr>
 <tr><td>Chaque année</td><td>Anonymiser ou supprimer les données trop anciennes</td><td>Nombre de lignes traitées</td></tr></table></div>
 
-<h2 id="csv">Mission 1 : importer un fichier CSV<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
+<h2 id="csv">Mission 1 : importer un fichier CSV<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
 <p>Un fichier reçu contient presque toujours des erreurs. On ne le charge donc jamais directement dans la vraie table. On passe par une <strong>table tampon</strong>.</p>
 <figure class="fig"><svg viewBox="0 0 860 220" role="img" aria-label="Import : le fichier CSV entre dans une table tampon, un contrôle sépare les lignes justes, qui vont dans LIVRE, et les refus, renvoyés au fournisseur" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-importcsv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="70" width="140" height="60" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="80.0" y="96.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Fichier CSV</text><text x="80.0" y="113.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">8 lignes</text><path d="M150,100 L198,100" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-importcsv)"/><rect x="200" y="70" width="170" height="60" fill="#fff"/><path d="M370,70H200V130H370" fill="none" stroke="#16294D" stroke-width="1.5"/><text x="285.0" y="96.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Table tampon</text><text x="285.0" y="113.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">tout en texte</text><path d="M370,100 L408,100" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-importcsv)"/><polygon points="490,55.0 570.0,100 490,145.0 410.0,100" fill="#FDF1DD" stroke="#B26A00" stroke-width="1.5"/><text x="490" y="96.5" font-size="13" text-anchor="middle" fill="#12161C" font-weight="500">Contrôles</text><text x="490" y="112.6" font-size="13" text-anchor="middle" fill="#12161C" font-weight="500">réussis ?</text><path d="M570,100 L658,100" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-importcsv)"/><text x="612" y="90" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">oui</text><rect x="660" y="70" width="180" height="60" fill="#fff"/><path d="M840,70H660V130H840" fill="none" stroke="#16294D" stroke-width="1.5"/><text x="750.0" y="96.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Table livre</text><text x="750.0" y="113.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">3 lignes</text><path d="M490,145 L490,184 L658,184" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-importcsv)"/><text x="500" y="168" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">non</text><rect x="660" y="160" width="180" height="48" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="750.0" y="180.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Liste des refus</text><text x="750.0" y="197.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">5 lignes</text></svg></figure>
 <h3>1. Regarde le fichier</h3>
-<p>Ouvre-le dans un éditeur de texte, pas dans Excel : Excel peut transformer l'ISBN en <code>9,78E+12</code>. Note le séparateur, l'encodage et la première ligne.</p>
+<p>Ouvre-le dans un éditeur de texte, pas dans Excel : Excel peut transformer l'ISBN en <code>9,78E+12</code>. Note le séparateur, l'encodage et la première ligne.</p>
 <p class="fname"><code>nouveaux_livres.csv</code></p><pre class="code" tabindex="0">isbn;titre;annee;genre
 9780000000120;Aline;1905;Roman
 9780000000121;"Jean-Luc persécuté";1909;Roman
@@ -80,8 +97,8 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
   probleme VARCHAR(100) <b>NULL</b>
 );</pre>
 <h3>3. Charge le fichier</h3>
-<p><strong>Dans HeidiSQL</strong> : menu Outils, « Importer un fichier CSV ». Choisis le séparateur <code>;</code>, l'encodage UTF-8, une ligne d'en-tête à ignorer, et la table <code>tampon_livre</code>.</p>
-<p><strong>En SQL</strong>, avec le client lancé par <code>mysql --local-infile=1 -u root -p</code> :</p>
+<p><strong>Dans HeidiSQL</strong> : menu Outils, « Importer un fichier CSV ». Choisis le séparateur <code>;</code>, l'encodage UTF-8, une ligne d'en-tête à ignorer, et la table <code>tampon_livre</code>.</p>
+<p><strong>En SQL</strong>, avec le client lancé par <code>mysql --local-infile=1 -u root -p</code> :</p>
 <pre class="code" tabindex="0"><b>SET</b> GLOBAL local_infile = 1;     <i class="c"> -- autorise l'envoi d'un fichier du poste vers le serveur</i>
 
 LOAD DATA LOCAL INFILE <i class="s">'C:/bdd/nouveaux_livres.csv'</i>
@@ -95,7 +112,7 @@ IGNORE 1 LINES
 <b>SELECT</b> COUNT(*) <b>AS</b> lignes <b>FROM</b> tampon_livre;</pre>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>lignes</th></tr><tr><td>8</td></tr></table></div>
 <h3>4. Contrôle chaque ligne</h3>
-<p>Une seule requête écrit la raison du refus. L'ordre compte : la première règle non respectée gagne.</p>
+<p>Une seule requête écrit la raison du refus. L'ordre compte : la première règle non respectée gagne.</p>
 <pre class="code" tabindex="0"><b>UPDATE</b> tampon_livre t
 <b>SET</b> probleme = <b>CASE</b>
   <b>WHEN</b> t.isbn <b>NOT</b> REGEXP <i class="s">'^[0-9]{13}$'</i>                 <b>THEN</b> <i class="s">'ISBN : 13 chiffres attendus'</i>
@@ -107,7 +124,7 @@ IGNORE 1 LINES
 <b>END</b>;
 
 <b>SELECT</b> no_ligne, isbn, titre, probleme <b>FROM</b> tampon_livre <b>WHERE</b> probleme <b>IS</b> <b>NOT</b> <b>NULL</b>;</pre>
-<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>no_ligne</th><th>isbn</th><th>titre</th><th>probleme</th></tr><tr><td>3</td><td>978000000012</td><td>Farinet</td><td>ISBN : 13 chiffres attendus</td></tr><tr><td>4</td><td>9780000000123</td><td>Le Cahier volé</td><td>Année non numérique</td></tr><tr><td>5</td><td>9780000000124</td><td>Contes du lac</td><td>Genre inconnu</td></tr><tr><td>6</td><td>9780000000101</td><td>Derborence</td><td>Livre déjà au catalogue</td></tr><tr><td>8</td><td>9780000000126</td><td></td><td>Titre absent</td></tr></table></div>
+<p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>no_ligne</th><th>isbn</th><th>titre</th><th>probleme</th></tr><tr><td>3</td><td>978000000012</td><td>Farinet</td><td>ISBN : 13 chiffres attendus</td></tr><tr><td>4</td><td>9780000000123</td><td>Le Cahier volé</td><td>Année non numérique</td></tr><tr><td>5</td><td>9780000000124</td><td>Contes du lac</td><td>Genre inconnu</td></tr><tr><td>6</td><td>9780000000101</td><td>Derborence</td><td>Livre déjà au catalogue</td></tr><tr><td>8</td><td>9780000000126</td><td></td><td>Titre absent</td></tr></table></div>
 <h3>5. Copie les lignes justes, d'un seul bloc</h3>
 <pre class="code" tabindex="0"><b>START TRANSACTION</b>;
 <b>INSERT INTO</b> livre (isbn, titre, annee_pub, genre)
@@ -115,11 +132,11 @@ IGNORE 1 LINES
 <b>SELECT</b> ROW_COUNT() <b>AS</b> livres_ajoutes;
 <b>COMMIT</b>;</pre>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>livres_ajoutes</th></tr><tr><td>3</td></tr></table></div>
-<p>Le compte doit tomber juste : 8 lignes reçues, 3 ajoutées, 5 refusées. Renvoie la liste des refus au fournisseur, puis supprime la table tampon.</p>
-<div class="warn"><strong class="boxlab">Attention</strong><p>Avec <code>LOCAL</code>, MySQL transforme beaucoup d'erreurs en simples avertissements : un texte devient 0 dans une colonne numérique. Encore une raison de passer par une table tampon. Après l'import, referme l'accès avec <code>SET GLOBAL local_infile = 0;</code>.</p></div>
+<p>Le compte doit tomber juste : 8 lignes reçues, 3 ajoutées, 5 refusées. Renvoie la liste des refus au fournisseur, puis supprime la table tampon.</p>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Avec <code>LOCAL</code>, MySQL transforme beaucoup d'erreurs en simples avertissements : un texte devient 0 dans une colonne numérique. Encore une raison de passer par une table tampon. Après l'import, referme l'accès avec <code>SET GLOBAL local_infile = 0;</code>.</p></div>
 
-<h2 id="evoluer">Mission 2 : faire évoluer une table en service<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
-<p>La directrice veut connaître la langue de chaque livre. La table contient déjà des lignes : une colonne obligatoire ne peut pas arriver d'un coup.</p>
+<h2 id="evoluer">Mission 2 : faire évoluer une table en service<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
+<p>La directrice veut connaître la langue de chaque livre. La table contient déjà des lignes : une colonne obligatoire ne peut pas arriver d'un coup.</p>
 <ol><li>Sauvegarde la base.</li><li>Ajoute la colonne en la laissant facultative.</li><li>Remplis les lignes existantes.</li><li>Rends la colonne obligatoire.</li><li>Vérifie, puis note le changement dans la table des versions.</li></ol>
 <pre class="code" tabindex="0"><b>ALTER</b> <b>TABLE</b> livre <b>ADD</b> COLUMN langue CHAR(2) <b>NULL</b> COMMENT <i class="s">'Code ISO : fr, de, it, en'</i>;
 <b>UPDATE</b> livre <b>SET</b> langue = <i class="s">'fr'</i> <b>WHERE</b> langue <b>IS</b> <b>NULL</b>;
@@ -133,23 +150,23 @@ IGNORE 1 LINES
 <b>INSERT INTO</b> version_schema (numero, description) <b>VALUES</b> (1, <i class="s">'Script de départ'</i>), (2, <i class="s">'livre.langue ajoutée'</i>);
 <b>SELECT</b> numero, description <b>FROM</b> version_schema;</pre>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>numero</th><th>description</th></tr><tr><td>1</td><td>Script de départ</td></tr><tr><td>2</td><td>livre.langue ajoutée</td></tr></table></div>
-<p>Garde chaque changement dans un fichier numéroté : <code>002_livre_langue.sql</code>. Une collègue peut alors refaire exactement les mêmes étapes sur une autre machine.</p>
-<div class="warn"><strong class="boxlab">Attention</strong><p>Dans MySQL, <code>ALTER</code>, <code>CREATE</code> et <code>DROP</code> valident tout de suite la transaction en cours. <code>ROLLBACK</code> ne les annule pas : la sauvegarde est ton seul retour possible.</p></div>
+<p>Garde chaque changement dans un fichier numéroté : <code>002_livre_langue.sql</code>. Une collègue peut alors refaire exactement les mêmes étapes sur une autre machine.</p>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Dans MySQL, <code>ALTER</code>, <code>CREATE</code> et <code>DROP</code> valident tout de suite la transaction en cours. <code>ROLLBACK</code> ne les annule pas : la sauvegarde est ton seul retour possible.</p></div>
 
-<h2 id="accident">Mission 3 : revenir juste avant l'accident<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
+<h2 id="accident">Mission 3 : revenir juste avant l'accident<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
 <p>La sauvegarde date de 2 h du matin. À 14 h 32, quelqu'un lance <code>DROP TABLE emprunt</code>. Si tu restaures seulement la sauvegarde, tu perds douze heures de travail. Le <strong>journal binaire</strong> (<em lang="en">binlog</em>) contient tout ce qui s'est passé depuis.</p>
 <figure class="fig"><svg viewBox="0 0 860 190" role="img" aria-label="Ligne du temps : sauvegarde à 2 h, journal binaire toute la journée, accident à 14 h 32 que l&#x27;on saute, puis suite du journal" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-pitr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="20" y="60" width="150" height="50" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="95.0" y="81.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Sauvegarde</text><text x="95.0" y="98.6" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">2 h 00</text><rect x="180" y="60" width="380" height="50" fill="#E6F4F1" stroke="#0F766E"/><text x="370" y="82" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Journal, première partie</text><text x="370" y="101" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">157 à 866</text><rect x="570" y="60" width="90" height="50" fill="#FBE3E3" stroke="#A32020" stroke-dasharray="5 4"/><text x="615" y="82" font-size="14" text-anchor="middle" fill="#A32020" font-weight="700">DROP</text><text x="615" y="101" font-size="13" text-anchor="middle" fill="#A32020" font-weight="400">14 h 32</text><rect x="670" y="60" width="170" height="50" fill="#E6F4F1" stroke="#0F766E"/><text x="755" y="82" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Journal, suite</text><text x="755" y="101" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">dès 1091</text><text x="95" y="40" font-size="13" text-anchor="middle" fill="#12161C" font-weight="700">1. restaurer</text><text x="370" y="40" font-size="13" text-anchor="middle" fill="#12161C" font-weight="700">2. rejouer</text><text x="615" y="40" font-size="13" text-anchor="middle" fill="#12161C" font-weight="700">3. sauter</text><text x="755" y="40" font-size="13" text-anchor="middle" fill="#12161C" font-weight="700">4. rejouer</text><path d="M20,140 L840,140" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-pitr)"/><text x="430" y="166" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">le temps</text></svg></figure>
-<h3>Avant l'accident : préparer le terrain</h3>
+<h3>Avant l'accident : préparer le terrain</h3>
 <pre class="code" tabindex="0"># Le journal est actif par défaut dans MySQL 8. Vérifie dans la fenêtre SQL :
 #   SHOW VARIABLES LIKE 'log_bin';        doit répondre ON
 
 # Sauvegarde qui note la position du journal (dans le terminal)
 mysqldump -u root -p --single-transaction --routines --triggers --events --flush-logs --source-data=2 bibliotheque &gt; complete.sql</pre>
-<p>Au début du fichier, une ligne en commentaire donne le point de départ : <code>MASTER_LOG_FILE='binlog.000007', MASTER_LOG_POS=157</code>. Dans MySQL 8.4, <code>MASTER</code> est remplacé par <code>SOURCE</code>.</p>
-<h3>Après l'accident : cinq gestes</h3>
-<ol><li><strong>Arrête les écritures</strong> : ferme l'application, préviens les utilisateurs.</li>
-<li><strong>Mets le journal à l'abri</strong> : <code>FLUSH BINARY LOGS;</code> commence un nouveau fichier. Copie l'ancien dans ton dossier de travail, sous le nom <code>journal</code>.</li>
-<li><strong>Trouve la position de l'accident</strong> :</li></ol>
+<p>Au début du fichier, une ligne en commentaire donne le point de départ : <code>MASTER_LOG_FILE='binlog.000007', MASTER_LOG_POS=157</code>. Dans MySQL 8.4, <code>MASTER</code> est remplacé par <code>SOURCE</code>.</p>
+<h3>Après l'accident : cinq gestes</h3>
+<ol><li><strong>Arrête les écritures</strong> : ferme l'application, préviens les utilisateurs.</li>
+<li><strong>Mets le journal à l'abri</strong> : <code>FLUSH BINARY LOGS;</code> commence un nouveau fichier. Copie l'ancien dans ton dossier de travail, sous le nom <code>journal</code>.</li>
+<li><strong>Trouve la position de l'accident</strong> :</li></ol>
 <pre class="code" tabindex="0">mysqlbinlog --verbose journal &gt; journal.txt
 
 # Dans journal.txt, cherche DROP TABLE. Voici l'essentiel de ce que l'on trouve :
@@ -157,26 +174,26 @@ mysqldump -u root -p --single-transaction --routines --triggers --events --flush
 # at 943      DROP TABLE `emprunt`
 # at 1091     Anonymous_GTID          opération suivante</pre>
 <p>L'opération fautive commence à 866, avec sa ligne <code>GTID</code>, et se termine à 1091.</p>
-<ol start="4"><li><strong>Restaure la sauvegarde</strong>, puis rejoue le journal en sautant l'accident :</li></ol>
+<ol start="4"><li><strong>Restaure la sauvegarde</strong>, puis rejoue le journal en sautant l'accident :</li></ol>
 <pre class="code" tabindex="0">mysql -u root -p -e "DROP DATABASE bibliotheque; CREATE DATABASE bibliotheque CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 mysql -u root -p bibliotheque &lt; complete.sql
 
 mysqlbinlog --database=bibliotheque --start-position=157 --stop-position=866 journal | mysql -u root -p
 mysqlbinlog --database=bibliotheque --start-position=1091 journal | mysql -u root -p</pre>
-<ol start="5"><li><strong>Contrôle</strong> : compte les lignes, cherche la dernière opération connue, puis rouvre l'application.</li></ol>
-<p>Lors de l'essai fait pour cette page, les 12 prêts sont revenus, avec le retour saisi après la sauvegarde et la personne inscrite après l'accident. Tes positions seront différentes : lis toujours les tiennes.</p>
+<ol start="5"><li><strong>Contrôle</strong> : compte les lignes, cherche la dernière opération connue, puis rouvre l'application.</li></ol>
+<p>Lors de l'essai fait pour cette page, les 12 prêts sont revenus, avec le retour saisi après la sauvegarde et la personne inscrite après l'accident. Tes positions seront différentes : lis toujours les tiennes.</p>
 <div class="warn"><strong class="boxlab">Attention</strong><p>Exerce-toi sur ton poste uniquement. Sur un vrai serveur, restaure d'abord dans une autre base, vérifie, puis bascule.</p></div>
 
-<h2 id="evenements">Mission 4 : programmer une tâche automatique<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="RGPD, transferts transfrontaliers et lois d&#x27;autres pays">EC 2.13</span></h2>
-<p>La règle de la bibliothèque : une personne inactive, sans aucun prêt depuis deux ans, est anonymisée. Une personne oublierait. Un <strong>événement</strong> MySQL ne l'oublie pas.</p>
-<p>Commence par la requête de contrôle. Tu dois savoir qui sera touché avant d'automatiser :</p>
+<h2 id="evenements">Mission 4 : programmer une tâche automatique<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="RGPD, transferts transfrontaliers et lois d&#x27;autres pays">EC 2.13</span></h2>
+<p>La règle de la bibliothèque : une personne inactive, sans aucun prêt depuis deux ans, est anonymisée. Une personne oublierait. Un <strong>événement</strong> MySQL ne l'oublie pas.</p>
+<p>Commence par la requête de contrôle. Tu dois savoir qui sera touché avant d'automatiser :</p>
 <pre class="code" tabindex="0"><b>SELECT</b> e.id_emprunteur, e.nom, MAX(p.date_emprunt) <b>AS</b> dernier_pret
 <b>FROM</b> emprunteur e
 <b>LEFT</b> <b>JOIN</b> emprunt p <b>ON</b> p.id_emprunteur = e.id_emprunteur
 <b>WHERE</b> e.actif = FALSE <b>AND</b> e.nom &lt;&gt; <i class="s">'Anonyme'</i>
 <b>GROUP BY</b> e.id_emprunteur, e.nom;</pre>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>id_emprunteur</th><th>nom</th><th>dernier_pret</th></tr><tr><td>5</td><td>Monnier</td><td>2027-02-01</td></tr></table></div>
-<p>Paul Monnier est inactif, mais son dernier prêt date de février 2027 : il ne sera anonymisé qu'en 2029.</p>
+<p>Paul Monnier est inactif, mais son dernier prêt date de février 2027 : il ne sera anonymisé qu'en 2029.</p>
 <pre class="code" tabindex="0"><b>SHOW</b> VARIABLES <b>LIKE</b> <i class="s">'event_scheduler'</i>;     <i class="c"> -- doit répondre ON</i>
 
 <b>DROP</b> EVENT <b>IF</b> <b>EXISTS</b> ev_anonymiser;
@@ -201,7 +218,7 @@ DELIMITER ;
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>EVENT_NAME</th><th>STATUS</th><th>INTERVAL_VALUE</th><th>INTERVAL_FIELD</th><th>STARTS</th></tr><tr><td>ev_anonymiser</td><td>ENABLED</td><td>1</td><td>MONTH</td><td>2028-01-01 03:00:00</td></tr></table></div>
 <p>Pour l'essayer sans attendre, copie l'<code>UPDATE</code>, exécute-le dans une transaction, regarde le résultat, puis fais <code>ROLLBACK</code>. La sauvegarde, elle, se programme hors de MySQL, avec le Planificateur de tâches de Windows ou <code>cron</code> sous Linux.</p>
 
-<h2 id="sante">Mission 5 : contrôler la santé de la base<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
+<h2 id="sante">Mission 5 : contrôler la santé de la base<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span></h2>
 <pre class="code" tabindex="0"><i class="c">-- Les tables sont-elles saines ?</i>
 <b>CHECK</b> <b>TABLE</b> livre, emprunt;
 
@@ -213,32 +230,32 @@ DELIMITER ;
 <b>ORDER BY</b> TABLE_NAME;</pre>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>Table</th><th>Op</th><th>Msg_type</th><th>Msg_text</th></tr><tr><td>bibliotheque.livre</td><td>check</td><td>status</td><td>OK</td></tr><tr><td>bibliotheque.emprunt</td><td>check</td><td>status</td><td>OK</td></tr></table></div>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>TABLE_NAME</th><th>lignes_estimees</th><th>taille_ko</th></tr><tr><td>auteur</td><td>7</td><td>16</td></tr><tr><td>ecrire</td><td>12</td><td>32</td></tr><tr><td>emprunt</td><td>12</td><td>64</td></tr><tr><td>emprunteur</td><td>6</td><td>32</td></tr><tr><td>livre</td><td>14</td><td>16</td></tr><tr><td>tampon_livre</td><td>8</td><td>16</td></tr><tr><td>version_schema</td><td>2</td><td>16</td></tr></table></div>
-<p><code>TABLE_ROWS</code> est une estimation : ici, <code>emprunt</code> affiche 0 alors qu'elle contient 12 prêts. <code>ANALYZE TABLE</code> rafraîchit ces chiffres. Pour un contrôle exact, utilise <code>COUNT(*)</code>.</p>
-<p>Pour trouver les requêtes lentes, demande à MySQL de les noter :</p>
+<p><code>TABLE_ROWS</code> est une estimation : ici, <code>emprunt</code> affiche 0 alors qu'elle contient 12 prêts. <code>ANALYZE TABLE</code> rafraîchit ces chiffres. Pour un contrôle exact, utilise <code>COUNT(*)</code>.</p>
+<p>Pour trouver les requêtes lentes, demande à MySQL de les noter :</p>
 <pre class="code" tabindex="0"><b>SET</b> GLOBAL slow_query_log = <i class="s">'ON'</i>;
 <b>SET</b> GLOBAL long_query_time = 1;           <i class="c"> -- note tout ce qui dépasse une seconde</i>
 <b>SHOW</b> VARIABLES <b>LIKE</b> <i class="s">'slow_query_log_file'</i>;<i class="c"> -- l'endroit où lire le résultat</i></pre>
 <div class="tw"><table><tr><th>Constat</th><th>Première action</th></tr>
 <tr><td>Une requête lente filtre sur une colonne sans index</td><td><code>EXPLAIN</code>, puis un index, puis une nouvelle mesure</td></tr>
 <tr><td>Une table a perdu beaucoup de lignes</td><td><code>OPTIMIZE TABLE</code>, hors des heures d'ouverture</td></tr>
-<tr><td>Un index ne sert jamais</td><td>Le supprimer : il ralentit chaque écriture</td></tr>
+<tr><td>Un index ne sert jamais</td><td>Le supprimer : il ralentit chaque écriture</td></tr>
 <tr><td>Le disque se remplit</td><td>Archiver, puis vérifier la durée de garde des journaux</td></tr></table></div>
 
-<h2 id="journal">Mission 6 : tenir le journal de maintenance<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="Documentation technique : flux de données et flowcharts">EC 4.2</span></h2>
+<h2 id="journal">Mission 6 : tenir le journal de maintenance<span class="ec" title="Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration">EC 2.10</span><span class="ec" title="Documentation technique : flux de données et flowcharts">EC 4.2</span></h2>
 <p>Ce qui n'est pas écrit n'a pas eu lieu. Chaque intervention tient sur une ligne.</p>
 <div class="tw"><table><tr><th>Date</th><th>Qui</th><th>Action</th><th>Pourquoi</th><th>Contrôle</th><th>Retour possible</th></tr>
 <tr><td>05.04.2027</td><td>Claire N.</td><td>Import de 3 livres, 5 refusés</td><td>Livraison du fournisseur</td><td>14 livres au catalogue</td><td>Suppression des 3 ISBN</td></tr>
-<tr><td>06.04.2027</td><td>Claire N.</td><td>Version 2 : colonne langue</td><td>Demande de la direction</td><td>0 ligne sans langue</td><td>Sauvegarde du 06.04, 2 h</td></tr></table></div>
+<tr><td>06.04.2027</td><td>Claire N.</td><td>Version 2 : colonne langue</td><td>Demande de la direction</td><td>0 ligne sans langue</td><td>Sauvegarde du 06.04, 2 h</td></tr></table></div>
 <p>Ce journal ira directement dans ton <a href="LO4_Dossier_De_Documentation.html">dossier technique</a>.</p>
 
 <h2 id="exos">Exercices</h2>
-<div class="exo-item"><label for="e1"><span class="crit p">P2</span> Ajoute au contrôle de la mission 1 deux règles : pas de doublon à l'intérieur du fichier, et pas d'année dans le futur. Écris les deux conditions.</label><textarea id="e1" data-q="e1" style="min-height:130px"></textarea></div>
-<div class="exo-item"><label for="e2"><span class="crit p">P2</span> Écris les étapes SQL pour ajouter un numéro de téléphone obligatoire à <code>emprunteur</code>, alors que six personnes existent déjà. Que mets-tu pour elles, et pourquoi ?</label><textarea id="e2" data-q="e2" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e1"><span class="crit p">P2</span> Ajoute au contrôle de la mission 1 deux règles : pas de doublon à l'intérieur du fichier, et pas d'année dans le futur. Écris les deux conditions.</label><textarea id="e1" data-q="e1" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P2</span> Écris les étapes SQL pour ajouter un numéro de téléphone obligatoire à <code>emprunteur</code>, alors que six personnes existent déjà. Que mets-tu pour elles, et pourquoi ?</label><textarea id="e2" data-q="e2" style="min-height:130px"></textarea></div>
 <div class="exo-item"><label for="e3"><span class="crit m">M2</span> Refais la mission 3 sur ton poste avec ton propre accident. Note la position de début, la position de fin et les trois contrôles qui prouvent que tout est revenu.</label><textarea id="e3" data-q="e3" style="min-height:150px"></textarea></div>
-<div class="exo-item"><label for="e4"><span class="crit m">M2</span> Écris un événement qui supprime chaque nuit les lignes de <code>journal_emprunt</code> de plus d'un an. Comment le testes-tu sans attendre un an ?</label><textarea id="e4" data-q="e4" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e4"><span class="crit m">M2</span> Écris un événement qui supprime chaque nuit les lignes de <code>journal_emprunt</code> de plus d'un an. Comment le testes-tu sans attendre un an ?</label><textarea id="e4" data-q="e4" style="min-height:130px"></textarea></div>
 <div class="exo-item"><label for="e5"><span class="crit d">D2</span> La bibliothèque ferme de 22 h à 6 h et accepte de perdre une heure de données au maximum. La sauvegarde complète dure 40 minutes. Évalue deux stratégies et recommande la meilleure.</label><textarea id="e5" data-q="e5" style="min-height:160px"></textarea></div>
 <div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Pour ton client, fournis un import contrôlé, un changement de structure numéroté, une restauration chronométrée et un journal de maintenance d'au moins cinq lignes.</p></div>
-<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/sql/how-to-import-timestamp-from-a-csv-file-in-mysql/" lang="en">Import Data From a CSV File in MySQL</a><br><a href="https://www.geeksforgeeks.org/mysql/create-table-from-csv-in-mysql/" lang="en">Create Table From CSV in MySQL</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/mysql-import-csv-file-in-database" lang="en">MySQL Import CSV File</a><br><a href="https://www.tpointtech.com/mysql-load-data-infile" lang="en">MySQL Load Data Infile</a><br><a href="https://www.tpointtech.com/mysql-event" lang="en">MySQL Event</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_alter.asp" lang="en">MySQL ALTER TABLE</a><br><a href="https://www.w3schools.com/mysql/mysql_update.asp" lang="en">MySQL UPDATE</a></td></tr><tr><td><strong>Documentation officielle</strong></td><td><a href="https://dev.mysql.com/doc/refman/8.4/en/load-data.html" lang="en">MySQL : LOAD DATA</a><br><a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery-positions.html" lang="en">MySQL : restauration à un instant précis</a><br><a href="https://heidisql.com/help.php" lang="en">HeidiSQL : aide</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/sql/how-to-import-timestamp-from-a-csv-file-in-mysql/" lang="en">Import Data From a CSV File in MySQL</a><br><a href="https://www.geeksforgeeks.org/mysql/create-table-from-csv-in-mysql/" lang="en">Create Table From CSV in MySQL</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/mysql-import-csv-file-in-database" lang="en">MySQL Import CSV File</a><br><a href="https://www.tpointtech.com/mysql-load-data-infile" lang="en">MySQL Load Data Infile</a><br><a href="https://www.tpointtech.com/mysql-event" lang="en">MySQL Event</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_alter.asp" lang="en">MySQL ALTER TABLE</a><br><a href="https://www.w3schools.com/mysql/mysql_update.asp" lang="en">MySQL UPDATE</a></td></tr><tr><td><strong>Documentation officielle</strong></td><td><a href="https://dev.mysql.com/doc/refman/8.4/en/load-data.html" lang="en">MySQL : LOAD DATA</a><br><a href="https://dev.mysql.com/doc/refman/8.4/en/point-in-time-recovery-positions.html" lang="en">MySQL : restauration à un instant précis</a><br><a href="https://heidisql.com/help.php" lang="en">HeidiSQL : aide</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
 <p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
 <label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
 <div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>

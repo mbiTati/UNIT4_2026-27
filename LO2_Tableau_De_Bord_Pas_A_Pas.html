@@ -37,6 +37,23 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
 .res td,.res th{padding:7px 12px}.res{width:auto;min-width:50%}.reslab{font-size:14px;color:var(--muted);margin:12px 0 -8px}</style>
 </head>
 <body style="--accent:#8FB4F0" data-page="Tableau de bord">
@@ -48,15 +65,15 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <figure class="fig"><svg viewBox="0 0 860 470" role="img" aria-label="Tableau de bord : 12 prêts, 3 en cours, 2 en retard, 27,3 % de livres jamais empruntés ; barres par mois 3, 6, 3 ; barres par genre ; liste des retards" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-maquettebord" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect width="860" height="470" fill="#F1F5F4"/><rect width="860" height="42" fill="#16294D"/><text x="20" y="27" font-size="15" text-anchor="start" fill="#fff" font-weight="700">Bibliothèque · situation au 31 mars 2027</text><rect x="20" y="58" width="190" height="80" fill="#fff" stroke="#DFE4E8"/><text x="115" y="100" font-size="30" text-anchor="middle" fill="#16294D" font-weight="700">12</text><text x="115" y="126" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">prêts depuis janvier</text><rect x="230" y="58" width="190" height="80" fill="#fff" stroke="#DFE4E8"/><text x="325" y="100" font-size="30" text-anchor="middle" fill="#16294D" font-weight="700">3</text><text x="325" y="126" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">prêts en cours</text><rect x="440" y="58" width="190" height="80" fill="#fff" stroke="#DFE4E8"/><text x="535" y="100" font-size="30" text-anchor="middle" fill="#A32020" font-weight="700">2</text><text x="535" y="126" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">en retard : à relancer</text><rect x="650" y="58" width="190" height="80" fill="#fff" stroke="#DFE4E8"/><text x="745" y="100" font-size="30" text-anchor="middle" fill="#16294D" font-weight="700">27,3 %</text><text x="745" y="126" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">livres jamais empruntés</text><rect x="20" y="154" width="400" height="180" fill="#fff" stroke="#DFE4E8"/><text x="36" y="178" font-size="14" text-anchor="start" fill="#12161C" font-weight="700">Prêts par mois, janvier à mars 2027</text><rect x="60" y="255" width="70" height="51" fill="#0F766E"/><text x="95" y="249" font-size="13" text-anchor="middle" fill="#12161C" font-weight="700">3</text><text x="95" y="324" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">janvier</text><rect x="185" y="204" width="70" height="102" fill="#0F766E"/><text x="220" y="198" font-size="13" text-anchor="middle" fill="#12161C" font-weight="700">6</text><text x="220" y="324" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">février</text><rect x="310" y="255" width="70" height="51" fill="#0F766E"/><text x="345" y="249" font-size="13" text-anchor="middle" fill="#12161C" font-weight="700">3</text><text x="345" y="324" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">mars</text><rect x="440" y="154" width="400" height="180" fill="#fff" stroke="#DFE4E8"/><text x="456" y="178" font-size="14" text-anchor="start" fill="#12161C" font-weight="700">Prêts par genre</text><text x="530" y="205" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">Roman</text><rect x="540" y="192" width="238" height="18" fill="#0F766E"/><text x="786" y="206" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">7</text><text x="530" y="233" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">Récit</text><rect x="540" y="220" width="68" height="18" fill="#0F766E"/><text x="616" y="234" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">2</text><text x="530" y="261" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">Jeunesse</text><rect x="540" y="248" width="34" height="18" fill="#0F766E"/><text x="582" y="262" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">1</text><text x="530" y="289" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">Recueil</text><rect x="540" y="276" width="34" height="18" fill="#0F766E"/><text x="582" y="290" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">1</text><text x="530" y="317" font-size="13" text-anchor="end" fill="#12161C" font-weight="400">Théâtre</text><rect x="540" y="304" width="34" height="18" fill="#0F766E"/><text x="582" y="318" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">1</text><rect x="20" y="350" width="820" height="106" fill="#fff" stroke="#DFE4E8"/><text x="36" y="374" font-size="14" text-anchor="start" fill="#12161C" font-weight="700">Prêts en retard, du plus ancien au plus récent</text><text x="36" y="398" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">Prêt</text><text x="130" y="398" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">Emprunteur</text><text x="280" y="398" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">Titre</text><text x="560" y="398" font-size="13" text-anchor="start" fill="#12161C" font-weight="700">Jours de retard</text><text x="36" y="422" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">9</text><text x="130" y="422" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">n° 2</text><text x="280" y="422" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Homo faber</text><text x="560" y="422" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">16</text><text x="36" y="446" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">10</text><text x="130" y="446" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">n° 1</text><text x="280" y="446" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">Le Grand Cahier</text><text x="560" y="446" font-size="13" text-anchor="start" fill="#12161C" font-weight="400">8</text></svg></figure>
 <p>Voilà le résultat visé, avec les vrais chiffres de la base au 31 mars 2027.</p>
 
-<h2 id="decisions">Étape 1 : partir des décisions<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Conception des sorties selon les besoins utilisateur">EC 1.7</span></h2>
+<h2 id="decisions">Étape 1 : partir des décisions<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Conception des sorties selon les besoins utilisateur">EC 1.7</span></h2>
 <div class="tw"><table><tr><th>Décision du lundi</th><th>Indicateur</th><th>Affichage</th><th>Seuil d'action</th></tr>
-<tr><td>Faut-il envoyer des rappels ?</td><td>Prêts en retard aujourd'hui</td><td>Un chiffre et une liste</td><td>Dès 1</td></tr>
-<tr><td>Le service progresse-t-il ?</td><td>Prêts par mois</td><td>Barres dans l'ordre du temps</td><td>Deux baisses de suite</td></tr>
-<tr><td>Quel genre acheter ?</td><td>Prêts par genre</td><td>Barres horizontales</td><td>Plus de 50 % des prêts</td></tr>
-<tr><td>Le catalogue est-il vivant ?</td><td>Part des livres jamais empruntés</td><td>Un pourcentage</td><td>Plus de 30 %</td></tr></table></div>
+<tr><td>Faut-il envoyer des rappels ?</td><td>Prêts en retard aujourd'hui</td><td>Un chiffre et une liste</td><td>Dès 1</td></tr>
+<tr><td>Le service progresse-t-il ?</td><td>Prêts par mois</td><td>Barres dans l'ordre du temps</td><td>Deux baisses de suite</td></tr>
+<tr><td>Quel genre acheter ?</td><td>Prêts par genre</td><td>Barres horizontales</td><td>Plus de 50 % des prêts</td></tr>
+<tr><td>Le catalogue est-il vivant ?</td><td>Part des livres jamais empruntés</td><td>Un pourcentage</td><td>Plus de 30 %</td></tr></table></div>
 <p>Quatre indicateurs suffisent. Un indicateur qui ne change aucune décision n'a pas sa place à l'écran.</p>
 
-<h2 id="vues">Étape 2 : une vue par indicateur<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
+<h2 id="vues">Étape 2 : une vue par indicateur<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span></h2>
 <p>Le calcul reste dans MySQL. Ainsi, tous les outils affichent le même chiffre. Lance d'abord <a href="bibliotheque_mysql.sql" download>le script de la bibliothèque</a>.</p>
 <pre class="code" tabindex="0"><i class="c">-- La date du rapport est rangée dans une table : facile à changer pendant l'exercice</i>
 <b>CREATE</b> <b>TABLE</b> parametre (date_rapport DATE <b>NOT</b> <b>NULL</b>);
@@ -87,7 +104,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
         <b>FROM</b> livre l)                                            <b>AS</b> jamais_empruntes_pct;</pre>
 <p>En production, remplace la table <code>parametre</code> par <code>CURRENT_DATE</code>.</p>
 
-<h2 id="verifier">Étape 3 : vérifier les chiffres avant de dessiner<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<h2 id="verifier">Étape 3 : vérifier les chiffres avant de dessiner<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
 <pre class="code" tabindex="0"><b>SELECT</b> * <b>FROM</b> bi_chiffres;
 <b>SELECT</b> * <b>FROM</b> bi_retards;
 <b>SELECT</b> * <b>FROM</b> bi_prets_mois <b>ORDER BY</b> mois;
@@ -100,9 +117,9 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>id_emprunt</th><th>id_emprunteur</th><th>titre</th><th>jours_de_retard</th></tr><tr><td>9</td><td>2</td><td>Homo faber</td><td>16</td></tr><tr><td>10</td><td>1</td><td>Le Grand Cahier</td><td>8</td></tr></table></div>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>mois</th><th>prets</th></tr><tr><td>2027-01</td><td>3</td></tr><tr><td>2027-02</td><td>6</td></tr><tr><td>2027-03</td><td>3</td></tr></table></div>
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>par_mois</th><th>par_genre</th><th>table_emprunt</th></tr><tr><td>12</td><td>12</td><td>12</td></tr></table></div>
-<p>Trois livres sur onze n'ont jamais été empruntés, soit 27,3 %. Refais ce calcul à la main : c'est ta preuve.</p>
+<p>Trois livres sur onze n'ont jamais été empruntés, soit 27,3 %. Refais ce calcul à la main : c'est ta preuve.</p>
 
-<h2 id="compte">Étape 4 : un compte qui ne voit que les vues<span class="ec" title="Permissions, droits d&#x27;accès, réseau, emplacement physique, multi-tenant, chiffrement">EC 2.12</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
+<h2 id="compte">Étape 4 : un compte qui ne voit que les vues<span class="ec" title="Permissions, droits d&#x27;accès, réseau, emplacement physique, multi-tenant, chiffrement">EC 2.12</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
 <pre class="code" tabindex="0"><b>CREATE</b> <b>USER</b> <b>IF</b> <b>NOT</b> <b>EXISTS</b> <i class="s">'tableau_bord'</i>@<i class="s">'%'</i> <b>IDENTIFIED BY</b> <i class="s">'Lecture_Seule_2027!'</i>;
 <b>GRANT</b> <b>SELECT</b> <b>ON</b> bibliotheque.bi_chiffres    <b>TO</b> <i class="s">'tableau_bord'</i>@<i class="s">'%'</i>;
 <b>GRANT</b> <b>SELECT</b> <b>ON</b> bibliotheque.bi_prets_mois  <b>TO</b> <i class="s">'tableau_bord'</i>@<i class="s">'%'</i>;
@@ -112,14 +129,14 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <p class="reslab">Résultat</p><div class="tw"><table class="res"><tr><th>Grants for tableau_bord@%</th></tr><tr><td>GRANT USAGE ON *.* TO `tableau_bord`@`%`</td></tr><tr><td>GRANT SELECT ON `bibliotheque`.`bi_chiffres` TO `tableau_bord`@`%`</td></tr><tr><td>GRANT SELECT ON `bibliotheque`.`bi_prets_genre` TO `tableau_bord`@`%`</td></tr><tr><td>GRANT SELECT ON `bibliotheque`.`bi_prets_mois` TO `tableau_bord`@`%`</td></tr><tr><td>GRANT SELECT ON `bibliotheque`.`bi_retards` TO `tableau_bord`@`%`</td></tr></table></div>
 <p>Connecte-toi avec ce compte et essaie <code>SELECT * FROM emprunteur;</code>. Le refus <code>1142</code> est attendu. Si l'outil est installé sur le même poste que MySQL et sans Docker, préfère <code>'localhost'</code> à <code>'%'</code>, qui accepte toutes les machines.</p>
 
-<h2 id="metabase">Étape 5, voie A : Metabase<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
+<h2 id="metabase">Étape 5, voie A : Metabase<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
 <p>Metabase est gratuit dans sa version libre et s'utilise dans le navigateur. Il fonctionne sous Windows, Mac et Linux.</p>
 <h3>Installer et connecter</h3>
 <ol><li>Installe et démarre Docker Desktop.</li>
 <li>Dans le terminal, lance la commande ci-dessous, puis attends une à deux minutes.</li></ol>
 <pre class="code" tabindex="0">docker run -d -p 3000:3000 --name metabase metabase/metabase</pre>
 <ol start="3"><li>Ouvre <code>http://localhost:3000</code>, choisis la langue et crée le compte administrateur.</li>
-<li>Ajoute une base de données de type <strong>MySQL</strong> :</li></ol>
+<li>Ajoute une base de données de type <strong>MySQL</strong> :</li></ol>
 <div class="tw"><table><tr><th>Champ</th><th>Valeur</th><th>Pourquoi</th></tr>
 <tr><td>Nom affiché</td><td>Bibliothèque</td><td>Ce que liront les utilisateurs</td></tr>
 <tr><td>Hôte</td><td><code>host.docker.internal</code></td><td>Dans Docker, <code>localhost</code> désigne le conteneur, pas ton poste</td></tr>
@@ -127,66 +144,66 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Base</td><td><code>bibliotheque</code></td><td></td></tr>
 <tr><td>Utilisateur, mot de passe</td><td><code>tableau_bord</code> et le sien</td><td>Jamais <code>root</code></td></tr></table></div>
 <h3>Créer les quatre cartes</h3>
-<ol><li>Clique sur « + Nouveau », puis « Question ».</li>
+<ol><li>Clique sur « + Nouveau », puis « Question ».</li>
 <li>Choisis la base Bibliothèque, puis <code>bi_prets_mois</code>.</li>
-<li>Clique sur « Visualiser ». Metabase propose un graphique.</li>
-<li>Ouvre « Visualisation », en bas à gauche, et choisis les barres. Mets le mois en horizontal et les prêts en vertical.</li>
-<li>Clique sur « Sauvegarder » et donne un titre complet : « Prêts par mois, janvier à mars 2027 ».</li>
+<li>Clique sur « Visualiser ». Metabase propose un graphique.</li>
+<li>Ouvre « Visualisation », en bas à gauche, et choisis les barres. Mets le mois en horizontal et les prêts en vertical.</li>
+<li>Clique sur « Sauvegarder » et donne un titre complet : « Prêts par mois, janvier à mars 2027 ».</li>
 <li>Recommence avec <code>bi_prets_genre</code>, <code>bi_retards</code> (en tableau) et <code>bi_chiffres</code> (en nombre).</li></ol>
-<p>Tu préfères le SQL ? « + Nouveau », puis « Requête SQL », et écris ta requête.</p>
+<p>Tu préfères le SQL ? « + Nouveau », puis « Requête SQL », et écris ta requête.</p>
 <h3>Assembler</h3>
-<ol><li>« + Nouveau », puis « Tableau de bord ». Donne un nom, une description, puis « Créer ».</li>
-<li>Clique sur le crayon pour modifier, puis sur « + » pour ajouter tes questions.</li>
+<ol><li>« + Nouveau », puis « Tableau de bord ». Donne un nom, une description, puis « Créer ».</li>
+<li>Clique sur le crayon pour modifier, puis sur « + » pour ajouter tes questions.</li>
 <li>Place les chiffres en haut, les graphiques au milieu, la liste en bas. Enregistre.</li>
 <li>L'icône d'horloge règle l'actualisation automatique, d'une à soixante minutes.</li></ol>
-<div class="warn"><strong class="boxlab">Attention</strong><p>Par défaut, Metabase garde ses réglages dans le conteneur : si tu supprimes le conteneur, tu perds tes tableaux de bord. C'est acceptable en exercice, pas en entreprise.</p></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>Par défaut, Metabase garde ses réglages dans le conteneur : si tu supprimes le conteneur, tu perds tes tableaux de bord. C'est acceptable en exercice, pas en entreprise.</p></div>
 
-<h2 id="powerbi">Étape 5, voie B : Power BI Desktop<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
+<h2 id="powerbi">Étape 5, voie B : Power BI Desktop<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Interfaces reliées à d&#x27;autres systèmes, par exemple web">EC 2.8</span></h2>
 <p>Power BI Desktop est gratuit, mais il s'installe seulement sous Windows.</p>
 <h3>Connecter</h3>
 <ol><li>Installe le pilote <strong>MySQL Connector/NET</strong> depuis le site de MySQL, puis redémarre Power BI. Sans lui, la connexion est refusée.</li>
-<li>Accueil, « Obtenir les données », cherche « Base de données MySQL ».</li>
-<li>Serveur : <code>localhost</code>. Base de données : <code>bibliotheque</code>.</li>
-<li>Choisis l'authentification « Base de données », puis le compte <code>tableau_bord</code>.</li>
-<li>Dans le Navigateur, coche les quatre vues <code>bi_</code>, puis « Charger ».</li></ol>
-<p>Le connecteur fonctionne en mode <strong>importation</strong> : Power BI garde une copie. Clique sur « Actualiser » pour relire MySQL.</p>
+<li>Accueil, « Obtenir les données », cherche « Base de données MySQL ».</li>
+<li>Serveur : <code>localhost</code>. Base de données : <code>bibliotheque</code>.</li>
+<li>Choisis l'authentification « Base de données », puis le compte <code>tableau_bord</code>.</li>
+<li>Dans le Navigateur, coche les quatre vues <code>bi_</code>, puis « Charger ».</li></ol>
+<p>Le connecteur fonctionne en mode <strong>importation</strong> : Power BI garde une copie. Clique sur « Actualiser » pour relire MySQL.</p>
 <h3>Créer les visuels</h3>
-<ol><li>Dans le volet Visualisations, choisis « Carte », puis glisse <code>en_retard</code> dedans. Fais de même avec les autres chiffres.</li>
-<li>Choisis un histogramme : <code>mois</code> sur l'axe X, <code>prets</code> sur l'axe Y. Trie par mois.</li>
-<li>Choisis un graphique à barres : <code>genre</code> et <code>prets</code>, du plus grand au plus petit.</li>
-<li>Choisis « Table » pour <code>bi_retards</code>.</li>
+<ol><li>Dans le volet Visualisations, choisis « Carte », puis glisse <code>en_retard</code> dedans. Fais de même avec les autres chiffres.</li>
+<li>Choisis un histogramme : <code>mois</code> sur l'axe X, <code>prets</code> sur l'axe Y. Trie par mois.</li>
+<li>Choisis un graphique à barres : <code>genre</code> et <code>prets</code>, du plus grand au plus petit.</li>
+<li>Choisis « Table » pour <code>bi_retards</code>.</li>
 <li>Donne un titre à chaque visuel, enregistre le fichier <code>.pbix</code>, puis exporte en PDF.</li></ol>
 <div class="note"><strong class="boxlab">À retenir</strong><p>Ces deux voies suivent la documentation officielle de Metabase et de Microsoft. Le nom d'un bouton peut changer d'une version à l'autre ou selon la langue. Garde tes propres captures pour ton dossier.</p></div>
 
-<h2 id="choisir">Quel outil choisir ?<span class="ec" title="Examiner les options de développement logiciel">EC 2.2</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
+<h2 id="choisir">Quel outil choisir ?<span class="ec" title="Examiner les options de développement logiciel">EC 2.2</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
 <div class="tw"><table><tr><th>Critère</th><th>Excel</th><th>Metabase</th><th>Power BI</th></tr>
 <tr><td>Système</td><td>Windows, Mac</td><td>Tous, dans le navigateur</td><td>Création sous Windows</td></tr>
 <tr><td>Mise à jour</td><td>À la main</td><td>À chaque ouverture</td><td>Par actualisation</td></tr>
 <tr><td>Partage</td><td>Un fichier envoyé</td><td>Une adresse et des comptes</td><td>Fichier, ou service en ligne avec licence</td></tr>
-<tr><td>Où vont les données ?</td><td>Dans le fichier</td><td>Restent dans MySQL</td><td>Copiées dans le fichier</td></tr>
+<tr><td>Où vont les données ?</td><td>Dans le fichier</td><td>Restent dans MySQL</td><td>Copiées dans le fichier</td></tr>
 <tr><td>Bon choix pour</td><td>Un rapport unique</td><td>Une équipe qui consulte souvent</td><td>Des analyses croisant plusieurs sources</td></tr></table></div>
 
-<h2 id="lisible">Étape 6 : rendre l'écran lisible<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Exigences d&#x27;interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité">EC 2.7</span></h2>
+<h2 id="lisible">Étape 6 : rendre l'écran lisible<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Exigences d&#x27;interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité">EC 2.7</span></h2>
 <div class="tw"><table><tr><th>À éviter</th><th>À faire</th></tr>
 <tr><td>Un camembert à huit parts</td><td>Des barres triées</td></tr>
 <tr><td>Un axe qui commence à 40</td><td>Un axe des barres qui commence à zéro</td></tr>
 <tr><td>Rouge et vert comme seule information</td><td>Un mot ou un symbole en plus de la couleur</td></tr>
-<tr><td>« Graphique 1 »</td><td>« Prêts par genre, janvier à mars 2027 »</td></tr>
-<tr><td>« 58 % » tout seul</td><td>« 58 %, soit 7 prêts sur 12 »</td></tr></table></div>
+<tr><td>« Graphique 1 »</td><td>« Prêts par genre, janvier à mars 2027 »</td></tr>
+<tr><td>« 58 % » tout seul</td><td>« 58 %, soit 7 prêts sur 12 »</td></tr></table></div>
 
-<h2 id="tester">Étape 7 : tester le tableau de bord<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<h2 id="tester">Étape 7 : tester le tableau de bord<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
 <ol><li>Compare chaque chiffre de l'écran avec la requête de l'étape 3.</li>
 <li>Ajoute un prêt dans MySQL, actualise, vérifie que le total passe de 12 à 13.</li>
 <li>Change la date dans <code>parametre</code> et vérifie les retards.</li>
 <li>Demande à une personne de dire en dix secondes ce qu'il faut faire lundi. Si elle hésite, simplifie.</li></ol>
 
-<h2 id="presenter">Étape 8 : conclure par une décision<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
-<p>Un tableau de bord sans phrase laisse chacun inventer sa conclusion. Écris le constat, la limite, puis l'action : « Deux prêts sont en retard, il faut envoyer deux rappels aujourd'hui. Le roman représente 7 prêts sur 12, mais la période est courte : attendons juin avant de changer les achats. »</p>
+<h2 id="presenter">Étape 8 : conclure par une décision<span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
+<p>Un tableau de bord sans phrase laisse chacun inventer sa conclusion. Écris le constat, la limite, puis l'action : « Deux prêts sont en retard, il faut envoyer deux rappels aujourd'hui. Le roman représente 7 prêts sur 12, mais la période est courte : attendons juin avant de changer les achats. »</p>
 
 <h2 id="exos">Exercices</h2>
-<div class="exo-item"><label for="e1"><span class="crit p">P2</span> Écris la vue <code>bi_duree</code> : la durée moyenne des prêts rendus, par genre. Comment la vérifies-tu ?</label><textarea id="e1" data-q="e1" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e1"><span class="crit p">P2</span> Écris la vue <code>bi_duree</code> : la durée moyenne des prêts rendus, par genre. Comment la vérifies-tu ?</label><textarea id="e1" data-q="e1" style="min-height:130px"></textarea></div>
 <div class="exo-item"><label for="e2"><span class="crit m">M3</span> Construis le tableau de bord avec l'outil de ton choix. Donne ici le titre, l'indicateur et la décision de chaque carte.</label><textarea id="e2" data-q="e2" style="min-height:150px"></textarea></div>
-<div class="exo-item"><label for="e3"><span class="crit m">M3</span> Une collègue veut ajouter le nom des personnes en retard à l'écran de l'accueil. Que réponds-tu ? Propose une solution.</label><textarea id="e3" data-q="e3" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit m">M3</span> Une collègue veut ajouter le nom des personnes en retard à l'écran de l'accueil. Que réponds-tu ? Propose une solution.</label><textarea id="e3" data-q="e3" style="min-height:130px"></textarea></div>
 <div class="exo-item"><label for="e4"><span class="crit d">D2</span> Compare Excel, Metabase et Power BI pour une bibliothèque de trois personnes qui travaille sur Mac. Évalue le coût, la mise à jour et la protection des données, puis recommande.</label><textarea id="e4" data-q="e4" style="min-height:160px"></textarea></div>
 <div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Construis pour ton client un tableau de bord de quatre indicateurs maximum. Pour chacun, garde la vue SQL, la vérification et la décision qu'il permet.</p></div>
 <h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/mysql/mysql-window-functions/" lang="en">MySQL Window Functions</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/mysql-view" lang="en">MySQL Views</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_view.asp" lang="en">MySQL Views</a></td></tr><tr><td><strong>Metabase</strong></td><td><a href="https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker" lang="en">Installer avec Docker</a><br><a href="https://www.metabase.com/docs/latest/getting-started/ask-a-question" lang="en">Poser une question</a><br><a href="https://www.metabase.com/docs/latest/dashboards/introduction" lang="en">Tableaux de bord</a></td></tr><tr><td><strong>Power BI</strong></td><td><a href="https://learn.microsoft.com/en-us/power-query/connectors/mysql-database" lang="en">Connecteur MySQL</a><br><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started" lang="en">Démarrer avec Power BI Desktop</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>

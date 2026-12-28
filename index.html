@@ -1230,8 +1230,9 @@ Favre   Derborence       2027-03-18</pre>
     <div class="section-label">06 · Cours &amp; Ressources</div>
     <h2>Toutes les pages de l'unité</h2>
     <p class="section-intro">
-      Chaque leçon contient le cours, les exercices et le lien avec le projet.
-      Suis l'ordre des semaines dans le <strong><a href="Planning_S15_S29.html">planning</a></strong>.
+      Le cours suit le référentiel, point par point : le cours, un jeu, des questions, des exercices.
+      Commence par le <strong><a href="Parcours_LO1.html">plan de LO1</a></strong>.
+      Les semaines sont dans le <strong><a href="Planning_S15_S29.html">planning</a></strong>.
     </p>
 
     <div class="routes-toolbar" id="routesToolbar">
@@ -1259,7 +1260,7 @@ Favre   Derborence       2027-03-18</pre>
       Une bonne base ne se voit pas : elle donne <strong>la bonne réponse</strong>,
       à la bonne personne, au bon moment.
     </p>
-    <a href="#pages" class="btn btn-light">Commencer</a>
+    <a href="Parcours_LO1.html" class="btn btn-light">Commencer LO1</a>
   </div>
 </section>
 
@@ -1291,74 +1292,158 @@ Favre   Derborence       2027-03-18</pre>
 
 const ROUTES = [
 
-  /* ── LO1 ── */
+  /* ── LO1 : généré par accueil.py ── */
   {
-    title:  "Introduction : découvrir les bases de données",
-    desc:   "Le placard, dix mots à placer, le schéma d'une application.",
+    title:  "Commence ici : le plan de LO1",
+    desc:   "Du placard en désordre au dossier de conception complet. Chaque point a son cours, son jeu et ses exercices.",
+    href:   "Parcours_LO1.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Introduction : Découvrir les bases de données",
+    desc:   "Un placard, dix mots, une application de ton téléphone : trois étapes pour comprendre une base avant d'écrire du code.",
     href:   "LO1_0_Introduction_BDD.html",
     tag:    "LO1",
     status: "ready"
   },
   {
-    title:  "1. Les bases de données et le besoin du client",
-    desc:   "Relationnel, non relationnel, objet, rôle des bases, écriture des exigences.",
-    href:   "LO1_1_Fondamentaux_BDD.html",
+    title:  "1.1 · Relationnel ou non relationnel ?",
+    desc:   "Lire une table, suivre une clé, comprendre ACID, puis choisir la bonne famille de base.",
+    href:   "Point_1_1.html",
     tag:    "LO1",
     status: "ready"
   },
   {
-    title:  "2. Du MCD au MLD, jusqu'à la 3FN",
-    desc:   "Dictionnaire, cardinalités, clés, règles de passage, normalisation.",
-    href:   "LO1_2_MCD_MLD_Normalisation.html",
+    title:  "1.2 · À quoi sert une base dans un système ?",
+    desc:   "Derrière chaque application, une base travaille. Back-end, e-commerce, data mining, blockchain : quatre rôles à distinguer.",
+    href:   "Point_1_2.html",
     tag:    "LO1",
     status: "ready"
   },
   {
-    title:  "Pas à pas : construire un MCD",
-    desc:   "Règles de gestion, dictionnaire, dépendances, matrice, graphe, MCD.",
+    title:  "1.3 · Écouter le client et écrire ses besoins",
+    desc:   "Poser les bonnes questions, trier les réponses, puis les écrire pour qu'on puisse les tester.",
+    href:   "Point_1_3.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.4 · Les outils et les étapes de conception",
+    desc:   "MCD, MLD, MPD : trois dessins pour trois questions. Et le bon outil pour chacun.",
+    href:   "Point_1_4.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.5 · Construire le MCD sans se tromper",
+    desc:   "Entités, associations, cardinalités : le dessin où une petite erreur coûte cher plus tard.",
+    href:   "Point_1_5.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.5 · Du MCD au MLD : tables, clés et intégrité",
+    desc:   "Trois règles suffisent pour transformer un dessin en tables. Les clés étrangères tiennent l'ensemble.",
+    href:   "Point_1_5_MLD.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.5 · Normaliser jusqu'à la troisième forme normale",
+    desc:   "Trois contrôles pour que chaque information soit écrite à un seul endroit.",
+    href:   "Point_1_5_3FN.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.5 · Types, index et passage au MPD",
+    desc:   "Donner à chaque colonne le bon type, accélérer les recherches, puis préparer la vraie base.",
+    href:   "Point_1_5_Types_Index.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.6 · Prévoir les règles, la sécurité et les écrans",
+    desc:   "Une bonne conception refuse les erreurs, protège les données et aide la personne qui clique.",
+    href:   "Point_1_6.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.7 · Concevoir des sorties utiles",
+    desc:   "Liste, reçu, rapport, alerte : on part de la décision à prendre, puis on choisit les colonnes.",
+    href:   "Point_1_7.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "1.8 · L'orienté objet, en vue d'ensemble",
+    desc:   "Des objets qui savent faire des choses, au lieu de lignes dans des tables. Quand est-ce utile ?",
+    href:   "Point_1_8.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Immersion SportConnect 1 : concevoir",
+    desc:   "Un vrai brief, trois rôles, trois chemins. À la fin, un dossier de conception que le client peut signer.",
+    href:   "Immersion_LO1.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Entraînement : Construire un MCD, pas à pas",
+    desc:   "Un seul exemple, une grande bibliothèque, suivi du récit du client jusqu'au schéma. Tu refais ensuite chaque étape sur un autre cas.",
     href:   "LO1_MCD_Pas_A_Pas.html",
     tag:    "LO1",
     status: "ready"
   },
   {
-    title:  "Pas à pas : passer au MLD",
-    desc:   "Quatre cas de cardinalités, neuf tables, normalisation 1FN à 3FN.",
+    title:  "Entraînement : Passer au MLD et normaliser, pas à pas",
+    desc:   "Quatre cas de cardinalités, une méthode, puis un tableau en désordre amené jusqu'à la troisième forme normale.",
     href:   "LO1_MLD_Pas_A_Pas.html",
     tag:    "LO1",
     status: "ready"
   },
   {
-    title:  "3. Concevoir les règles, les écrans et les sorties",
-    desc:   "Validations, matrice des droits, maquettes, fiches de sortie.",
-    href:   "LO1_3_Integrite_Interfaces_Sorties.html",
-    tag:    "LO1",
-    status: "ready"
-  },
-  {
-    title:  "Exercices Merise",
-    desc:   "Lire un MCD, transformer un MLD, concevoir la fromagerie et le haras.",
-    href:   "LO1_Exercices_Merise.html",
-    tag:    "LO1",
-    status: "ready"
-  },
-  {
-    title:  "Du document au MCD, pas à pas",
-    desc:   "Un relevé et une facture : dictionnaire, matrice, graphe, fusion, MCD.",
+    title:  "Entraînement : Du document papier au MCD, pas à pas",
+    desc:   "Deux documents d'une vraie situation d'entreprise : un relevé et une facture. On les analyse, on les fusionne, on obtient un seul MCD.",
     href:   "LO1_Document_Au_MCD.html",
     tag:    "LO1",
     status: "ready"
   },
   {
-    title:  "Exercices sur documents",
-    desc:   "Douze exercices : fiches, coopérative viticole, candidats, Électro-Jura, haras.",
+    title:  "Entraînement : Exercices Merise : lire, transformer, concevoir",
+    desc:   "Trois séries, de la lecture d'un MCD à la conception complète à partir d'un récit.",
+    href:   "LO1_Exercices_Merise.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Entraînement : Exercices : des documents au MCD",
+    desc:   "Fiches, factures, relevés, catalogue : douze exercices, du plus court au plus complet, avec les documents sous les yeux.",
     href:   "LO1_Exercices_Documents.html",
     tag:    "LO1",
     status: "ready"
   },
   {
-    title:  "Douze cas à concevoir",
-    desc:   "AutoLux, BookVerse, CRM immobilier et neuf cas courts.",
+    title:  "Entraînement : Douze cas pour t'entraîner à concevoir",
+    desc:   "Trois grands cas à mener du besoin au dossier complet, puis neuf cas courts, du plus simple au plus difficile.",
     href:   "LO1_Cas_Pratiques.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Entraînement : Un exercice, du besoin à CREATE DATABASE",
+    desc:   "Tu gardes le même exercice jusqu'au bout. À chaque étape, regarde l'exemple de la bibliothèque, puis fais pareil avec le tien.",
+    href:   "Du_Besoin_A_La_Base.html",
+    tag:    "LO1",
+    status: "ready"
+  },
+  {
+    title:  "Entraînement : Dessiner son MCD, son MLD et son MPD",
+    desc:   "draw.io est gratuit et s'ouvre dans le navigateur. Trois modèles sont prêts : tu changes les noms, tu relies, tu enregistres.",
+    href:   "Outil_De_Dessin.html",
     tag:    "LO1",
     status: "ready"
   },

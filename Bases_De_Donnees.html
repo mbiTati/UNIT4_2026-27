@@ -37,6 +37,23 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
 </style>
 </head>
 <body style="--accent:#C4CFE0" data-page="Bases à importer">
@@ -51,13 +68,13 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Dès S16</td><td><a href="bibliotheque_mysql.sql" download>La bibliothèque, base d’exemple du cours</a></td><td>5 tables</td></tr>
 <tr><td>Dès S18</td><td><a href="bases/S18_cinema.sql" download>Le cinéma, pour les requêtes du matin</a></td><td>8 tables</td></tr>
 <tr><td>S19</td><td><a href="bases/S19_script_en_panne.sql" download>Le script de l’atelier, à réparer</a></td><td>cinq erreurs</td></tr>
-<tr><td>S20</td><td><a href="bases/S20_jointure_vivante.sql" download>La jointure vivante : les cartes de la classe</a></td><td>2 tables</td></tr>
+<tr><td>S20</td><td><a href="bases/S20_jointure_vivante.sql" download>La jointure vivante : les cartes de la classe</a></td><td>2 tables</td></tr>
 <tr><td>Dès S20</td><td><a href="gescom_mysql.sql" download>GESCOM, le magasin de vélos</a></td><td>17 tables</td></tr>
 <tr><td>S22</td><td><a href="bases/S22_escalade.sql" download>La salle d’escalade</a></td><td>3 tables</td></tr>
 <tr><td>S25</td><td><a href="grande_bibliotheque_mysql.sql" download>La grande bibliothèque, à tester</a></td><td>9 tables</td></tr>
-<tr><td>S28</td><td><a href="bases/S28_sportconnect_depart.sql" download>SportConnect : le fichier de septembre, tel quel</a></td><td>1 table</td></tr>
+<tr><td>S28</td><td><a href="bases/S28_sportconnect_depart.sql" download>SportConnect : le fichier de septembre, tel quel</a></td><td>1 table</td></tr>
 </table></div>
-<p>Les bases du refuge, de la ludothèque et de SwissSound te seront données en classe. Pour ton projet Club de Sport, il n'y a pas de script : c'est toi qui construis la base.</p>
+<p>Les bases du refuge, de la ludothèque et de SwissSound te seront données en classe. Pour ton projet Club de Sport, il n'y a pas de script : c'est toi qui construis la base.</p>
 <p>Toutes les personnes de ces bases sont inventées.</p>
 
 <h2 id="importer">Importer un script</h2>
@@ -65,18 +82,18 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>HeidiSQL</td><td>Fichier, puis Charger un fichier SQL. Choisis l'encodage UTF-8. Exécute avec <kbd>F9</kbd>, puis actualise avec <kbd>F5</kbd>.</td></tr>
 <tr><td>MySQL Workbench</td><td>File, puis Open SQL Script. Clique sur l'éclair, puis actualise la liste SCHEMAS.</td></tr>
 <tr><td>phpMyAdmin</td><td>Reste sur la page d'accueil, sans choisir de base. Onglet Importer, jeu de caractères utf-8, puis Exécuter.</td></tr></table></div>
-<p>Ton serveur n'est pas encore installé ? Suis d'abord la page <a href="Installer_Son_Environnement.html">Installer son environnement</a>.</p>
+<p>Ton serveur n'est pas encore installé ? Suis d'abord la page <a href="Installer_Son_Environnement.html">Installer son environnement</a>.</p>
 <div class="warn"><strong class="boxlab">Attention</strong><p>Relancer un script efface la base et la recrée. Tu perds ce que tu as ajouté dedans. Garde toujours tes requêtes dans un fichier à part.</p></div>
 
 <h2 id="verifier">Vérifier l'import</h2>
-<p>Exemple avec la base du cinéma :</p>
+<p>Exemple avec la base du cinéma :</p>
 <pre class="code" tabindex="0"><b>USE</b> cinema;
 <b>SHOW</b> TABLES;                <i class="c"> -- 8 tables</i>
 <b>SELECT</b> COUNT(*) <b>FROM</b> film;  <i class="c"> -- 12 films</i></pre>
 <div class="tw"><table><tr><th>Ce que tu vois</th><th>Ce qu'il faut faire</th></tr>
 <tr><td>Les accents sont remplacés par des signes étranges</td><td>L'encodage choisi n'était pas UTF-8. Relance l'import.</td></tr>
-<tr><td>La base n'apparaît pas dans la liste</td><td>Actualise la liste : <kbd>F5</kbd> dans HeidiSQL.</td></tr>
-<tr><td>Le script de S19 s'arrête sur une erreur</td><td>C'est normal : c'est l'exercice.</td></tr></table></div>
+<tr><td>La base n'apparaît pas dans la liste</td><td>Actualise la liste : <kbd>F5</kbd> dans HeidiSQL.</td></tr>
+<tr><td>Le script de S19 s'arrête sur une erreur</td><td>C'est normal : c'est l'exercice.</td></tr></table></div>
 <div class="note"><strong class="boxlab">À retenir</strong><p>Le même script peut afficher un autre numéro d'erreur avec XAMPP, car XAMPP utilise MariaDB. Par exemple, une règle <code>CHECK</code> refusée donne 3819 avec MySQL et 4025 avec MariaDB.</p></div>
 
 </main></div>

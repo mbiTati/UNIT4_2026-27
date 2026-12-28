@@ -37,6 +37,23 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
 </style>
 </head>
 <body style="--accent:#F2B65A" data-page="LO3.2">
@@ -46,9 +63,9 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <main>
 <h2 id="types">Trois familles de tests<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
 <div class="tw"><table><tr><th>Famille</th><th>Question</th><th>On vérifie</th></tr>
-<tr><td><strong>Structurels</strong> (boîte blanche)</td><td>La base est-elle construite comme prévu ?</td><td>Tables, types, clés, contraintes, index, déclencheurs, procédures</td></tr>
-<tr><td><strong>Fonctionnels</strong> (boîte noire)</td><td>Fait-elle ce que le client demande ?</td><td>Règles métier, transactions, résultat des requêtes et des rapports</td></tr>
-<tr><td><strong>Non fonctionnels</strong></td><td>Le fait-elle assez bien ?</td><td>Vitesse, charge, sécurité, compatibilité, facilité d'usage, migration</td></tr></table></div>
+<tr><td><strong>Structurels</strong> (boîte blanche)</td><td>La base est-elle construite comme prévu ?</td><td>Tables, types, clés, contraintes, index, déclencheurs, procédures</td></tr>
+<tr><td><strong>Fonctionnels</strong> (boîte noire)</td><td>Fait-elle ce que le client demande ?</td><td>Règles métier, transactions, résultat des requêtes et des rapports</td></tr>
+<tr><td><strong>Non fonctionnels</strong></td><td>Le fait-elle assez bien ?</td><td>Vitesse, charge, sécurité, compatibilité, facilité d'usage, migration</td></tr></table></div>
 <h3>Les tests non fonctionnels en détail</h3>
 <div class="tw"><table><tr><th>Test</th><th>But</th><th>Exemple</th></tr>
 <tr><td>Performance</td><td>Temps de réponse en usage normal</td><td>La liste des retards sort en moins de 2 secondes</td></tr>
@@ -59,7 +76,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Utilisabilité</td><td>Une personne réussit seule</td><td>Un nouvel employé enregistre un prêt en 2 minutes</td></tr>
 <tr><td>Migration</td><td>Tout arrive, sans changement</td><td>Même nombre de lignes, mêmes totaux avant et après</td></tr></table></div>
 <h3>Quatre niveaux</h3>
-<p><strong>Unitaire</strong> : une contrainte, une procédure. <strong>Intégration</strong> : le formulaire et la base ensemble. <strong>Système</strong> : le parcours complet. <strong>Acceptation</strong> : le client essaie et valide.</p>
+<p><strong>Unitaire</strong> : une contrainte, une procédure. <strong>Intégration</strong> : le formulaire et la base ensemble. <strong>Système</strong> : le parcours complet. <strong>Acceptation</strong> : le client essaie et valide.</p>
 
 <h2 id="processus">Le processus en huit étapes<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
 <div class="tw"><table><tr><th>Étape</th><th>Tu produis</th></tr>
@@ -76,28 +93,28 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <div class="tw"><table><tr><th>Niveau</th><th>Exemple</th></tr>
 <tr><td>Cas d'utilisation</td><td>Se connecter à l'application</td></tr>
 <tr><td>Scénario de test</td><td>Vérifier qu'on ne peut pas entrer avec de mauvais identifiants</td></tr>
-<tr><td>Cas de test 1</td><td>Bon login, mauvais mot de passe : refus</td></tr>
-<tr><td>Cas de test 2</td><td>Mauvais login, bon mot de passe : refus</td></tr>
-<tr><td>Cas de test 3</td><td>Les deux sont faux : refus, avec le même message</td></tr></table></div>
+<tr><td>Cas de test 1</td><td>Bon login, mauvais mot de passe : refus</td></tr>
+<tr><td>Cas de test 2</td><td>Mauvais login, bon mot de passe : refus</td></tr>
+<tr><td>Cas de test 3</td><td>Les deux sont faux : refus, avec le même message</td></tr></table></div>
 <p>Un scénario se décrit avec ses acteurs, ses conditions de départ, ses étapes et le résultat attendu. Écris toujours des scénarios <strong>positifs</strong> (tout va bien) et <strong>négatifs</strong> (la personne se trompe ou triche).</p>
 <div class="tw"><table><tr><th>Champ de la fiche</th><th>Ce qu'on écrit</th></tr>
 <tr><td>Identifiant</td><td>TC_DB_01</td></tr><tr><td>Objectif et exigence</td><td>Ce que l'on vérifie, et pour quelle exigence</td></tr>
 <tr><td>Type</td><td>Structurel, fonctionnel ou non fonctionnel</td></tr><tr><td>Conditions de départ</td><td>Données et compte nécessaires</td></tr>
 <tr><td>Étapes</td><td>La requête SQL exacte</td></tr><tr><td>Résultat attendu</td><td>Valeur, message ou numéro d'erreur</td></tr>
-<tr><td>Résultat obtenu, statut</td><td>À remplir après l'exécution : succès ou échec</td></tr>
+<tr><td>Résultat obtenu, statut</td><td>À remplir après l'exécution : succès ou échec</td></tr>
 <tr><td>Justification</td><td>Pourquoi ces données révèlent un défaut possible</td></tr></table></div>
 
 <h2 id="modele">Cinq tests complets, à prendre comme modèle<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
 <p>Base <a href="bibliotheque_mysql.sql" download>bibliotheque</a>, script relancé juste avant.</p>
-<h3>TC_DB_01 · Structurel : les clés étrangères existent</h3>
-<p><strong>Exigence</strong> : un prêt désigne toujours un livre et un emprunteur réels.</p>
+<h3>TC_DB_01 · Structurel : les clés étrangères existent</h3>
+<p><strong>Exigence</strong> : un prêt désigne toujours un livre et un emprunteur réels.</p>
 <pre class="code" tabindex="0"><b>SELECT</b> COLUMN_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
 <b>FROM</b> information_schema.KEY_COLUMN_USAGE
 <b>WHERE</b> TABLE_SCHEMA = <i class="s">'bibliotheque'</i> <b>AND</b> TABLE_NAME = <i class="s">'emprunt'</i>
   <b>AND</b> REFERENCED_TABLE_NAME <b>IS</b> <b>NOT</b> <b>NULL</b>;</pre>
-<p><strong>Attendu</strong> : deux lignes, vers <code>livre</code> et <code>emprunteur</code>. <strong>Justification</strong> : <code>information_schema</code> décrit la structure réelle, pas celle qu'on croit avoir créée.</p>
-<h3>TC_DB_02 · Structurel : les bornes de l'année</h3>
-<p><strong>Exigence</strong> : l'année va de 1450 à 2100, bornes comprises.</p>
+<p><strong>Attendu</strong> : deux lignes, vers <code>livre</code> et <code>emprunteur</code>. <strong>Justification</strong> : <code>information_schema</code> décrit la structure réelle, pas celle qu'on croit avoir créée.</p>
+<h3>TC_DB_02 · Structurel : les bornes de l'année</h3>
+<p><strong>Exigence</strong> : l'année va de 1450 à 2100, bornes comprises.</p>
 <pre class="code" tabindex="0"><b>START TRANSACTION</b>;
 <b>INSERT INTO</b> livre <b>VALUES</b> (<i class="s">'9780000000901'</i>, <i class="s">'Test borne basse'</i>, 1450, <i class="s">'Roman'</i>);  <i class="c"> -- accepté</i>
 <b>INSERT INTO</b> livre <b>VALUES</b> (<i class="s">'9780000000902'</i>, <i class="s">'Test borne haute'</i>, 2100, <i class="s">'Roman'</i>);  <i class="c"> -- accepté</i>
@@ -105,9 +122,9 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <b>INSERT INTO</b> livre <b>VALUES</b> (<i class="s">'9780000000904'</i>, <i class="s">'Test trop haut'</i>,   2101, <i class="s">'Roman'</i>);  <i class="c"> -- erreur 3819</i>
 <b>SELECT</b> COUNT(*) <b>AS</b> acceptes <b>FROM</b> livre <b>WHERE</b> titre <b>LIKE</b> <i class="s">'Test %'</i>;               <i class="c"> -- attendu : 2</i>
 <b>ROLLBACK</b>;</pre>
-<p><strong>Justification</strong> : une borne et sa voisine suffisent à détecter un <code>&gt;</code> à la place d'un <code>&gt;=</code>. Tester 1950 n'aurait rien révélé.</p>
-<h3>TC_DB_03 · Fonctionnel : une transaction est annulée en entier</h3>
-<p><strong>Exigence</strong> : un échange (un retour, puis un nouveau prêt) réussit en entier ou pas du tout.</p>
+<p><strong>Justification</strong> : une borne et sa voisine suffisent à détecter un <code>&gt;</code> à la place d'un <code>&gt;=</code>. Tester 1950 n'aurait rien révélé.</p>
+<h3>TC_DB_03 · Fonctionnel : une transaction est annulée en entier</h3>
+<p><strong>Exigence</strong> : un échange (un retour, puis un nouveau prêt) réussit en entier ou pas du tout.</p>
 <pre class="code" tabindex="0"><b>START TRANSACTION</b>;
 <b>UPDATE</b> emprunt <b>SET</b> date_retour = <i class="s">'2027-03-31'</i> <b>WHERE</b> id_emprunt = 9;
 <b>INSERT INTO</b> emprunt (isbn, id_emprunteur, date_emprunt)
@@ -115,16 +132,16 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <b>ROLLBACK</b>;
 <b>SELECT</b> date_retour <b>FROM</b> emprunt <b>WHERE</b> id_emprunt = 9;     <i class="c"> -- attendu : NULL</i></pre>
 <figure class="fig"><svg viewBox="0 0 860 220" role="img" aria-label="Test d&#x27;une transaction : le retour est écrit, le nouveau prêt échoue, ROLLBACK annule le retour. Valeur finale : NULL" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-atomique" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="30" width="180" height="56" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/><text x="100.0" y="54.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">1. UPDATE</text><text x="100.0" y="71.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">retour noté</text><rect x="230" y="30" width="180" height="56" rx="3" fill="#FBE3E3" stroke="#A32020" stroke-width="1.5"/><text x="320.0" y="54.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">2. INSERT</text><text x="320.0" y="71.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">erreur 1452</text><rect x="450" y="30" width="180" height="56" rx="3" fill="#FDF1DD" stroke="#B26A00" stroke-width="1.5"/><text x="540.0" y="54.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">3. ROLLBACK</text><text x="540.0" y="71.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">tout annuler</text><rect x="670" y="30" width="180" height="56" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/><text x="760.0" y="54.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">4. SELECT</text><text x="760.0" y="71.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">on contrôle</text><path d="M190,58 L228,58" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-atomique)"/><path d="M410,58 L448,58" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-atomique)"/><path d="M630,58 L668,58" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-atomique)"/><text x="20" y="130" font-size="14" text-anchor="start" fill="#12161C" font-weight="700">date_retour du prêt 9</text><text x="100" y="160" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">2027-03-31</text><text x="320" y="160" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">2027-03-31</text><text x="540" y="160" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">NULL</text><text x="760" y="160" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">NULL</text><text x="430" y="200" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">Le test est réussi si la valeur finale est la même qu’au début.</text></svg></figure>
-<p><strong>Justification</strong> : l'erreur est placée au milieu. C'est le seul moment où une base mal utilisée resterait à moitié modifiée.</p>
-<h3>TC_DB_04 · Fonctionnel : le rapport donne le bon total</h3>
-<p><strong>Exigence</strong> : le rapport par genre compte tous les prêts, une seule fois.</p>
+<p><strong>Justification</strong> : l'erreur est placée au milieu. C'est le seul moment où une base mal utilisée resterait à moitié modifiée.</p>
+<h3>TC_DB_04 · Fonctionnel : le rapport donne le bon total</h3>
+<p><strong>Exigence</strong> : le rapport par genre compte tous les prêts, une seule fois.</p>
 <pre class="code" tabindex="0"><b>SELECT</b> (<b>SELECT</b> COUNT(*) <b>FROM</b> emprunt) <b>AS</b> total_reel,
        (<b>SELECT</b> SUM(nb) <b>FROM</b> (<b>SELECT</b> COUNT(p.id_emprunt) <b>AS</b> nb
                              <b>FROM</b> livre l <b>LEFT</b> <b>JOIN</b> emprunt p <b>ON</b> p.isbn = l.isbn
                              <b>GROUP BY</b> l.genre) <b>AS</b> t) <b>AS</b> total_rapport;</pre>
-<p><strong>Attendu</strong> : 12 et 12. <strong>Justification</strong> : deux chemins différents doivent donner le même chiffre. Une jointure de trop avec <code>ecrire</code> compterait deux fois les livres à deux auteurs.</p>
-<h3>TC_DB_05 · Non fonctionnel : la vitesse avec 50 000 prêts</h3>
-<p><strong>Exigence</strong> : la recherche par date répond en moins de 2 secondes. On travaille sur une table de test, jamais sur la vraie.</p>
+<p><strong>Attendu</strong> : 12 et 12. <strong>Justification</strong> : deux chemins différents doivent donner le même chiffre. Une jointure de trop avec <code>ecrire</code> compterait deux fois les livres à deux auteurs.</p>
+<h3>TC_DB_05 · Non fonctionnel : la vitesse avec 50 000 prêts</h3>
+<p><strong>Exigence</strong> : la recherche par date répond en moins de 2 secondes. On travaille sur une table de test, jamais sur la vraie.</p>
 <pre class="code" tabindex="0"><b>SET</b> SESSION cte_max_recursion_depth = 50000;
 <b>CREATE</b> <b>TABLE</b> test_emprunt <b>AS</b>
 <b>WITH</b> RECURSIVE n <b>AS</b> (<b>SELECT</b> 1 <b>AS</b> i <b>UNION</b> ALL <b>SELECT</b> i + 1 <b>FROM</b> n <b>WHERE</b> i &lt; 50000)
@@ -135,10 +152,10 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <b>CREATE</b> <b>INDEX</b> idx_test_date <b>ON</b> test_emprunt(date_emprunt);
 <b>EXPLAIN</b> <b>SELECT</b> * <b>FROM</b> test_emprunt <b>WHERE</b> date_emprunt = <i class="s">'2026-10-01'</i>;  <i class="c"> -- type = ref, 20 lignes lues</i>
 <b>DROP</b> <b>TABLE</b> test_emprunt;</pre>
-<p>Mesure aussi le temps réel : HeidiSQL l'affiche en bas de l'écran. <strong>Justification</strong> : avec 12 lignes, tout est rapide et le test ne prouve rien.</p>
+<p>Mesure aussi le temps réel : HeidiSQL l'affiche en bas de l'écran. <strong>Justification</strong> : avec 12 lignes, tout est rapide et le test ne prouve rien.</p>
 
 <h2 id="declencheurs">Tester un déclencheur ou une procédure<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
-<p>Un déclencheur agit sans se montrer : il faut toujours tester <strong>trois</strong> choses. Il agit quand il doit agir, il ne fait rien sinon, et il n'empêche pas le travail normal. Exécute d'abord les scripts de la <a href="LO2_5_SQL_Avance.html#triggers">leçon SQL avancé</a>.</p>
+<p>Un déclencheur agit sans se montrer : il faut toujours tester <strong>trois</strong> choses. Il agit quand il doit agir, il ne fait rien sinon, et il n'empêche pas le travail normal. Exécute d'abord les scripts de la <a href="LO2_5_SQL_Avance.html#triggers">leçon SQL avancé</a>.</p>
 <pre class="code" tabindex="0"><b>START TRANSACTION</b>;
 <b>INSERT INTO</b> emprunt (isbn, id_emprunteur, date_emprunt) <b>VALUES</b>
   (<i class="s">'9780000000101'</i>, 6, <i class="s">'2027-03-31'</i>), (<i class="s">'9780000000102'</i>, 6, <i class="s">'2027-03-31'</i>),
@@ -152,7 +169,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <b>ROLLBACK</b>;</pre>
 
 <h2 id="auto">Rejouer ses tests en une seconde<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span></h2>
-<p>Un test qui compare lui-même l'attendu et l'obtenu peut être relancé après chaque correction : c'est la <strong>non-régression</strong>.</p>
+<p>Un test qui compare lui-même l'attendu et l'obtenu peut être relancé après chaque correction : c'est la <strong>non-régression</strong>.</p>
 <pre class="code" tabindex="0"><b>SELECT</b> <i class="s">'Prêts orphelins'</i> <b>AS</b> test, 0 <b>AS</b> attendu, COUNT(*) <b>AS</b> obtenu,
        <b>IF</b>(COUNT(*) = 0, <i class="s">'RÉUSSI'</i>, <i class="s">'ÉCHOUÉ'</i>) <b>AS</b> verdict
 <b>FROM</b> emprunt p <b>LEFT</b> <b>JOIN</b> livre l <b>ON</b> l.isbn = p.isbn <b>WHERE</b> l.isbn <b>IS</b> <b>NULL</b>
@@ -162,37 +179,37 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <b>UNION</b> ALL
 <b>SELECT</b> <i class="s">'Livres sans auteur'</i>, 0, COUNT(*), <b>IF</b>(COUNT(*) = 0, <i class="s">'RÉUSSI'</i>, <i class="s">'ÉCHOUÉ'</i>)
 <b>FROM</b> livre l <b>LEFT</b> <b>JOIN</b> ecrire e <b>ON</b> e.isbn = l.isbn <b>WHERE</b> e.isbn <b>IS</b> <b>NULL</b>;</pre>
-<p>Pour une équipe, des outils font ce travail : DBUnit pour les données, JMeter pour la charge.</p>
+<p>Pour une équipe, des outils font ce travail : DBUnit pour les données, JMeter pour la charge.</p>
 
-<h2 id="mission">Mission en binôme : cinq tests sur GESCOM<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span><span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
-<h3>Partie 1 : deux écrans</h3>
-<ol><li>Dessine dans Figma une page de <strong>connexion</strong>, puis une page avec quatre boutons : créer, sélectionner, mettre à jour, supprimer.</li>
+<h2 id="mission">Mission en binôme : cinq tests sur GESCOM<span class="ec" title="Identifier les éléments à tester et les données de test">EC 3.1</span><span class="ec" title="Relier les tests aux exigences utilisateur et système">EC 3.2</span><span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span><span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<h3>Partie 1 : deux écrans</h3>
+<ol><li>Dessine dans Figma une page de <strong>connexion</strong>, puis une page avec quatre boutons : créer, sélectionner, mettre à jour, supprimer.</li>
 <li>Réalise ces deux pages en HTML et CSS. Tu peux t'aider de l'<a href="LO2_Application_PHP_GESCOM.html">application guidée</a> pour les relier à la base.</li></ol>
-<h3>Partie 2 : cinq tests SQL</h3>
-<p>Sur la base <a href="gescom_mysql.sql" download>GESCOM</a>, conçois cinq tests : au moins deux structurels, deux fonctionnels et un non fonctionnel. Au moins deux doivent provoquer un refus.</p>
+<h3>Partie 2 : cinq tests SQL</h3>
+<p>Sur la base <a href="gescom_mysql.sql" download>GESCOM</a>, conçois cinq tests : au moins deux structurels, deux fonctionnels et un non fonctionnel. Au moins deux doivent provoquer un refus.</p>
 <div class="tw"><table><tr><th>À écrire pour chaque test</th><th>Question à te poser</th></tr>
-<tr><td>Type de test et définition</td><td>Que cherche ce type de test ?</td></tr>
-<tr><td>But</td><td>Quelle règle ou quelle contrainte ?</td></tr>
-<tr><td>Lien avec une exigence</td><td>Quelle phrase du client est vérifiée ?</td></tr>
-<tr><td>Requête SQL</td><td>Un camarade peut-il la relancer ?</td></tr>
-<tr><td>Données utilisées et justification</td><td>Pourquoi celles-ci ?</td></tr>
-<tr><td>Résultat attendu, puis obtenu</td><td>L'attendu est-il écrit avant ?</td></tr>
-<tr><td>Critique</td><td>Que ce test ne prouve-t-il pas ?</td></tr></table></div>
+<tr><td>Type de test et définition</td><td>Que cherche ce type de test ?</td></tr>
+<tr><td>But</td><td>Quelle règle ou quelle contrainte ?</td></tr>
+<tr><td>Lien avec une exigence</td><td>Quelle phrase du client est vérifiée ?</td></tr>
+<tr><td>Requête SQL</td><td>Un camarade peut-il la relancer ?</td></tr>
+<tr><td>Données utilisées et justification</td><td>Pourquoi celles-ci ?</td></tr>
+<tr><td>Résultat attendu, puis obtenu</td><td>L'attendu est-il écrit avant ?</td></tr>
+<tr><td>Critique</td><td>Que ce test ne prouve-t-il pas ?</td></tr></table></div>
 <div class="exo-item"><label for="t1"><span class="crit p">P4</span> Test 1, structurel.</label><textarea id="t1" data-q="t1" style="min-height:190px"></textarea></div>
 <div class="exo-item"><label for="t2"><span class="crit p">P4</span> Test 2, structurel, avec un refus attendu.</label><textarea id="t2" data-q="t2" style="min-height:190px"></textarea></div>
-<div class="exo-item"><label for="t3"><span class="crit p">P4</span> Test 3, fonctionnel : une règle métier de GESCOM.</label><textarea id="t3" data-q="t3" style="min-height:190px"></textarea></div>
-<div class="exo-item"><label for="t4"><span class="crit p">P4</span> Test 4, fonctionnel : vérifie un total de deux façons différentes.</label><textarea id="t4" data-q="t4" style="min-height:190px"></textarea></div>
-<div class="exo-item"><label for="t5"><span class="crit p">P4</span> Test 5, non fonctionnel : performance, sécurité ou migration.</label><textarea id="t5" data-q="t5" style="min-height:190px"></textarea></div>
-<div class="exo-item"><label for="t6"><span class="crit m">M4</span> Évalue l'efficacité de tes cinq tests : ce qu'ils couvrent, ce qui pourrait leur échapper, et le choix de données le plus utile.</label><textarea id="t6" data-q="t6" style="min-height:170px"></textarea></div>
-<p>Rends un seul document par binôme : PDF, Word ou fichier <code>.sql</code> commenté.</p>
+<div class="exo-item"><label for="t3"><span class="crit p">P4</span> Test 3, fonctionnel : une règle métier de GESCOM.</label><textarea id="t3" data-q="t3" style="min-height:190px"></textarea></div>
+<div class="exo-item"><label for="t4"><span class="crit p">P4</span> Test 4, fonctionnel : vérifie un total de deux façons différentes.</label><textarea id="t4" data-q="t4" style="min-height:190px"></textarea></div>
+<div class="exo-item"><label for="t5"><span class="crit p">P4</span> Test 5, non fonctionnel : performance, sécurité ou migration.</label><textarea id="t5" data-q="t5" style="min-height:190px"></textarea></div>
+<div class="exo-item"><label for="t6"><span class="crit m">M4</span> Évalue l'efficacité de tes cinq tests : ce qu'ils couvrent, ce qui pourrait leur échapper, et le choix de données le plus utile.</label><textarea id="t6" data-q="t6" style="min-height:170px"></textarea></div>
+<p>Rends un seul document par binôme : PDF, Word ou fichier <code>.sql</code> commenté.</p>
 
 <div class="note"><strong class="boxlab">À retenir</strong><p>Pour réunir tous tes tests dans un seul document, suis <a href="LO3_Dossier_De_Tests.html">le dossier de tests, pas à pas</a>.</p></div>
 <h2 id="exos">Exercices</h2>
-<div class="exo-item"><label for="e1"><span class="crit p">P4</span> Classe : a) vérifier que <code>email</code> est UNIQUE, b) 200 connexions en même temps, c) le total d'une facture, d) les données passées d'Excel à MySQL, e) l'accès aux salaires.</label><textarea id="e1" data-q="e1" style="min-height:110px"></textarea></div>
+<div class="exo-item"><label for="e1"><span class="crit p">P4</span> Classe : a) vérifier que <code>email</code> est UNIQUE, b) 200 connexions en même temps, c) le total d'une facture, d) les données passées d'Excel à MySQL, e) l'accès aux salaires.</label><textarea id="e1" data-q="e1" style="min-height:110px"></textarea></div>
 <div class="exo-item"><label for="e2"><span class="crit p">P4</span> Pour une commande en ligne, écris un scénario positif, un négatif, un de performance et un de charge, avec le résultat attendu.</label><textarea id="e2" data-q="e2" style="min-height:150px"></textarea></div>
-<div class="exo-item"><label for="e3"><span class="crit p">P4</span> Élabore les cas de test de la fonction « ajouter une tâche » d'une application de liste de tâches : au moins six, dont trois négatifs.</label><textarea id="e3" data-q="e3" style="min-height:150px"></textarea></div>
-<div class="exo-item"><label for="e4"><span class="crit m">M4</span> TC_DB_03 réussit. Un camarade conclut : « les transactions marchent ». Que n'a-t-on pas testé ?</label><textarea id="e4" data-q="e4" style="min-height:130px"></textarea></div>
-<div class="exo-item"><label for="e5"><span class="crit d">D2</span> La vitesse est bonne avec un index, mais chaque ajout devient un peu plus lent. Comment décides-tu quels index garder ?</label><textarea id="e5" data-q="e5" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit p">P4</span> Élabore les cas de test de la fonction « ajouter une tâche » d'une application de liste de tâches : au moins six, dont trois négatifs.</label><textarea id="e3" data-q="e3" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="e4"><span class="crit m">M4</span> TC_DB_03 réussit. Un camarade conclut : « les transactions marchent ». Que n'a-t-on pas testé ?</label><textarea id="e4" data-q="e4" style="min-height:130px"></textarea></div>
+<div class="exo-item"><label for="e5"><span class="crit d">D2</span> La vitesse est bonne avec un index, mais chaque ajout devient un peu plus lent. Comment décides-tu quels index garder ?</label><textarea id="e5" data-q="e5" style="min-height:150px"></textarea></div>
 <h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/software-testing/software-testing-database-testing/" lang="en">Database Testing</a><br><a href="https://www.geeksforgeeks.org/software-testing/difference-between-test-scenario-and-test-case/" lang="en">Test Scenario vs Test Case</a><br><a href="https://www.geeksforgeeks.org/software-engineering/performance-testing-software-testing/" lang="en">Performance Testing</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/database-testing" lang="en">Database Testing</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
 <p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
 <label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">

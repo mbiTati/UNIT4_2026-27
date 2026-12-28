@@ -37,6 +37,23 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
 </style>
 </head>
 <body style="--accent:#8FB4F0" data-page="LO2.1">
@@ -53,10 +70,10 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Cassandra</td><td>Écriture massive sur beaucoup de serveurs</td><td>Pas de jointure</td><td>Mesures, objets connectés</td></tr>
 <tr><td>Elasticsearch (suite ELK)</td><td>Recherche de texte et analyse de journaux</td><td>Ne remplace pas la base principale</td><td>Moteur de recherche, surveillance</td></tr>
 <tr><td>SQLite</td><td>Un seul fichier, aucune installation</td><td>Peu d'écritures simultanées, pas de comptes</td><td>Application mobile, prototype</td></tr></table></div>
-<p>Compare toujours selon les mêmes critères : coût, volume, nombre d'utilisateurs, compétences de l'équipe, sécurité, système d'exploitation, durée de support. Vérifie aussi la version : MySQL 8.0 n'est plus maintenu depuis avril 2026, la version à support long est <strong>MySQL 8.4 LTS</strong>.</p>
+<p>Compare toujours selon les mêmes critères : coût, volume, nombre d'utilisateurs, compétences de l'équipe, sécurité, système d'exploitation, durée de support. Vérifie aussi la version : MySQL 8.0 n'est plus maintenu depuis avril 2026, la version à support long est <strong>MySQL 8.4 LTS</strong>.</p>
 
 <h2 id="devoptions">Choisir les outils de développement<span class="ec" title="Examiner les options de développement logiciel">EC 2.2</span></h2>
-<div class="tw"><table><tr><th>Besoin</th><th>Options</th><th>Pour qui ?</th></tr>
+<div class="tw"><table><tr><th>Besoin</th><th>Options</th><th>Pour qui ?</th></tr>
 <tr><td>Administrer et écrire du SQL</td><td>HeidiSQL (léger), MySQL Workbench (modèle visuel), phpMyAdmin (navigateur)</td><td>Développeur, administrateur</td></tr>
 <tr><td>Interface sans code</td><td>phpMyAdmin et vues SQL, Metabase, Microsoft Access, Retool</td><td>Prototype, utilisateur interne</td></tr>
 <tr><td>Interface codée</td><td>PHP et Bootstrap, Java (JDBC), Python (Flask)</td><td>Client final</td></tr>
@@ -76,7 +93,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <h3>Tous les types utiles, par famille</h3>
 <div class="tw"><table><tr><th>Famille</th><th>Types</th><th>À retenir</th></tr>
 <tr><td>Entiers</td><td><code>TINYINT</code>, <code>SMALLINT</code>, <code>INT</code>, <code>BIGINT</code></td><td>Jusqu'à 127, 32 767, 2,1 milliards, puis bien plus. <code>UNSIGNED</code> interdit le négatif.</td></tr>
-<tr><td>Décimaux</td><td><code>DECIMAL(10,2)</code>, <code>FLOAT</code>, <code>DOUBLE</code></td><td><code>DECIMAL</code> est exact. Les deux autres sont approchés : pour des mesures, jamais pour de l'argent.</td></tr>
+<tr><td>Décimaux</td><td><code>DECIMAL(10,2)</code>, <code>FLOAT</code>, <code>DOUBLE</code></td><td><code>DECIMAL</code> est exact. Les deux autres sont approchés : pour des mesures, jamais pour de l'argent.</td></tr>
 <tr><td>Textes</td><td><code>CHAR</code>, <code>VARCHAR</code>, <code>TEXT</code></td><td>Longueur fixe, longueur variable, long texte</td></tr>
 <tr><td>Temps</td><td><code>DATE</code>, <code>TIME</code>, <code>DATETIME</code>, <code>TIMESTAMP</code>, <code>YEAR</code></td><td><code>TIMESTAMP</code> tient compte du fuseau horaire et s'arrête en 2038. <code>YEAR</code> commence en 1901.</td></tr>
 <tr><td>Logique et listes</td><td><code>BOOLEAN</code>, <code>ENUM</code></td><td><code>BOOLEAN</code> est un <code>TINYINT(1)</code></td></tr>
@@ -87,8 +104,8 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 
 <h2 id="create">Écrire le script de création<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
 <h3>La méthode, étape par étape</h3>
-<ol><li>Crée la base avec <code>utf8mb4</code>, pour accepter tous les accents.</li><li>Écris les tables sans clé étrangère.</li><li>Pour chaque ligne du MPD, écris une colonne : nom, type, obligatoire ou non.</li><li>Ajoute la clé primaire, puis les règles : <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code>.</li><li>Écris les tables enfants avec leurs clés étrangères.</li><li>Exécute, corrige, et relance <strong>tout</strong> le script depuis le début.</li></ol>
-<p>Règle d'or : <strong>les tables parentes avant les tables enfants</strong>. Une clé étrangère ne peut pas désigner une table qui n'existe pas encore.</p>
+<ol><li>Crée la base avec <code>utf8mb4</code>, pour accepter tous les accents.</li><li>Écris les tables sans clé étrangère.</li><li>Pour chaque ligne du MPD, écris une colonne : nom, type, obligatoire ou non.</li><li>Ajoute la clé primaire, puis les règles : <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code>.</li><li>Écris les tables enfants avec leurs clés étrangères.</li><li>Exécute, corrige, et relance <strong>tout</strong> le script depuis le début.</li></ol>
+<p>Règle d'or : <strong>les tables parentes avant les tables enfants</strong>. Une clé étrangère ne peut pas désigner une table qui n'existe pas encore.</p>
 <pre class="code" tabindex="0"><b>CREATE</b> <b>DATABASE</b> bibliotheque
   CHARACTER <b>SET</b> utf8mb4 COLLATE utf8mb4_unicode_ci;
 <b>USE</b> bibliotheque;
@@ -150,7 +167,7 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td><code>SET NULL</code></td><td>Le lien est vidé</td><td>Utile si le lien est facultatif</td></tr></table></div>
 
 <h2 id="relier">Relier le code aux données<span class="ec" title="Implémenter le modèle physique et relier le code aux données">EC 2.3</span></h2>
-<p>L'application ouvre une connexion, envoie une requête et reçoit des lignes. Exemple en PHP avec PDO :</p>
+<p>L'application ouvre une connexion, envoie une requête et reçoit des lignes. Exemple en PHP avec PDO :</p>
 <pre class="code" tabindex="0">&lt;?php
 $pdo = new PDO(
   "mysql:host=localhost;dbname=bibliotheque;charset=utf8mb4",
@@ -162,30 +179,30 @@ $req-&gt;execute([$_GET["genre"] ?? "Roman"]);
 foreach ($req as $ligne) {
   echo htmlspecialchars($ligne["titre"]), " (", $ligne["annee_pub"], ")&lt;br&gt;";
 }</pre>
-<p>Le <code>?</code> est un paramètre : la valeur voyage séparément de la requête. C'est ce qui protège des injections SQL.</p>
+<p>Le <code>?</code> est un paramètre : la valeur voyage séparément de la requête. C'est ce qui protège des injections SQL.</p>
 
-<h2 id="stockage">Où sont stockées les données ?<span class="ec" title="Stockage des données : interne, externe, cloud">EC 2.4</span></h2>
+<h2 id="stockage">Où sont stockées les données ?<span class="ec" title="Stockage des données : interne, externe, cloud">EC 2.4</span></h2>
 <div class="tw"><table><tr><th>Stockage</th><th>Exemples</th><th>Avantage</th><th>Risque</th></tr>
 <tr><td>Interne</td><td>Disque SSD du serveur, mémoire vive pour le cache</td><td>Rapide, sous contrôle</td><td>Une panne ou un incendie touche tout</td></tr>
 <tr><td>Externe local</td><td>NAS, disque USB, bande</td><td>Bonne copie de sauvegarde</td><td>Vol, oubli, accès non chiffré</td></tr>
 <tr><td>Cloud</td><td>Amazon RDS, Azure Database, Infomaniak, Supabase</td><td>Disponible partout, capacité ajustable</td><td>Coût récurrent, dépendance, pays d'hébergement</td></tr></table></div>
 <h3>Trois formes de cloud</h3>
-<div class="tw"><table><tr><th>Forme</th><th>Qui gère quoi ?</th><th>Exemple</th></tr>
+<div class="tw"><table><tr><th>Forme</th><th>Qui gère quoi ?</th><th>Exemple</th></tr>
 <tr><td>Serveur loué (IaaS)</td><td>Tu installes et tu maintiens MySQL toi-même</td><td>Machine virtuelle</td></tr>
 <tr><td>Base gérée (PaaS, DBaaS)</td><td>Le fournisseur s'occupe des mises à jour et des sauvegardes</td><td>Amazon RDS, Azure Database for MySQL</td></tr>
 <tr><td>Application complète (SaaS)</td><td>Tu utilises, sans voir la base</td><td>Un logiciel de gestion en ligne</td></tr></table></div>
 <p>Un cloud peut être <strong>public</strong> (partagé entre clients), <strong>privé</strong> (réservé à une organisation) ou <strong>hybride</strong> (les deux ensemble).</p>
 <p>Dans MySQL, le moteur <strong>InnoDB</strong> range les tables dans des fichiers sur le disque et garde les pages les plus utilisées en mémoire. Il gère les transactions et les clés étrangères, ce que l'ancien moteur MyISAM ne fait pas.</p>
-<p>Un gros fichier (photo, PDF) se stocke en général hors de la base : la table ne garde que son chemin ou son adresse.</p>
+<p>Un gros fichier (photo, PDF) se stocke en général hors de la base : la table ne garde que son chemin ou son adresse.</p>
 
-<div class="note"><strong class="boxlab">À retenir</strong><p>Neuf tables, étape par étape, avec l'ajout et la modification de colonnes : <a href="LO2_MPD_Pas_A_Pas.html">application guidée du MPD</a>.</p></div>
+<div class="note"><strong class="boxlab">À retenir</strong><p>Neuf tables, étape par étape, avec l'ajout et la modification de colonnes : <a href="LO2_MPD_Pas_A_Pas.html">application guidée du MPD</a>.</p></div>
 <h2 id="exos">Exercices</h2>
-<div class="exo-item"><label for="e1"><span class="crit p">P2</span> Range ces tables dans l'ordre de création et justifie : FACTURE (client#), CLIENT (localite#), LIGNE (facture#, produit#), PRODUIT, LOCALITE. Quel est l'ordre pour les supprimer ?</label><textarea id="e1" data-q="e1" style="min-height:140px"></textarea></div>
-<div class="exo-item"><label for="e2"><span class="crit p">P2</span> Écris le <code>CREATE TABLE</code> d'une table <code>reservation</code> pour la bibliothèque : identifiant, livre, emprunteur, date de demande, statut (en attente, servie, annulée).</label><textarea id="e2" data-q="e2" style="min-height:160px"></textarea></div>
-<div class="exo-item"><label for="e3"><span class="crit p">P3</span> Trouve les quatre erreurs : <code>CREATE TABLE produit (ref INT, prix FLOAT, nom VARCHAR, npa INT, PRIMARY KEY id);</code></label><textarea id="e3" data-q="e3" style="min-height:90px"></textarea></div>
+<div class="exo-item"><label for="e1"><span class="crit p">P2</span> Range ces tables dans l'ordre de création et justifie : FACTURE (client#), CLIENT (localite#), LIGNE (facture#, produit#), PRODUIT, LOCALITE. Quel est l'ordre pour les supprimer ?</label><textarea id="e1" data-q="e1" style="min-height:140px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P2</span> Écris le <code>CREATE TABLE</code> d'une table <code>reservation</code> pour la bibliothèque : identifiant, livre, emprunteur, date de demande, statut (en attente, servie, annulée).</label><textarea id="e2" data-q="e2" style="min-height:160px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit p">P3</span> Trouve les quatre erreurs : <code>CREATE TABLE produit (ref INT, prix FLOAT, nom VARCHAR, npa INT, PRIMARY KEY id);</code></label><textarea id="e3" data-q="e3" style="min-height:90px"></textarea></div>
 <div class="exo-item"><label for="e4"><span class="crit m">M2</span> Pour chaque clé étrangère de ta table <code>reservation</code>, choisis CASCADE, RESTRICT ou SET NULL et justifie.</label><textarea id="e4" data-q="e4" style="min-height:90px"></textarea></div>
 <div class="exo-item"><label for="e5"><span class="crit d">D2</span> La bibliothèque hésite entre un serveur dans ses locaux et une base dans le cloud. Compare selon quatre critères et recommande.</label><textarea id="e5" data-q="e5" style="min-height:130px"></textarea></div>
-<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Écris ton script de création avec commentaires, dans le bon ordre. Il doit pouvoir être relancé depuis zéro sans erreur sur un autre ordinateur : fais-le essayer par un autre groupe.</p></div>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Écris ton script de création avec commentaires, dans le bon ordre. Il doit pouvoir être relancé depuis zéro sans erreur sur un autre ordinateur : fais-le essayer par un autre groupe.</p></div>
 <h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/sql/choosing-the-right-data-storage-solutions-sql-vs-nosql/" lang="en">Choosing the Right Data Storage: SQL vs NoSQL</a><br><a href="https://www.geeksforgeeks.org/sql/sql-ddl-dql-dml-dcl-tcl-commands/" lang="en">DDL, DQL, DML, DCL and TCL commands</a><br><a href="https://www.geeksforgeeks.org/devops/public-cloud-vs-private-cloud-vs-hybrid-cloud/" lang="en">Public, Private and Hybrid Cloud</a></td></tr><tr><td><strong>TpointTech</strong></td><td><a href="https://www.tpointtech.com/how-to-create-index-in-mysql" lang="en">How to Create Index in MySQL</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/mysql/mysql_create_table.asp" lang="en">MySQL CREATE TABLE</a><br><a href="https://www.w3schools.com/mysql/mysql_constraints.asp" lang="en">MySQL Constraints</a><br><a href="https://www.w3schools.com/mysql/mysql_foreignkey.asp" lang="en">MySQL FOREIGN KEY</a><br><a href="https://www.w3schools.com/php/php_mysql_select.asp" lang="en">PHP MySQL Select Data</a></td></tr></table></div><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
 <p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
 <label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
