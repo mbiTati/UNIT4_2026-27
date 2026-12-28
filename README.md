@@ -19,6 +19,7 @@ Site de cours de l'Unité 4 (Pearson BTEC HND Computing, A/618/7400), École Sch
 - `sportconnect_dossier_eleve.docx`, `sportconnect_inscriptions.csv` : cas pratique SportConnect
 - `assets/quiz-questions.js` : questions du quiz
 - `Jeux.html`, `Jeu_…` : 34 jeux, rangés par point du référentiel (scripts dans `assets/jeux/`)
+- `LO2_Labo_Anime.html` : labo SQL animé, 30 exercices (scripts dans `assets/labo-anime/`)
 - `assets/` : scripts du labo SQL et des ateliers
 
 ## Ajouter une page
