@@ -1,13 +1,13 @@
 /* Labo SQL animé. Toutes les classes commencent par la- pour ne rien changer d'autre dans la page. */
-.la{--v:1;font-variant-ligatures:none;--bleu:#16294D;--vert:#0F766E;--clair:#DDF3EF;--or:#B26A00;--orc:#FDF1DD;--ko:#B3261E;--koc:#FCE8E6;--trait:#DFE4E8;--gris:#566270;--mono:'JetBrains Mono',Consolas,monospace;container-type:inline-size;margin:22px 0;font-size:15px;line-height:1.5;color:#12161C}
-.la *{box-sizing:border-box}.la p{margin:0;max-width:none}
+.la{--v:1;--bleu:#16294D;--vert:#0F766E;--clair:#DDF3EF;--or:#B26A00;--orc:#FDF1DD;--ko:#B3261E;--koc:#FCE8E6;--trait:#DFE4E8;--gris:#566270;--mono:'JetBrains Mono',Consolas,monospace;container-type:inline-size;margin:22px 0;font-size:15px;line-height:1.5;color:#12161C}
+.la *{box-sizing:border-box;font-variant-ligatures:none!important}.la p{margin:0;max-width:none}
 .la-cadre{display:grid;gap:18px}
 .la button{font:500 15px/1.2 'DM Sans',system-ui,sans-serif;min-height:44px;padding:10px 16px;border:1px solid var(--vert);background:#fff;color:var(--vert);border-radius:4px;cursor:pointer}
 .la button:hover{background:var(--clair)}.la button.pr{background:var(--vert);color:#fff}.la button.pr:hover{background:#0D5E57}.la button:disabled{opacity:.45;cursor:default}
 .la select{width:auto;min-height:44px;padding:8px 10px;font:15px 'DM Sans',system-ui,sans-serif}
 .la-barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.la-barre label,.la-ctl label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gris)}
 .la-ed{min-width:0}.la-ed>label{display:block;font-weight:700;margin-bottom:6px}
-.la textarea{font-variant-ligatures:none;display:block;width:100%;min-height:190px;background:#101C33;color:#E4EBF5;border:2px solid #101C33;border-radius:5px;padding:14px 16px;font:15px/1.6 var(--mono);resize:vertical;tab-size:2;white-space:pre;overflow:auto}
+.la textarea{display:block;width:100%;min-height:190px;background:#101C33;color:#E4EBF5;border:2px solid #101C33;border-radius:5px;padding:14px 16px;font:15px/1.6 var(--mono);resize:vertical;tab-size:2;white-space:pre;overflow:auto}
 .la textarea::selection{background:#B3261E;color:#fff}.la textarea.err{border-color:var(--ko)}
 .la-aide{font-size:14px;color:var(--gris);margin-top:8px!important}
 /* scène */
