@@ -2,87 +2,87 @@
 window.QUIZ_POINTS = {
  "1.1": {
   "nom": "Bases relationnelles et non relationnelles : principes et usages",
-  "lien": "Point_1_1.html#redondance"
+  "lien": "Point_1_1.html"
  },
  "1.2": {
   "nom": "Rôle des bases de données : back-end, e-commerce, data mining, blockchain",
-  "lien": "Point_1_2.html#backend"
+  "lien": "Point_1_2.html"
  },
  "1.3": {
   "nom": "Déterminer les exigences utilisateur et système",
-  "lien": "Point_1_3.html#exigences"
+  "lien": "Point_1_3.html"
  },
  "1.4": {
   "nom": "Outils et techniques de conception relationnelle",
-  "lien": "Point_1_4.html#outils"
+  "lien": "Point_1_4.html"
  },
  "1.5": {
   "nom": "Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN",
-  "lien": "Point_1_3.html#dictionnaire"
+  "lien": "Point_1_5.html"
  },
  "1.6": {
   "nom": "Conception de l'intégrité, des validations, de la sécurité, des contrôles et de l'interface",
-  "lien": "Point_1_6.html#integrite"
+  "lien": "Point_1_6.html"
  },
  "1.7": {
   "nom": "Conception des sorties selon les besoins utilisateur",
-  "lien": "Point_1_7.html#sorties"
+  "lien": "Point_1_7.html"
  },
  "1.8": {
   "nom": "Aperçu des bases orientées objet et de leurs outils de conception",
-  "lien": "Point_1_8.html#objet"
+  "lien": "Point_1_8.html"
  },
  "2.1": {
   "nom": "Choisir le SGBD et la plateforme",
-  "lien": "LO2_1_Du_MPD_Au_SQL.html#plateforme"
+  "lien": "Point_2_1.html"
  },
  "2.2": {
   "nom": "Examiner les options de développement logiciel",
-  "lien": "LO2_1_Du_MPD_Au_SQL.html#devoptions"
+  "lien": "Point_2_2.html"
  },
  "2.3": {
   "nom": "Implémenter le modèle physique et relier le code aux données",
-  "lien": "LO2_1_Du_MPD_Au_SQL.html#types"
+  "lien": "Point_2_3.html"
  },
  "2.4": {
   "nom": "Stockage des données : interne, externe, cloud",
-  "lien": "LO2_1_Du_MPD_Au_SQL.html#stockage"
+  "lien": "Point_2_4.html"
  },
  "2.5": {
   "nom": "Mettre en œuvre la sécurité dans la base",
-  "lien": "LO2_Labo_SQL.html#contraintes"
+  "lien": "Point_2_5.html"
  },
  "2.6": {
   "nom": "Contrôles de saisie : masques, listes déroulantes, boutons d'option",
-  "lien": "LO2_3_Interfaces_Et_Rapports.html#controles"
+  "lien": "Point_2_6.html"
  },
  "2.7": {
   "nom": "Exigences d'interface : fonctionnalité, fiabilité, cohérence, performance, accessibilité",
-  "lien": "LO2_3_Interfaces_Et_Rapports.html#exigencesui"
+  "lien": "Point_2_7.html"
  },
  "2.8": {
   "nom": "Interfaces reliées à d'autres systèmes, par exemple web",
-  "lien": "LO2_3_Interfaces_Et_Rapports.html#codeform"
+  "lien": "Point_2_8.html"
  },
  "2.9": {
   "nom": "Requêtes complexes multi-tables, fonctions et formules",
-  "lien": "LO2_2_Requetes_SQL.html#langages"
+  "lien": "Point_2_9.html"
  },
  "2.10": {
   "nom": "Maintenance : insertions, mises à jour, suppressions, sauvegarde et restauration",
-  "lien": "LO2_Labo_SQL.html#labo"
+  "lien": "Point_2_10.html"
  },
  "2.11": {
   "nom": "Rapports système, générateurs de rapports, tableaux de bord",
-  "lien": "LO2_2_Requetes_SQL.html#gestion"
+  "lien": "Point_2_11.html"
  },
  "2.12": {
   "nom": "Permissions, droits d'accès, réseau, emplacement physique, multi-tenant, chiffrement",
-  "lien": "LO2_Tableau_De_Bord_Pas_A_Pas.html#compte"
+  "lien": "Point_2_12.html"
  },
  "2.13": {
   "nom": "RGPD, transferts transfrontaliers et lois d'autres pays",
-  "lien": "LO2_4_Securite_Maintenance_RGPD.html#rgpd"
+  "lien": "Point_2_13.html"
  },
  "3.1": {
   "nom": "Identifier les éléments à tester et les données de test",

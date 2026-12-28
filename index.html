@@ -1448,88 +1448,193 @@ const ROUTES = [
     status: "ready"
   },
 
-  /* ── LO2 ── */
+  /* ── LO2 : généré par accueil.py ── */
   {
-    title:  "1. Créer la base : du modèle physique au SQL",
-    desc:   "Choix des outils, types, contraintes, script complet, stockage et cloud.",
-    href:   "LO2_1_Du_MPD_Au_SQL.html",
+    title:  "Commence ici : le plan de LO2",
+    desc:   "Du serveur vide à une base remplie, interrogée, protégée et reliée à un écran. Chaque point a son cours, son jeu et ses exercices.",
+    href:   "Parcours_LO2.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "Pas à pas : du MLD au MPD et au script",
-    desc:   "Types, ordre de création, index, contrôles et évolution des tables.",
-    href:   "LO2_MPD_Pas_A_Pas.html",
+    title:  "2.1 · Choisir le SGBD et la plateforme",
+    desc:   "MySQL n'est pas une fenêtre, c'est un serveur. Comprends-le, installe-le, puis compare-le aux autres.",
+    href:   "Point_2_1.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "2. Interroger la base",
-    desc:   "Filtres, jointures, regroupements, fonctions, sous-requêtes et vues.",
-    href:   "LO2_2_Requetes_SQL.html",
+    title:  "2.2 · Choisir ses outils de développement",
+    desc:   "Avec ou sans code ? La bonne réponse dépend du client, de son budget et de ses règles.",
+    href:   "Point_2_2.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "Labo SQL : 18 défis",
-    desc:   "Écris et exécute tes requêtes dans le navigateur, avec correction immédiate.",
+    title:  "2.3 · Créer la base : du modèle au script",
+    desc:   "CREATE DATABASE, puis les tables une par une, dans le bon ordre. C'est ici que ton dessin devient vrai.",
+    href:   "Point_2_3.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.3 · Relier le code aux données",
+    desc:   "Une page web n'est pas une base. Suis une valeur, du clic jusqu'à la ligne, puis écris les vingt lignes qui les relient.",
+    href:   "Point_2_3_Relier.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.4 · Où ranger les données ?",
+    desc:   "Un disque, un NAS, un nuage. Que reste-t-il après une panne, un vol ou un incendie ?",
+    href:   "Point_2_4.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.5 · Mettre la sécurité dans la base",
+    desc:   "Contraintes, comptes, mots de passe et requêtes préparées. Tu attaques ta propre base pour apprendre à la défendre.",
+    href:   "Point_2_5.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.6 · Guider la saisie : masques, listes, boutons",
+    desc:   "Une bonne question évite dix corrections. Choisis le bon contrôle pour chaque donnée.",
+    href:   "Point_2_6.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.7 · Une interface qui marche pour tout le monde",
+    desc:   "Fonctionnalité, fiabilité, cohérence, performance, accessibilité : cinq mots, et une preuve pour chacun.",
+    href:   "Point_2_7.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.8 · Relier la base à d'autres systèmes",
+    desc:   "Un site, un téléphone, la comptabilité, un service de paiement. Chacun parle à la base, jamais n'importe comment.",
+    href:   "Point_2_8.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.9 · Écrire ses requêtes : lire, filtrer, trier",
+    desc:   "Tu poses une question en français, la base répond. Commence avec une seule table et devine le résultat avant de lancer.",
+    href:   "Point_2_9.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.9 · Écrire ses requêtes : les jointures",
+    desc:   "Les noms sont dans une table, les titres dans une autre. Une jointure suit la clé étrangère et réunit les lignes.",
+    href:   "Point_2_9_Jointures.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.9 · Écrire ses requêtes : compter, calculer, décider",
+    desc:   "Une liste de prêts ne dit rien à la direction. Un total, une moyenne ou un classement aide à décider.",
+    href:   "Point_2_9_Regrouper.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.10 · Faire vivre la base : ajouter, modifier, sauvegarder",
+    desc:   "Une base change tous les jours. Apprends à la modifier sans trembler, et à revenir en arrière.",
+    href:   "Point_2_10.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.11 · Rapports et tableaux de bord",
+    desc:   "Un bon chiffre déclenche une action. Construis la chaîne complète, de la table à la décision.",
+    href:   "Point_2_11.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.12 · Qui a le droit de faire quoi ?",
+    desc:   "Droits, chiffrement, réseau et salle des serveurs. Chacun reçoit ce dont il a besoin, et rien de plus.",
+    href:   "Point_2_12.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "2.13 · Protéger les personnes : LPD, RGPD et frontières",
+    desc:   "Derrière chaque ligne, il y a quelqu'un. La loi te demande de savoir ce que tu gardes, pourquoi et jusqu'à quand.",
+    href:   "Point_2_13.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Immersion SportConnect 2 : construire",
+    desc:   "Le modèle est signé. Maintenant, le club veut une base qui marche, avec ses vrais membres dedans, et cinq réponses.",
+    href:   "Immersion_LO2.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Entraînement : Labo SQL : 18 défis dans ton navigateur",
+    desc:   "Écris une vraie requête, lance-la, vois le résultat. Rien à installer et rien ne peut être cassé.",
     href:   "LO2_Labo_SQL.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "Cas GESCOM : 44 requêtes",
-    desc:   "Importateur de vélos : filtres, calculs, regroupements, jointures et sous-requêtes.",
+    title:  "Entraînement : Du MLD au MPD, puis au script, pas à pas",
+    desc:   "La grande bibliothèque devient une vraie base MySQL : neuf tables, créées, remplies, vérifiées et modifiées.",
+    href:   "LO2_MPD_Pas_A_Pas.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Entraînement : Cas GESCOM : 44 requêtes",
+    desc:   "La gestion commerciale d'un importateur de vélos : clients, articles, commandes, livraisons et factures.",
     href:   "LO2_Exercices_GESCOM.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "Aller plus loin en SQL",
-    desc:   "UNION, ANY, ALL, procédures, fonctions et déclencheurs.",
+    title:  "Entraînement : Aller plus loin en SQL",
+    desc:   "Combiner des résultats, comparer à une liste, automatiser avec des procédures et des déclencheurs.",
     href:   "LO2_5_SQL_Avance.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "6. Analyser les données",
-    desc:   "Fonctions, WITH, classements, cumuls, totaux et rapport de direction.",
+    title:  "Entraînement : Analyser les données : classements, évolutions, totaux",
+    desc:   "Les fonctions, WITH, les classements et les cumuls : tout ce qu'il faut pour écrire un vrai rapport de direction.",
     href:   "LO2_6_SQL_Analyse.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "3. Formulaires, contrôles et rapports",
-    desc:   "Masques, listes, boutons d'option, lien avec le web, tableaux de bord.",
-    href:   "LO2_3_Interfaces_Et_Rapports.html",
-    tag:    "LO2",
-    status: "ready"
-  },
-  {
-    title:  "Pas à pas : un tableau de bord",
-    desc:   "De la décision à l'écran, avec Metabase ou Power BI.",
-    href:   "LO2_Tableau_De_Bord_Pas_A_Pas.html",
-    tag:    "LO2",
-    status: "ready"
-  },
-  {
-    title:  "Pas à pas : application web sur GESCOM",
-    desc:   "Connexion, tables, ajout, modification, suppression et requêtes en PHP.",
+    title:  "Entraînement : Construire une application web sur GESCOM, pas à pas",
+    desc:   "Connexion, liste des tables, affichage, ajout, modification, suppression et requêtes SQL. Neuf étapes, un test après chacune.",
     href:   "LO2_Application_PHP_GESCOM.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "4. Maintenir et protéger la base",
-    desc:   "CRUD, transactions, sauvegarde, droits, chiffrement, RGPD et LPD.",
-    href:   "LO2_4_Securite_Maintenance_RGPD.html",
+    title:  "Entraînement : Maintenir la base, pas à pas",
+    desc:   "Importer un fichier, faire évoluer une table, revenir à la minute avant l'accident, programmer les tâches et tenir un journal.",
+    href:   "LO2_Maintenance_Pas_A_Pas.html",
     tag:    "LO2",
     status: "ready"
   },
   {
-    title:  "Pas à pas : maintenir la base",
-    desc:   "Import CSV, restauration à la minute, tâches automatiques, journal.",
-    href:   "LO2_Maintenance_Pas_A_Pas.html",
+    title:  "Entraînement : Construire un tableau de bord, pas à pas",
+    desc:   "De la question de la direction à l'écran partagé, avec Metabase ou Power BI.",
+    href:   "LO2_Tableau_De_Bord_Pas_A_Pas.html",
+    tag:    "LO2",
+    status: "ready"
+  },
+  {
+    title:  "Entraînement : Les bases de données à importer",
+    desc:   "Chaque semaine a sa base. Télécharge le script, exécute-le, et tu peux commencer à écrire tes requêtes.",
+    href:   "Bases_De_Donnees.html",
     tag:    "LO2",
     status: "ready"
   },
