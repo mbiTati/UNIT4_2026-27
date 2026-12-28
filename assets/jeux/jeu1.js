@@ -81,8 +81,13 @@
       if (c.classList.contains("plein")) return;
       if (p.dataset.piece !== c.dataset.cible) { Jeu.points(-1); Jeu.secoue(c); Jeu.dire("« " + p.textContent + " » ne convient pas ici. Repense à ce que tu as fait dans le placard.", "ko"); return; }
       c.classList.add("plein"); c.querySelector(".trou").textContent = p.textContent; Jeu.secoue(c, "oui"); p.remove(); Jeu.points(2); reste--;
-      if (reste) Jeu.dire("Exact.", "ok"); else { Jeu.dire("Tu as les six mots de base. Tout le cours s'appuie dessus.", "ok"); Jeu.suite("Voir mon score"); }
+      if (reste) Jeu.dire("Exact.", "ok"); else { Jeu.dire("Tu as les six mots de base. Tout le cours s'appuie dessus.", "ok"); Jeu.suite("Choisir sa base"); }
     });
   }
-  Jeu.init({ id: "placard", manches: ["Trier", "Étiqueter", "Relier", "Nommer"], jouer: [trier, etiqueter, relier, numerique], max: 36, fin: "Le placard est rangé", debut: "Glisse un objet, ou touche-le puis touche l'endroit où le poser." });
+
+  /* ---------- 5. Tables ou autre chose ? ---------- */
+  var choisir = Manches.tapis({ titre: "Toutes les données aiment-elles les tables ?", intro: "Ton placard est relationnel : des tables reliées par des clés. D'autres bases rangent autrement. Trouve le meilleur rangement pour chaque client.", suite: "Voir mon score", aide: "Même forme et zéro erreur permise ? Fiches toutes différentes ? Une seule clé à retrouver très vite ? Ou surtout des liens ?",
+    bacs: [["r", "Relationnelle", "Tables reliées, tout doit être exact"], ["d", "Document", "Des fiches de formes différentes"], ["k", "Clé/valeur", "Une clé, une réponse, très vite"], ["g", "Graphe", "Les liens comptent plus que les fiches"]],
+    items: [["Les factures et les paiements d'un magasin", "r", "De l'argent : il faut des transactions et des données exactes."], ["Les inscriptions et les notes d'une école", "r", "Élèves, cours et notes ont une forme fixe et sont reliés."], ["Un catalogue où un livre, un vélo et un parfum ont des caractéristiques très différentes", "d", "Chaque fiche a ses propres champs : un document JSON convient bien."], ["Des articles de blog avec textes, images et vidéos dans n'importe quel ordre", "d", "La forme change d'un article à l'autre."], ["La session d'un visiteur, gardée 30 minutes", "k", "On demande une clé, on reçoit une valeur."], ["Un résultat calculé, gardé en mémoire pour ne pas le refaire", "k", "C'est un cache : rapide, et on peut le perdre sans drame."], ["Les amis des amis de tes amis", "g", "On suit des liens de proche en proche."], ["Des comptes bancaires qui se renvoient de l'argent en cercle", "g", "La fraude se voit dans la forme des liens."]] });
+  Jeu.init({ id: "placard", manches: ["Trier", "Étiqueter", "Relier", "Nommer", "Choisir"], jouer: [trier, etiqueter, relier, numerique, choisir], max: 44, fin: "Le placard est rangé", debut: "Glisse un objet, ou touche-le puis touche l'endroit où le poser." });
 })();

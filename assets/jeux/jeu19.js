@@ -1,0 +1,41 @@
+/* Jeu 19 : rapport sur commande. Partir de la décision, puis choisir les colonnes, le filtre et le tri. */
+(function () {
+  var h = Jeu.h, COL = ["date", "artiste", "salle", "ville", "cachet", "spectateurs"], AUJ = "2027-02-01";
+  var D = [["2026-11-06", "Lou Marais", "Le Ponton", "Vevey", 1200, 240], ["2026-11-14", "Lou Marais", "La Grange", "Nyon", 1500, 410], ["2026-11-20", "Kairn", "Studio 21", "Genève", 900, 165], ["2026-12-04", "Nova Sel", "Théâtre du Quai", "Genève", 2200, 610], ["2027-05-14", "Nova Sel", "La Grange", "Nyon", 2400, null], ["2027-04-30", "Lou Marais", "Théâtre du Quai", "Genève", 1300, null], ["2027-03-12", "Kairn", "Le Ponton", "Vevey", 950, null]];
+  var CMD = [
+    { q: "Nadia, la directrice", t: "« Chaque lundi, je veux voir les concerts qui arrivent, du plus proche au plus lointain. J'ai besoin de la date, de l'artiste et de la salle pour prévenir l'équipe. »", c: ["date", "artiste", "salle"], f: "avenir", s: "date", d: 1, x: "Le premier concert de la liste est celui dont il faut s'occuper ce matin." },
+    { q: "Le comptable", t: "« Quels concerts déjà joués nous ont coûté le plus cher ? Le plus cher en haut. Il me faut la date, l'artiste et le montant. »", c: ["date", "artiste", "cachet"], f: "passe", s: "cachet", d: -1, x: "La réponse est sur la première ligne. Un bon tri évite de chercher." },
+    { q: "Le régisseur", t: "« Où le public est-il venu le plus nombreux ? Donne-moi la salle et le nombre de spectateurs, le plus grand en premier. »", c: ["salle", "spectateurs"], f: "passe", s: "spectateurs", d: -1, x: "Les concerts à venir n'ont pas encore de spectateurs : on les laisse de côté." }];
+  function jour(v) { return v.split("-").reverse().join("."); }
+  function rapport(k) {
+    return function (z) {
+      var c = CMD[k], sel = {}, f = "tous", s = "aucun", sens = 1, fini = false, faux = 0, feuille = h("div.feuille");
+      function groupe(titre, l, fn) { var g = h("div.choix.ligne", l.map(function (o) { return h("button.ghost.mini", { type: "button", clic: function () { if (!fini) { fn(o[0], this, g); dessine(); } } }, o[1]); })); return h("div", h("h3", titre), g); }
+      function seul(b, g) { [].forEach.call(g.children, function (x) { x.classList.add("ghost"); }); b.classList.remove("ghost"); }
+      function dessine() {
+        var cols = COL.filter(function (x) { return sel[x]; }), l = D.filter(function (r) { return f === "tous" || (f === "avenir") === (r[0] > AUJ); }).slice(); if (s !== "aucun") { var i = COL.indexOf(s); l.sort(function (a, b) { return (a[i] < b[i] ? -1 : a[i] > b[i] ? 1 : 0) * sens; }); }
+        feuille.textContent = ""; feuille.append(h("b", "ONDE BLEUE"), h("p.petit", "État au " + jour(AUJ) + " · " + l.length + " ligne(s)"), cols.length ? Jeu.table(cols, l.map(function (r) { return cols.map(function (x) { var v = r[COL.indexOf(x)]; return x === "date" ? jour(v) : x === "cachet" ? v.toFixed(2) : v; }); })) : h("p", "Choisis au moins une colonne."));
+      }
+      var bt = h("button", { type: "button", clic: function () {
+        if (fini) return; var cols = COL.filter(function (x) { return sel[x]; }), trop = cols.filter(function (x) { return c.c.indexOf(x) < 0; }), manque = c.c.filter(function (x) { return !sel[x]; }), m = manque.length ? "Il manque une information demandée. Relis la phrase." : trop.length ? "« " + trop[0] + " » n'a pas été demandé. Une colonne en trop cache la réponse." : f !== c.f ? "Regarde les dates : est-ce que toutes les lignes concernent la question ?" : s !== c.s || sens !== c.d ? "Le contenu est bon, mais la réponse n'est pas en haut. Change le tri." : "";
+        if (m) { faux++; Jeu.points(-1); Jeu.secoue(feuille); Jeu.dire(m, "ko"); return; }
+        fini = true; bt.disabled = true; Jeu.points(faux ? 3 : 4); Jeu.secoue(feuille, "oui"); Jeu.dire(c.q + " a sa réponse. " + c.x, "ok"); if (k + 1 < CMD.length) Jeu.suite("Commande suivante", function () { Jeu.page(rapport(k + 1)); }); else Jeu.suite("Choisir le graphique");
+      } }, "Remettre le rapport");
+      z.append(h("h2", "Commande " + (k + 1) + " : " + c.q), h("p.rg", c.t), h("div.duo", h("div.reglages", groupe("Colonnes", COL.map(function (x) { return [x, x]; }), function (v, b) { sel[v] = !sel[v]; b.classList.toggle("ghost", !sel[v]); }), groupe("Lignes", [["tous", "Tous les concerts"], ["passe", "Déjà joués"], ["avenir", "À venir"]], function (v, b, g) { f = v; seul(b, g); }), groupe("Tri", [["date1", "Date, du plus ancien au plus récent"], ["date-1", "Date, du plus récent au plus ancien"], ["cachet-1", "Cachet, du plus grand au plus petit"], ["cachet1", "Cachet, du plus petit au plus grand"], ["spectateurs-1", "Spectateurs, du plus grand au plus petit"]], function (v, b, g) { sens = /-1$/.test(v) ? -1 : 1; s = v.replace(/-?1$/, ""); seul(b, g); }), h("div.actions", bt)), feuille)); dessine(); Jeu.dire("Nous sommes le " + jour(AUJ) + ". Le rapport change pendant que tu le construis.");
+    };
+  }
+  function graphe(k) {
+    var v = [62, 84, 45, 100, 73], s = "";
+    if (k === "barres") v.forEach(function (y, i) { s += '<rect class="monte" style="animation-delay:' + i * 0.1 + 's" x="' + (24 + i * 50) + '" y="' + (130 - y) + '" width="34" height="' + y + '" fill="#0F766E"/>'; });
+    if (k === "courbe") s = '<path class="corde" pathLength="1" d="M20 112L72 96 124 104 176 60 228 48 270 22" style="stroke:#16294D"/>';
+    if (k === "nombre") s = '<text x="145" y="98" text-anchor="middle" style="font:500 60px var(--mono)">4</text>';
+    return Jeu.svg('<svg viewBox="0 0 290 150" role="img" aria-label="' + k + '"><path d="M14 10v122h266" fill="none" stroke="#8B97A3"' + (k === "nombre" ? ' opacity="0"' : "") + "/>" + s + "</svg>");
+  }
+  function trois() { return h("div.demo.trio", [["A", "nombre"], ["B", "barres"], ["C", "courbe"]].map(function (x) { return h("figure", h("figcaption", "Dessin " + x[0]), graphe(x[1])); })); }
+  Jeu.init({ id: "rapport", minutes: 15, max: 24, fin: "Rapports livrés", manches: ["Quelle sortie ?", "Le rapport", "Le bon dessin"], jouer: [
+    Manches.placer({ titre: "Quelle sortie pour quelle situation ?", intro: "Une sortie, c'est tout ce que le système produit. Chaque carte sert une fois.", unique: true, suite: "Construire un rapport", cartes: ["Message à l'écran", "Liste à l'écran", "Rapport PDF", "Graphique", "Export CSV", "E-mail"], erreur: function (k, i) { return ["La réponse doit arriver tout de suite, à l'endroit du clic.", "On travaille avec toute la journée, à l'écran.", "Il faut un document que l'on garde et que l'on signe.", "Il faut voir une évolution d'un coup d'œil.", "Les chiffres vont repartir dans un autre logiciel.", "La personne n'est pas devant l'écran."][i]; }, lignes: [["Le vendeur vient d'enregistrer une vente. A-t-elle marché ?", "Message à l'écran", "Une réponse immédiate rassure."], ["La programmatrice appelle les salles une par une, toute la matinée", "Liste à l'écran", "Une liste triée se parcourt ligne par ligne."], ["Nadia présente le bilan de l'année à la banque", "Rapport PDF", "Le PDF garde sa mise en page et se conserve."], ["Le public augmente-t-il de mois en mois ?", "Graphique", "Une tendance se voit, elle ne se lit pas dans un tableau."], ["La fiduciaire reprend les cachets dans son tableur", "Export CSV", "Un CSV s'ouvre dans presque tous les logiciels."], ["Un album est épuisé pendant le week-end", "E-mail", "La sortie va chercher la personne."]] }),
+    rapport(0), Manches.questions("Le bon dessin", [
+      { v: trois, t: "Nadia demande : « Le public augmente-t-il au fil des mois ? »", c: ["Dessin A", "Dessin B", "Dessin C"], b: 2, x: "Une courbe montre une évolution dans le temps.", i: "Quel dessin montre une montée dans le temps ?" },
+      { v: trois, t: "Le comptable demande : « Quelle salle rapporte le plus ? »", c: ["Dessin A", "Dessin B", "Dessin C"], b: 1, x: "Des barres comparent des catégories. Triées, elles se lisent encore mieux.", i: "Il faut comparer cinq salles entre elles." },
+      { v: trois, t: "Le vendeur demande : « Combien d'albums sont épuisés aujourd'hui ? »", c: ["Dessin A", "Dessin B", "Dessin C"], b: 0, x: "Un seul chiffre suffit. Le plus simple est souvent le meilleur.", i: "La réponse tient en un seul chiffre." }], "Voir mon score")] });
+})();
