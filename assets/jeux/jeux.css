@@ -128,3 +128,4 @@ button:disabled{cursor:default}.actions button:disabled{opacity:.5}
 @media(prefers-reduced-motion:reduce){.tel,.exige.tombe .balle,.marche .bille,.flux2.mal .trait,.noire.bip{animation:none!important}}
 @media(min-width:1000px){.corresp.double2{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}}
 .colles:empty{display:none}.pointa:nth-child(even){padding-bottom:36px}.axe{height:70px}
+.table2{overflow:clip}
