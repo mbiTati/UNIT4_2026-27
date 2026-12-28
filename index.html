@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unit 4 · Database Design &amp; Development — Présentation</title>
 <meta name="description" content="Unité 4 Database Design &amp; Development — École Schulz Genève, cohorte BI1. Cours, exercices, labo SQL et projet fil rouge.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%2307143D'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --teal: #0F766E;
-  --teal-bright: #5EEAD4;
-  --teal-dark: #0D5E57;
-  --navy: #16294D;
-  --navy-light: #1E3A5F;
+  --teal: #2A5BD7;
+  --teal-bright: #8DB8FF;
+  --teal-dark: #1D47B0;
+  --navy: #07143D;
+  --navy-light: #0F2360;
   --border: #E7E9EE;
   --muted: #64707E;
   --ink: #12161C;
-  --page: #F1F5F4;
+  --page: #F2F5FB;
   --white: #FFFFFF;
   --gold: #F59E0B;
   --success: #2E7D32;
-  --warning: #B26A00;
+  --warning: #9A5E00;
   --error: #C62828;
   --serif: 'Fraunces', Georgia, serif;
   --sans: 'DM Sans', system-ui, sans-serif;
@@ -59,7 +59,7 @@ body {
   top: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(22,41,77,.94);
+  background: rgba(7,20,61,.94);
   padding: 6px 10px;
   border-radius: 4px;
   display: flex;
@@ -110,7 +110,7 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 30% 50%, rgba(15,118,110,.35), transparent 60%),
+    radial-gradient(ellipse at 30% 50%, rgba(42,91,215,.35), transparent 60%),
     radial-gradient(ellipse at 80% 80%, rgba(94,234,212,.15), transparent 55%);
   pointer-events: none;
 }
@@ -274,10 +274,11 @@ body {
 .lo-card {
   background: var(--white);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--teal);
+  border-top: 5px solid var(--teal);
   padding: 20px 18px;
   border-radius: 3px;
 }
+.lo-card:nth-child(even), .phase:nth-child(even) { border-top-color: #FBC008; }
 .lo-card .lo-tag {
   font-family: var(--mono);
   font-size: 11px;
@@ -384,9 +385,9 @@ body {
   border-radius: 3px;
   border-left: 3px solid;
 }
-.crit-item.pass  { background: rgba(15,118,110,.05); border-color: var(--teal); }
+.crit-item.pass  { background: rgba(42,91,215,.05); border-color: var(--teal); }
 .crit-item.merit { background: rgba(245,158,11,.06); border-color: var(--gold); }
-.crit-item.dist  { background: rgba(22,41,77,.05);  border-color: var(--navy); }
+.crit-item.dist  { background: rgba(7,20,61,.05);  border-color: var(--navy); }
 .crit-code {
   font-family: var(--mono);
   font-weight: 500;
@@ -426,7 +427,7 @@ body {
 .projet-header-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(22,41,77,.95) 30%, transparent 80%);
+  background: linear-gradient(to top, rgba(7,20,61,.95) 30%, transparent 80%);
 }
 .projet-header-content {
   position: relative;
@@ -467,13 +468,13 @@ body {
   padding: 24px 20px;
   background: var(--white);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--teal);
+  border-top: 5px solid var(--teal);
   border-radius: 4px;
   transition: transform .25s, box-shadow .25s;
 }
 .phase:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(15,118,110,.1);
+  box-shadow: 0 12px 30px rgba(42,91,215,.1);
 }
 .phase-num {
   font-family: var(--mono);
@@ -647,7 +648,7 @@ a.route-card:hover {
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--accent-text, #fff);
   background: var(--accent, var(--teal));
   padding: 3px 8px;
   border-radius: 2px;
@@ -695,7 +696,7 @@ a.route-card:hover {
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--accent, var(--teal));
+  color: var(--accent-foot, var(--accent, var(--teal)));
   padding-top: 14px;
   border-top: 1px solid var(--border);
   margin-top: 4px;
@@ -718,7 +719,7 @@ a.route-card:hover .route-arrow { transform: translateX(4px); }
   margin-top: 28px;
   padding: 18px 22px;
   border-left: 3px solid var(--teal);
-  background: rgba(15,118,110,.05);
+  background: rgba(42,91,215,.05);
   border-radius: 0 3px 3px 0;
   font-size: 13.5px;
   color: var(--muted);
@@ -728,7 +729,7 @@ a.route-card:hover .route-arrow { transform: translateX(4px); }
 .routes-note code {
   font-family: var(--mono);
   font-size: 12px;
-  background: rgba(22,41,77,.07);
+  background: rgba(7,20,61,.07);
   padding: 2px 6px;
   border-radius: 2px;
   color: var(--navy);
@@ -781,14 +782,14 @@ a.route-card:hover .route-arrow { transform: translateX(4px); }
   white-space: nowrap;
 }
 .btn-light { background: #fff; color: var(--teal); }
-.btn-light:hover { background: #E0F2F1; }
+.btn-light:hover { background: #DCE7FF; }
 
 /* ============================================================
    FOOTER
    ============================================================ */
 .footer {
   background: #0A0918;
-  color: #64707E;
+  color: #9FB0C8;
   padding: 40px;
   font-family: var(--mono);
   font-size: 12px;
@@ -1316,7 +1317,7 @@ const ROUTES = [
   },
   {
     title:  "1.2 · À quoi sert une base dans un système ?",
-    desc:   "Derrière chaque application, une base travaille. Back-end, e-commerce, data mining, blockchain : quatre rôles à distinguer.",
+    desc:   "Suivre un clic jusqu'à la base, vendre sans erreur, chercher des habitudes, puis juger si une blockchain est utile.",
     href:   "Point_1_2.html",
     tag:    "LO1",
     status: "ready"
@@ -2102,13 +2103,14 @@ const ROUTES = [
 /* ─────────────────────────────────────────────────────────────────────
    COULEURS PAR CATÉGORIE
    ───────────────────────────────────────────────────────────────────── */
+const JAUNE = "#FBC008;--accent-text:#07143D;--accent-foot:#1D47B0";
 const CATEGORIES = {
-  LO1:    { color: "#0F766E" },
-  LO2:    { color: "#16294D" },
-  LO3:    { color: "#D97706" },
-  LO4:    { color: "#6D28D9" },
-  JEUX:   { color: "#B26A00" },
-  PROJET: { color: "#0E7490" },
+  LO1:    { color: "#2A5BD7" },
+  LO2:    { color: JAUNE },
+  LO3:    { color: "#2A5BD7" },
+  LO4:    { color: JAUNE },
+  JEUX:   { color: "#6D28D9" },
+  PROJET: { color: "#0F2360" },
   RESS:   { color: "#64707E" }
 };
 
@@ -2135,8 +2137,8 @@ const CATEGORIES = {
         <span class="route-arrow">→</span>
       </div>`;
     return ready
-      ? `<a class="route-card" ${/\.(sql|zip)$/.test(route.href) ? 'download' : ''} style="--accent:${(CATEGORIES[route.tag] || {}).color || '#0F766E'}" href="${route.href}">${inner}</a>`
-      : `<div class="route-card soon" style="--accent:${(CATEGORIES[route.tag] || {}).color || '#0F766E'}">${inner}</div>`;
+      ? `<a class="route-card" ${/\.(sql|zip)$/.test(route.href) ? 'download' : ''} style="--accent:${(CATEGORIES[route.tag] || {}).color || '#2A5BD7'}" href="${route.href}">${inner}</a>`
+      : `<div class="route-card soon" style="--accent:${(CATEGORIES[route.tag] || {}).color || '#2A5BD7'}">${inner}</div>`;
   }
 
   function render(filter) {
