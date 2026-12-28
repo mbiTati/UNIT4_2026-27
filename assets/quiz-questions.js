@@ -86,31 +86,31 @@ window.QUIZ_POINTS = {
  },
  "3.1": {
   "nom": "Identifier les éléments à tester et les données de test",
-  "lien": "LO3_Tester_Le_Systeme.html#quoi"
+  "lien": "Point_3_1.html"
  },
  "3.2": {
   "nom": "Relier les tests aux exigences utilisateur et système",
-  "lien": "LO3_Tester_Le_Systeme.html#matrice"
+  "lien": "Point_3_2.html"
  },
  "3.3": {
   "nom": "Procédures : plans de test, boîte blanche, boîte noire, documentation",
-  "lien": "LO3_Tester_Le_Systeme.html#plan"
+  "lien": "Point_3_3.html"
  },
  "3.4": {
   "nom": "Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations",
-  "lien": "LO2_Tableau_De_Bord_Pas_A_Pas.html#verifier"
+  "lien": "Point_3_4.html"
  },
  "4.1": {
   "nom": "Documentation technique et utilisateur : contenu de chacune",
-  "lien": "LO4_Documentation.html#deux"
+  "lien": "Point_4_1.html"
  },
  "4.2": {
   "nom": "Documentation technique : flux de données et flowcharts",
-  "lien": "LO2_Maintenance_Pas_A_Pas.html#journal"
+  "lien": "Point_4_2.html"
  },
  "4.3": {
   "nom": "Documentation utilisateur : utilisation, sorties, menus et autres fonctions",
-  "lien": "LO4_Documentation.html#utilisateur"
+  "lien": "Point_4_3.html"
  }
 };
 window.QUIZ_QUESTIONS = [

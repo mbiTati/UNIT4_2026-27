@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Immersion SportConnect : une base de données en trois heures | Unit 4</title>
-<meta name="description" content="Un brief, trois rôles, trois scripts et des événements surprises. À la fin, une base qui répond au client.">
+<title>SportConnect : un club, quatre épisodes | Unit 4</title>
+<meta name="description" content="Un club, quatre épisodes : comprendre, construire, tester, transmettre. Retrouve ici le client, les documents et les règles du jeu.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -58,8 +58,8 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 </head>
 <body style="--accent:#7FD6E8" data-page="SportConnect">
 <header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
-<div class="kicker">Cas pratique · LO1 à LO4</div><h1>Immersion SportConnect : une base de données en trois heures</h1><p>Un brief, trois rôles, trois scripts et des événements surprises. À la fin, une base qui répond au client.</p></div></header>
-<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#brief">Le brief du client</a><a href="#temps">Le déroulé</a><a href="#roles">Trois rôles, un par personne</a><a href="#scripts">Trois scripts, trois chemins</a><a href="#exemples">Trois exemples pour bien démarrer</a><a href="#requetes">Les cinq questions du client</a><a href="#cartes">Les cartes surprises</a><a href="#restitution">La restitution : cinq minutes par groupe</a><a href="#rapport">Ton rapport individuel</a></nav>
+<div class="kicker">Cas pratique · LO1 à LO4</div><h1>SportConnect : un club, quatre épisodes</h1><p>Un club, quatre épisodes : comprendre, construire, tester, transmettre. Retrouve ici le client, les documents et les règles du jeu.</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#brief">Le brief du client</a><a href="#episodes">Quatre épisodes, un seul club</a><a href="#exemples">Trois exemples pour bien démarrer</a><a href="#cartes">Les cartes surprises</a><a href="#rapport">Ton rapport individuel</a></nav>
 <main>
 <h2 id="brief">Le brief du client<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span></h2>
 <div class="tw"><table><tr><th>Projet</th><th>SportConnect</th></tr>
@@ -68,46 +68,17 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Aujourd'hui</td><td>Un formulaire en ligne remplit un fichier. Le secrétariat cherche les partenaires à la main.</td></tr>
 <tr><td>Le client dit</td><td>« Un membre peut pratiquer plusieurs sports, mais pas toujours aussi bien. Une réservation dure une heure et commence à l'heure pile. Tout le monde doit confirmer. »</td></tr>
 <tr><td>Contraintes</td><td>Petit budget, téléphones personnels, données protégées par la LPD et le RGPD</td></tr>
-<tr><td>À rendre</td><td>Une base d'au moins quatre tables liées, cinq requêtes, six tests et deux pages de documentation</td></tr></table></div>
-<p>Télécharge le <a href="sportconnect_dossier_eleve.docx" download>dossier élève</a> (Word) et le <a href="sportconnect_inscriptions.csv" download>fichier des inscriptions</a> (CSV). Toutes les personnes sont inventées.</p>
+</table></div>
+<p>Télécharge le <a href="sportconnect_inscriptions.csv" download>fichier des inscriptions</a> (CSV). Toutes les personnes sont inventées.</p>
 
-<h2 id="temps">Le déroulé</h2>
-<figure class="fig"><svg viewBox="0 0 860 210" role="img" aria-label="Immersion de trois heures : concevoir, construire, interroger et tester, documenter, puis restitution. Des cartes arrivent pendant le travail" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-immersion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="70" width="276" height="46" fill="#5EEAD4"/><text x="148.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Concevoir</text><rect x="290" y="70" width="182" height="46" fill="#8FB4F0"/><text x="381.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Construire</text><rect x="476" y="70" width="159" height="46" fill="#F5C46B"/><text x="555.5" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Interroger, tester</text><rect x="639" y="70" width="56" height="46" fill="#C4A7F5"/><text x="667.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Écrire</text><rect x="710" y="70" width="136" height="46" fill="#E3E8EC"/><text x="778.0" y="98" font-size="14" text-anchor="middle" fill="#12161C" font-weight="700">Restitution</text><text x="14" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+0</text><text x="288" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+75</text><text x="474" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+125</text><text x="637" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+165</text><text x="697" y="138" font-size="12" text-anchor="middle" fill="#3C4753" font-weight="400">T+180</text><rect x="162" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="178" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M178,54V70" stroke="#16294D"/><rect x="309" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="325" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M325,54V70" stroke="#16294D"/><rect x="384" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="400" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M400,54V70" stroke="#16294D"/><rect x="514" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="530" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M530,54V70" stroke="#16294D"/><rect x="584" y="14" width="32" height="40" rx="3" fill="#16294D"/><text x="600" y="40" font-size="18" text-anchor="middle" fill="#fff" font-weight="700">?</text><path d="M600,54V70" stroke="#16294D"/><text x="430" y="180" font-size="13" text-anchor="middle" fill="#12161C" font-weight="400">Les cartes restent face cachée. Personne ne sait ce qu’elles contiennent.</text></svg></figure>
-<p>Travaille comme dans une vraie équipe : le temps avance même si tu n'as pas fini. À chaque repère, le groupe rend ce qu'il a.</p>
 
-<h2 id="roles">Trois rôles, un par personne</h2>
-<div class="tw"><table><tr><th>Rôle</th><th>Mission</th><th>Ce que cette personne est seule à faire</th></tr>
-<tr><td>Architecte</td><td>Garde le modèle juste et complet</td><td>Modifier le schéma officiel du groupe</td></tr>
-<tr><td>Responsable SQL</td><td>Construit la base et les requêtes</td><td>Exécuter un script dans la base commune</td></tr>
-<tr><td>Responsable qualité</td><td>Teste et tient le registre</td><td>Déclarer un test réussi, noter une décision</td></tr></table></div>
-<p>Tout le monde réfléchit à tout. Le rôle dit seulement qui a le dernier geste.</p>
-
-<h2 id="scripts">Trois scripts, trois chemins<span class="ec" title="Déterminer les exigences utilisateur et système">EC 1.3</span><span class="ec" title="Outils et techniques de conception relationnelle">EC 1.4</span><span class="ec" title="Conception logique : tables, types, index, clés, modèle entité-association, intégrité référentielle, 3FN">EC 1.5</span></h2>
-<figure class="fig"><svg viewBox="0 0 860 250" role="img" aria-label="Trois groupes, trois chemins vers la même base : partir du modèle, partir des sorties, partir du fichier" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-troisvoies" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="10" y="14" width="190" height="52" rx="3" fill="#CFE0FA" stroke="#16294D" stroke-width="1.5"/><text x="105.0" y="36.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Groupe A</text><text x="105.0" y="53.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Modèle d’abord</text><path d="M200,40 L238,40" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="240" y="14" width="190" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="335.0" y="44.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Les phrases du client</text><path d="M430,40 L468,40" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="470" y="14" width="160" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="550.0" y="44.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le modèle</text><rect x="10" y="94" width="190" height="52" rx="3" fill="#D7EFD9" stroke="#16294D" stroke-width="1.5"/><text x="105.0" y="116.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Groupe B</text><text x="105.0" y="133.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Sorties d’abord</text><path d="M200,120 L238,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="240" y="94" width="190" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="335.0" y="124.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Les écrans et rapports</text><path d="M430,120 L468,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="470" y="94" width="160" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="550.0" y="124.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le modèle</text><rect x="10" y="174" width="190" height="52" rx="3" fill="#FBE0CC" stroke="#16294D" stroke-width="1.5"/><text x="105.0" y="196.2" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Groupe C</text><text x="105.0" y="213.6" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Fichier d’abord</text><path d="M200,200 L238,200" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="240" y="174" width="190" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="335.0" y="204.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le fichier de septembre</text><path d="M430,200 L468,200" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="470" y="174" width="160" height="52" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="550.0" y="204.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Le modèle</text><path d="M630,40 L690,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><path d="M630,120 L690,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><path d="M630,200 L690,120" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-troisvoies)"/><rect x="692" y="84" width="158" height="72" rx="3" fill="#0F766E" stroke="#16294D" stroke-width="1.5"/><text x="771.0" y="107.5" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">Une base</text><text x="771.0" y="124.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">qui répond</text><text x="771.0" y="142.3" font-size="14" text-anchor="middle" fill="#fff" font-weight="500">au client</text></svg></figure>
-<h3>Groupe A : « le modèle d'abord »</h3>
-<div class="tw"><table><tr><th>Repère</th><th>Ce que le groupe produit</th></tr>
-<tr><td>T+0 à T+30</td><td>Dix exigences numérotées et les règles de gestion</td></tr>
-<tr><td>T+30 à T+75</td><td>MCD, puis MLD en 3FN</td></tr>
-<tr><td>T+75 à T+125</td><td>Script de création et données d'essai</td></tr>
-<tr><td>T+125 à T+165</td><td>Cinq requêtes et six tests</td></tr>
-<tr><td>T+165 à T+180</td><td>Une page technique, une page utilisateur</td></tr></table></div>
-<p><strong>Obligation :</strong> aucune table n'est créée avant la signature du MLD par les trois membres.</p>
-<h3>Groupe B : « les sorties d'abord »</h3>
-<div class="tw"><table><tr><th>Repère</th><th>Ce que le groupe produit</th></tr>
-<tr><td>T+0 à T+30</td><td>Trois croquis : partenaires proposés, agenda d'un terrain, rapport du comité</td></tr>
-<tr><td>T+30 à T+75</td><td>La liste des données nécessaires à chaque croquis, puis le modèle</td></tr>
-<tr><td>T+75 à T+165</td><td>Script, requêtes et tests, un croquis après l'autre</td></tr>
-<tr><td>T+165 à T+180</td><td>Une page technique, une page utilisateur</td></tr></table></div>
-<p><strong>Obligation :</strong> chaque colonne sert à au moins un croquis ou à une règle. Sinon, elle disparaît.</p>
-<h3>Groupe C : « le fichier d'abord »</h3>
-<div class="tw"><table><tr><th>Repère</th><th>Ce que le groupe produit</th></tr>
-<tr><td>T+0 à T+30</td><td>La liste des anomalies du fichier, ligne par ligne</td></tr>
-<tr><td>T+30 à T+75</td><td>Les étapes 1FN, 2FN, 3FN, puis le modèle</td></tr>
-<tr><td>T+75 à T+125</td><td>Script et reprise des lignes correctes</td></tr>
-<tr><td>T+125 à T+165</td><td>Cinq requêtes et six tests</td></tr>
-<tr><td>T+165 à T+180</td><td>Une page technique, une page utilisateur</td></tr></table></div>
-<p><strong>Obligation :</strong> aucune ligne n'est corrigée en silence. Chaque refus et chaque correction sont notés.</p>
-
+<h2 id="episodes">Quatre épisodes, un seul club</h2>
+<p>À la fin de chaque partie du cours, tu passes trois heures avec le même client. Ce que tu produis dans un épisode sert dans le suivant.</p>
+<div class="tw"><table><tr><th>Épisode</th><th>Tu reçois</th><th>Tu rends</th></tr>
+<tr><td><a href="Immersion_LO1.html"><strong>1. Comprendre et modéliser</strong></a><br>fin de LO1</td><td>Un client pressé et un fichier d'inscriptions en désordre</td><td>Les exigences, le MCD et le MLD choisi par la classe</td></tr>
+<tr><td><a href="Immersion_LO2.html"><strong>2. Construire</strong></a><br>fin de LO2</td><td>Le MLD officiel et le même fichier</td><td>La base, les membres importés, cinq réponses</td></tr>
+<tr><td><a href="Immersion_LO3.html"><strong>3. Tester</strong></a><br>fin de LO3</td><td>La base d'une autre agence, « parfaite »</td><td>Un oui ou un non au président, avec des preuves</td></tr>
+<tr><td><a href="Immersion_LO4.html"><strong>4. Transmettre</strong></a><br>fin de LO4</td><td>La base d'un autre groupe et son dossier</td><td>Deux documentations qui marchent sans toi</td></tr></table></div>
 <h2 id="exemples">Trois exemples pour bien démarrer<span class="ec" title="Procédures : plans de test, boîte blanche, boîte noire, documentation">EC 3.3</span><span class="ec" title="Documentation technique : flux de données et flowcharts">EC 4.2</span></h2>
 <p>Ils viennent d'un autre cas, la bibliothèque, pour te montrer la forme sans te donner la réponse.</p>
 <div class="tw"><table><tr><th>À produire</th><th>Exemple</th></tr>
@@ -115,19 +86,12 @@ footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;
 <tr><td>Une décision dans le registre</td><td>T+52. On garde la date de retour vide tant que le livre est dehors. Raison : on doit distinguer « rendu » de « en cours ». Décidé par les trois.</td></tr>
 <tr><td>Un test</td><td>T4, lié à EU3. Donnée : un prêt de 21 jours et un prêt de 22 jours. Attendu : seul le second apparaît. Obtenu : conforme. Réussi.</td></tr></table></div>
 
-<h2 id="requetes">Les cinq questions du client<span class="ec" title="Requêtes complexes multi-tables, fonctions et formules">EC 2.9</span><span class="ec" title="Rapports système, générateurs de rapports, tableaux de bord">EC 2.11</span></h2>
-<ol><li>Quels partenaires proposer à Nora Bianchi, et quand ?</li><li>Quels terrains sont libres lundi à 19 h ?</li><li>Quelles réservations attendent encore une confirmation ?</li><li>Quels membres n'ont jamais réservé ?</li><li>Quels sports faut-il développer ? Donne le chiffre et ta recommandation.</li></ol>
-
 <h2 id="cartes">Les cartes surprises</h2>
-<p>Ton enseignante distribue des cartes face cachée. Elles arrivent à un moment précis, comme dans la vraie vie : une nouvelle demande, une absence, un incident. Ne retourne aucune carte avant le signal. Les trois groupes reçoivent le même événement et réagissent selon leur script.</p>
+<p>Ton enseignante distribue des cartes face cachée. Elles arrivent à un moment précis, comme dans la vraie vie : une nouvelle demande, une absence, un incident. Ne retourne aucune carte avant le signal. Les trois groupes reçoivent le même événement.</p>
 <div class="note"><strong class="boxlab">À retenir</strong><p>Ce qui te sauvera, c'est ton registre. Écris chaque décision au moment où tu la prends, avec sa raison.</p></div>
 
-<h2 id="restitution">La restitution : cinq minutes par groupe</h2>
-<ol><li>Montre la requête qui répond à la première question du client.</li><li>Raconte une carte et ce qu'elle a changé dans votre base.</li><li>Dis ce que votre chemin a rendu facile, et ce qu'il a rendu difficile.</li></ol>
-<p>Compare ensuite les trois modèles au tableau. Sont-ils identiques ? Où sont les différences, et laquelle est la meilleure pour le client ?</p>
-
 <h2 id="rapport">Ton rapport individuel</h2>
-<p>1000 mots au maximum, à remettre avant la séance suivante. Il s'appuie sur ce que tu as vécu.</p>
+<p>1000 mots au maximum, après le quatrième épisode. Il s'appuie sur ce que tu as vécu.</p>
 <div class="tw"><table><tr><th>Partie</th><th>Mots</th><th>Critères travaillés</th><th>Contenu</th></tr>
 <tr><td>1. Le modèle</td><td>250</td><td>P1, M1</td><td>Exigences, schéma final, une règle de normalisation expliquée avec ton cas</td></tr>
 <tr><td>2. La base</td><td>250</td><td>P3, M2, M3</td><td>Deux requêtes commentées, une protection, la décision que permet le rapport</td></tr>

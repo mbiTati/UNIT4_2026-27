@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du premier clic à la panne | Unit 4</title>
+<meta name="description" content="Les écrans marchent un par un. Marchent-ils ensemble ? Et que se passe-t-il quand tout va mal ?">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F766E'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia'>4</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F766E;--teal-bright:#5EEAD4;--navy:#16294D;--border:#DFE4E8;--muted:#566270;--ink:#12161C;--page:#F1F5F4;--gold:#B26A00;--violet:#6D28D9;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--accent)}.top .in{max-width:1160px;margin:0 auto;padding:28px 32px 40px}
+.back{color:#C4CFE0;font-size:14px}.kicker{font-size:14px;color:var(--teal-bright);margin-top:28px}
+.top h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.12;margin:6px 0 12px;max-width:820px;text-wrap:balance}.top p{margin:0;color:#C4CFE0;max-width:680px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;font-size:14px}
+.toc-t{font-weight:700;margin-bottom:8px}.toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-left:2px solid var(--border);line-height:1.4}.toc a:hover{color:var(--teal)}.toc a.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+main{min-width:0}main>p,main>ul,main>ol{max-width:720px}main h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;line-height:1.2;margin:56px 0 14px}main h2:first-child{margin-top:0}
+main h3{font-size:18px;font-weight:700;margin:30px 0 8px}main li{margin:5px 0}
+.ec{display:inline-block;font:500 12px/1 var(--mono);background:#DDF3EF;color:#0D5E57;padding:5px 7px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}td .ec{margin:0}
+.code{background:#101C33;color:#E4EBF5;padding:16px 18px;border-radius:5px;overflow-x:auto;font:14px/1.6 var(--mono);margin:16px 0;tab-size:2}.code b{font-weight:500;color:#5EEAD4}.code .s{font-style:normal;color:#FCD38A}.code .c{font-style:normal;color:#9FB0C8}
+code{font-family:var(--mono);font-size:.88em;background:#EAF0F0;padding:2px 5px;border-radius:3px}
+.tw{overflow-x:auto;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}th{background:var(--page);font-weight:700}
+.en{color:var(--muted);font-size:13.5px}
+.note,.warn,.proj{padding:16px 20px;border-radius:5px;margin:22px 0}.note{background:#E8F5F2}.warn{background:#FDF1DD}.proj{background:var(--navy);color:#E4EBF5}.proj code{background:#2A4069}.boxlab{display:block;margin-bottom:4px}.proj .boxlab{color:var(--teal-bright)}.note p,.warn p,.proj p{margin:6px 0}
+.fig{margin:22px 0;overflow-x:auto;background:var(--page);border-radius:5px;padding:16px}.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.crit{display:inline-block;color:#fff;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:3px;background:var(--teal);margin-right:4px}.crit.m{background:var(--gold)}.crit.d{background:var(--navy)}
+.exo-item{margin:20px 0}.exo-item label,.send label{display:block;font-weight:500;margin-bottom:8px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;font:15px/1.5 var(--sans);padding:10px 12px;border:1px solid #8B97A3;border-radius:4px;background:#fff;color:var(--ink)}textarea{resize:vertical}
+button{font:500 15px var(--sans);padding:12px 20px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}button:hover{background:#0D5E57}button.ghost{background:#fff;color:var(--teal)}button.ghost:hover{background:#E8F5F2}
+.send{background:var(--page);border-radius:5px;padding:24px;margin-top:48px}.send h3{margin-top:0}.send input{max-width:420px}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#sendMsg{min-height:1.6em;margin:10px 0 0}
+footer{background:var(--navy);color:#C4CFE0;text-align:center;padding:28px 20px;font-size:14px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 18px 48px}.toc{position:static;max-height:none;border-bottom:1px solid var(--border);padding-bottom:16px}.top .in{padding:22px 18px 30px}main h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.toc,.send,.back{display:none}.layout{display:block}}
+
+.pts{margin:0 0 32px;font-size:14px}.pts ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:8px 0 0;padding:0;max-width:none}.pts li{margin:0}.pts li a{display:block;min-height:30px;line-height:30px;padding:0 10px;background:var(--page);color:var(--muted);text-decoration:none;border-radius:3px;font-weight:500}.pts li a:hover{background:#DDF3EF;color:#0D5E57}.pts li a[aria-current]{background:var(--navy);color:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:5px;overflow:hidden;margin:0 0 40px;background:var(--navy);color:#E4EBF5}.fiche>div{padding:24px 26px}.fiche .item{background:var(--teal);color:#fff;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);padding-right:52px}.fiche .no{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1}.fiche .item p{margin:10px 0 0;font-weight:700;font-size:18px;line-height:1.35}.fiche .item .angl{font-weight:400;font-size:14px;color:#DDF3EF}.fiche h2{all:unset;display:block;font-weight:700}.fiche ul{margin:8px 0 14px;padding-left:20px}.fiche li{margin:4px 0}.fiche .deroule{margin:0;color:#C4CFE0;font-size:14.5px}.fiche a{color:var(--teal-bright)}
+.duree{font:500 13px var(--mono);color:var(--muted);margin:-6px 0 14px}
+.qz{border:1px solid var(--border);border-radius:5px;padding:18px 20px;margin:16px 0}.qz fieldset{border:0;margin:0;padding:0;min-width:0}.qz legend{font-weight:700;padding:0;margin-bottom:10px}.qz .ch{display:grid;gap:8px}.qz .ch button{background:#fff;color:var(--ink);border-color:#8B97A3;text-align:left;font-weight:400;line-height:1.4}.qz .ch button:hover:not(:disabled){background:#E8F5F2}.qz .ch button.ok{background:#DDF3EF;border-color:var(--teal);font-weight:700}.qz .ch button.ko{background:#FDE7E4;border-color:#B3261E}.qz .ch button:disabled{cursor:default}.qz .ex{margin:12px 0 0}
+.score{font-weight:700}
+.gr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.gr3>div{border-top:5px solid var(--teal);background:var(--page);border-radius:0 0 5px 5px;padding:16px 18px}.gr3>div:nth-child(2){border-color:var(--gold)}.gr3>div:nth-child(3){border-color:var(--violet)}.gr3 h4{margin:0 0 6px;font-size:16.5px}.gr3 p{margin:6px 0}
+.mesnotes{margin:18px 0;max-width:720px}.mesnotes summary{cursor:pointer;color:var(--teal);font-weight:500;padding:6px 0}.mesnotes textarea{min-height:120px;background:#FFFDF5}
+.err td:first-child{color:#8C1D18}.err td:nth-child(2){font-weight:500}
+.jeu{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:5px;margin:22px 0;background:var(--navy);color:#E4EBF5}.jeu p{margin:4px 0 0}.jeu a{color:var(--teal-bright)}.jeu img{width:84px;height:84px;object-fit:cover;object-position:var(--pos,50%);border-radius:50%;flex:none}
+.slide{margin:22px 0}.slide img{display:block;width:100%;max-width:640px;height:auto;border-radius:5px}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0 0;padding-top:22px;border-top:1px solid var(--border)}.suite a{flex:1 1 220px;padding:14px 18px;border:1px solid var(--teal);border-radius:5px;text-decoration:none;font-weight:500}.suite a.go{background:var(--teal);color:#fff}.suite small{display:block;font-weight:400;font-size:13px}
+.anim{margin:22px 0;background:var(--page);border-radius:5px;padding:16px}.anim .sc{overflow-x:auto}.anim svg{display:block;width:100%;min-width:620px;height:auto}.anim .cap{min-height:3.3em;margin:12px 0 10px;font-weight:500;max-width:720px}.anim .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.anim .bt button{padding:9px 16px}.anim .bt span{color:var(--muted);font:500 13px var(--mono)}
+.anim [data-s],.anim [data-mv]{transition:opacity .5s,transform .9s cubic-bezier(.4,0,.2,1)}.anim .off{opacity:0}.anim .hot{animation:pulse 1.1s ease-in-out infinite alternate}@keyframes pulse{from{filter:none}to{filter:drop-shadow(0 0 5px #F2A900) drop-shadow(0 0 2px #F2A900)}}
+@media(max-width:760px){.fiche{grid-template-columns:1fr}.fiche .item{clip-path:none;padding-right:26px}.gr3{grid-template-columns:1fr}.jeu{align-items:flex-start}.jeu img{width:56px;height:56px}.pts li a{min-height:36px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.anim [data-s],.anim [data-mv]{transition:none}.anim .hot{animation:none;filter:drop-shadow(0 0 4px #F2A900)}}
+@media print{.pts,.suite,.anim .bt{display:none}.mesnotes textarea{min-height:160px}}
+.res td,.res th{padding:7px 12px}.res{width:auto;min-width:50%}.reslab{font-size:14px;color:var(--muted);margin:12px 0 -8px}</style>
+</head>
+<body style="--accent:#C4B5FD" data-page="3.4">
+<header class="top"><div class="in"><a class="back" href="index.html#pages">Unit 4 · Tous les cours</a>
+<div class="kicker">LO3 · Point 3.4</div><h1>Du premier clic à la panne</h1><p>Les écrans marchent un par un. Marchent-ils ensemble ? Et que se passe-t-il quand tout va mal ?</p></div></header>
+<div class="layout"><nav class="toc" aria-label="Sommaire"><div class="toc-t">Sommaire</div><a href="#bout">Partie 1. Un parcours entier, puis une panne</a><a href="#fonctionnel">Partie 2. Six types de tests</a><a href="#proprement">Partie 3. Échouer proprement</a><a href="#erreurs">Les erreurs à éviter</a><a href="#questions">Six questions pour vérifier</a><a href="#exos">Exercices, chacun pour soi</a><a href="#groupes">En groupes de trois : trois missions, un seul écran</a><a href="#sources">Pour approfondir</a><a href="#envoi">Envoyer mes réponses</a></nav>
+<main>
+<nav class="pts" aria-label="Les points de LO3"><a href="Parcours_LO3.html">Le plan de LO3</a><ol><li><a href="Point_3_1.html" title="Que tester, avec quoi">3.1</a></li><li><a href="Point_3_2.html" title="Relier aux exigences">3.2</a></li><li><a href="Point_3_3.html" title="Plans et boîtes">3.3</a></li><li><a href="Point_3_4.html" title="Système et robustesse" aria-current=page>3.4</a></li><li><a href="Immersion_LO3.html" title="SportConnect, tests">Immersion</a></li></ol></nav><section class="fiche" aria-label="Ce point en bref"><div class="item"><div class="no">3.4</div><p>Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations</p><p class="angl" lang="en">Functional, system and robustness testing</p></div><div><h2>À la fin, tu sais</h2><ul><li>distinguer test fonctionnel, système et robustesse</li><li>tester l'aide, les pop-ups et les zones cliquables</li><li>provoquer une panne et observer</li><li>dire ce qu'un bon échec doit montrer</li></ul><p class="deroule">Cours : 45 min. Puis le jeu, les questions et les exercices.</p></div></section><h2 id="bout">Partie 1. Un parcours entier, puis une panne<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p class="duree">12 minutes</p>
+<div class="anim" data-cap="[&quot;Test système : on suit une vraie personne, du début à la fin. D&#x27;abord, on l&#x27;inscrit.&quot;, &quot;Elle emprunte un livre.&quot;, &quot;Elle le rend.&quot;, &quot;On lit le rapport. Il compte un prêt de trop. Les tests écran par écran n&#x27;avaient rien vu.&quot;, &quot;Test de robustesse : on provoque une situation anormale. Le serveur s&#x27;arrête au pire moment.&quot;, &quot;On ne demande pas au système d&#x27;être invincible. On lui demande d&#x27;échouer proprement.&quot;]"><div class="sc" tabindex="0"><svg viewBox="0 0 860 320" role="img" aria-label="Un test système, puis une panne" font-family="DM Sans,system-ui,sans-serif"><defs><marker id="ah-parcours" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#566270"/></marker></defs><rect x="30" y="90" width="150" height="64" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="105.0" y="126.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Inscrire</text><rect x="240" y="90" width="150" height="64" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="315.0" y="126.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Prêter</text><rect x="450" y="90" width="150" height="64" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="525.0" y="126.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Rendre</text><rect x="660" y="90" width="150" height="64" rx="3" fill="#fff" stroke="#16294D" stroke-width="1.5"/><text x="735.0" y="126.9" font-size="14" text-anchor="middle" fill="#12161C" font-weight="500">Rapport</text><path d="M180,122 L238,122" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-parcours)"/><path d="M390,122 L448,122" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-parcours)"/><path d="M600,122 L658,122" fill="none" stroke="#566270" stroke-width="1.5" marker-end="url(#ah-parcours)"/><g data-s="1"><rect x="30" y="90" width="150" height="64" rx="3" fill="none" stroke="#0F766E" stroke-width="5"/></g><g data-s="2"><rect x="240" y="90" width="150" height="64" rx="3" fill="none" stroke="#0F766E" stroke-width="5"/></g><g data-s="3"><rect x="450" y="90" width="150" height="64" rx="3" fill="none" stroke="#0F766E" stroke-width="5"/></g><g data-s="4"><rect x="660" y="90" width="150" height="64" rx="3" fill="none" stroke="#0F766E" stroke-width="5"/></g><g data-s="1-4" data-mv="1:0,0 2:210,0 3:420,0 4:630,0"><rect x="30" y="46" width="150" height="28" rx="14" fill="#0F766E"/><text x="105.0" y="65" font-size="13.5" text-anchor="middle" fill="#fff" font-weight="700">Lina Rochat</text></g><g data-s="4"><rect x="560" y="190" width="250" height="28" rx="14" fill="#B3261E"/><text x="685.0" y="209" font-size="13.5" text-anchor="middle" fill="#fff" font-weight="700">rapport : 1 prêt de trop</text><text x="30" y="210" font-size="15" text-anchor="start" fill="#B3261E" font-weight="700">Chaque écran marchait seul. Le défaut est entre deux écrans.</text></g><g data-s="5-"><path d="M318,60 L288,106 L312,106 L300,150 L342,92 L316,92 Z" fill="#B3261E"/><text x="30" y="204" font-size="16" text-anchor="start" fill="#B3261E" font-weight="700">Le serveur s’arrête pendant l’enregistrement.</text></g><g data-s="6"><text x="30" y="240" font-size="15" text-anchor="start" fill="#12161C" font-weight="400">1. L’écran dit-il que le prêt n’est pas enregistré ?</text><text x="30" y="266" font-size="15" text-anchor="start" fill="#12161C" font-weight="400">2. Après le redémarrage, la base contient-elle un demi-prêt ?</text><text x="30" y="292" font-size="15" text-anchor="start" fill="#12161C" font-weight="400">3. La saisie est-elle encore là ?</text></g></svg></div><p class="cap" aria-live="polite">Test système : on suit une vraie personne, du début à la fin. D&#x27;abord, on l&#x27;inscrit.</p><div class="bt"><button type="button" class="ghost">Précédent</button><button type="button">Suivant</button><button type="button" class="ghost">Lecture</button><span></span></div></div>
+<details class="mesnotes"><summary>Mes notes sur cette partie</summary><textarea data-note="1" data-titre="Partie 1, le parcours" aria-label="Mes notes : Partie 1, le parcours"></textarea></details>
+<h2 id="fonctionnel">Partie 2. Six types de tests<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p class="duree">18 minutes</p>
+<div class="tw"><table><tr><th>Type</th><th>Question</th><th>Exemple</th></tr>
+<tr><td>Fonctionnel</td><td>La fonction fait-elle ce qui est prévu ?</td><td>Un prêt enregistré apparaît dans la liste</td></tr>
+<tr><td>Système</td><td>L'ensemble fonctionne-t-il de bout en bout ?</td><td>Inscrire, prêter, rendre, puis lire le rapport</td></tr>
+<tr><td>Validation</td><td>Les saisies fausses sont-elles refusées ?</td><td>E-mail déjà utilisé</td></tr>
+<tr><td>Permission</td><td>Chacun a-t-il seulement ses droits ?</td><td>La direction tente de lire <code>emprunteur</code></td></tr>
+<tr><td>Cohérence</td><td>Les données restent-elles liées ?</td><td>Supprimer un livre prêté</td></tr>
+<tr><td>Robustesse</td><td>Que se passe-t-il dans une situation anormale ?</td><td>Serveur coupé pendant l'enregistrement</td></tr></table></div>
+<h3>Tester l'interface</h3>
+<ul><li><strong>Menus d'aide</strong> : le lien s'ouvre, correspond à l'écran affiché et explique vraiment.</li><li><strong>Pop-ups</strong> : la suppression demande une confirmation ; « Annuler » n'efface rien ; la touche Échap ferme la fenêtre.</li><li><strong>Zones cliquables (hot-spots)</strong> : toute la zone réagit, assez grande pour un doigt, et rien d'autre ne réagit.</li><li><strong>Validations</strong> : le message désigne le champ, explique la correction, et la saisie déjà faite est conservée.</li></ul>
+<pre class="code" tabindex="0"><i class="c">-- Trois tests à exécuter dans MySQL. Le résultat attendu est un REFUS.</i>
+<b>INSERT INTO</b> livre <b>VALUES</b> (<i class="s">'9780000000199'</i>, <i class="s">'Livre du futur'</i>, 2101, <i class="s">'Roman'</i>);
+<b>INSERT INTO</b> emprunt (isbn, id_emprunteur, date_emprunt)
+<b>VALUES</b> (<i class="s">'0000000000000'</i>, 1, <i class="s">'2027-03-31'</i>);
+<b>DELETE</b> <b>FROM</b> emprunteur <b>WHERE</b> id_emprunteur = 1;</pre>
+<details class="mesnotes"><summary>Mes notes sur cette partie</summary><textarea data-note="2" data-titre="Partie 2, les types de tests" aria-label="Mes notes : Partie 2, les types de tests"></textarea></details>
+<h2 id="proprement">Partie 3. Échouer proprement<span class="ec" title="Tests fonctionnels, système et robustesse : aide, pop-ups, zones cliquables, validations">EC 3.4</span></h2>
+<p class="duree">15 minutes</p>
+<div class="tw"><table><tr><th>La panne provoquée</th><th>Mauvais échec</th><th>Bon échec</th></tr>
+<tr><td>MySQL est arrêté</td><td>Un écran blanc, ou « SQLSTATE[HY000] »</td><td>« Le service ne répond pas. Ta saisie est gardée. Réessaie dans une minute. »</td></tr>
+<tr><td>Deux clics rapides sur « Enregistrer »</td><td>Deux prêts identiques</td><td>Un prêt. Le bouton se bloque après le premier clic, et une contrainte protège la base.</td></tr>
+<tr><td>Le bouton « Retour » du navigateur</td><td>L'ancien formulaire part une deuxième fois</td><td>Un message : « Ce prêt existe déjà. »</td></tr>
+<tr><td>Deux personnes modifient la même fiche</td><td>La première modification disparaît sans bruit</td><td>« Cette fiche a changé depuis ton ouverture. Recharge-la. »</td></tr>
+<tr><td>Un texte de 300 lettres</td><td>Le nom est coupé sans rien dire</td><td>« 100 caractères au plus » sous le champ</td></tr></table></div>
+<div class="warn"><strong class="boxlab">Attention</strong><p>On provoque une panne dans l'environnement de test, jamais sur le système des clients. Préviens l'équipe, et garde une sauvegarde.</p></div>
+<details class="mesnotes"><summary>Mes notes sur cette partie</summary><textarea data-note="3" data-titre="Partie 3, échouer proprement" aria-label="Mes notes : Partie 3, échouer proprement"></textarea></details>
+<h2 id="erreurs">Les erreurs à éviter</h2>
+<div class="tw"><table class="err"><tr><th>Erreur</th><th>Pourquoi c'est faux</th><th>Correction</th></tr>
+<tr><td>Tester chaque écran, puis s'arrêter</td><td>Les défauts se cachent entre les écrans</td><td>Au moins un parcours complet par type d'utilisateur</td></tr>
+<tr><td>Ouvrir l'aide et dire « réussi »</td><td>Elle parle peut-être d'un autre écran</td><td>Lis-la et suis-la</td></tr>
+<tr><td>Tester seulement avec une souris</td><td>Certaines personnes n'en utilisent pas</td><td>Refais le parcours avec la touche Tab</td></tr>
+<tr><td>Confondre charge et stress</td><td>La charge vérifie le volume prévu, le stress cherche la rupture</td><td>Écris le volume dans la fiche</td></tr></table></div>
+<aside class="jeu"><img src="assets/robot/robot_01.jpg" alt="" style="--pos:9%"><div><strong>À toi de jouer : <a href="Jeu_6_Chasse_Aux_Bugs.html">la chasse aux bugs</a></strong><p>Une application pleine de défauts, un chronomètre et un carnet. Qui en trouve le plus ?</p></div></aside>
+<h2 id="questions">Six questions pour vérifier</h2>
+<div class="qz" data-r="1"><fieldset><legend>1. « Inscrire, prêter, rendre, puis lire le rapport » est un test…</legend><div class="ch"><button type="button">unitaire</button><button type="button">système</button><button type="button">de couleur</button></div><p class="ex" role="status" data-t="On suit une personne du début à la fin."></p></fieldset></div><div class="qz" data-r="2"><fieldset><legend>2. Que vérifies-tu sur une pop-up de suppression ?</legend><div class="ch"><button type="button">Sa couleur seulement</button><button type="button">Rien, elle est automatique</button><button type="button">« Annuler » n'efface rien, et Échap ferme la fenêtre</button></div><p class="ex" role="status" data-t="Le chemin « non » compte autant que le chemin « oui »."></p></fieldset></div><div class="qz" data-r="0"><fieldset><legend>3. Le réseau coupe pendant l'enregistrement. Quel est le meilleur résultat ?</legend><div class="ch"><button type="button">Rien n'est enregistré, un message clair, la saisie gardée</button><button type="button">Un écran blanc</button><button type="button">Un demi-prêt dans la base</button></div><p class="ex" role="status" data-t="C&#x27;est cela, échouer proprement."></p></fieldset></div><div class="qz" data-r="1"><fieldset><legend>4. Qu'est-ce qu'un « hot-spot » ?</legend><div class="ch"><button type="button">Un point Wi-Fi</button><button type="button">Une zone cliquable de l'écran</button><button type="button">Une table très utilisée</button></div><p class="ex" role="status" data-t="On teste sa taille, son effet et ce qui l&#x27;entoure."></p></fieldset></div><div class="qz" data-r="2"><fieldset><legend>5. Tester la permission, c'est…</legend><div class="ch"><button type="button">lire la liste des droits</button><button type="button">donner tous les droits</button><button type="button">essayer une action permise et une action interdite</button></div><p class="ex" role="status" data-t="Le refus est la preuve."></p></fieldset></div><div class="qz" data-r="0"><fieldset><legend>6. 100 personnes sont prévues. Tu essaies avec 100. C'est un test…</legend><div class="ch"><button type="button">de charge</button><button type="button">de stress</button><button type="button">d'aide</button></div><p class="ex" role="status" data-t="Au-delà du prévu, ce serait un test de stress."></p></fieldset></div><p class="score" role="status"></p>
+<h2 id="exos">Exercices, chacun pour soi</h2>
+<div class="exo-item"><label for="e1"><span class="crit p">P4</span> Écris un test système complet pour la bibliothèque : une emprunteuse, de l'inscription au rapport. Ajoute la requête SQL qui contrôle la base à chaque étape.</label><textarea id="e1" data-q="e1" style="min-height:170px"></textarea></div>
+<div class="exo-item"><label for="e2"><span class="crit p">P4</span> Teste la robustesse de l'application GESCOM : arrête MySQL, puis clique sur un bouton. Note l'écran, le message, et la suite après le redémarrage.</label><textarea id="e2" data-q="e2" style="min-height:150px"></textarea></div>
+<div class="exo-item"><label for="e3"><span class="crit m">M4</span> Pourquoi un test avec deux ordinateurs trouve-t-il des défauts qu'une seule personne ne trouve jamais ? Donne un exemple avec la bibliothèque.</label><textarea id="e3" data-q="e3" style="min-height:130px"></textarea></div>
+<h2 id="groupes">En groupes de trois : trois missions, un seul écran</h2>
+<p>50 minutes. Les trois groupes testent <strong>le même formulaire</strong>, celui de l'<a href="LO3_Atelier_Tests.html#noire">atelier</a>, avec trois missions différentes. Une personne manipule, une observe, une écrit. À la fin, réunissez vos défauts dans un seul rapport.</p>
+<div class="gr3"><div><h4>Groupe 1. Aide et pop-ups</h4><p>Le bouton « Aide », le bouton « Effacer », les fenêtres, la touche Échap.</p><p><strong>Exigences :</strong> E7 et E8.</p></div><div><h4>Groupe 2. Clavier et zones</h4><p>Tout le parcours sans souris, puis sur un téléphone ou avec un zoom de 200 %.</p><p><strong>Exigences :</strong> celles que le client a oublié d'écrire.</p></div><div><h4>Groupe 3. Validations et panne</h4><p>Limites, espaces, collage de texte, double clic, rechargement de la page.</p><p><strong>Exigences :</strong> E1 à E6.</p></div></div>
+<p>Dernière étape : classez tous les défauts par gravité. Trois seulement seront corrigés avant l'ouverture. Lesquels ?</p>
+
+<p><button type="button" class="ghost" id="dlnotes">Télécharger mes notes</button></p>
+<div class="proj"><strong class="boxlab">Dans ton projet Club de Sport</strong><p>Fournis un test système, deux tests d'interface (aide, pop-up) et une panne provoquée, avec leurs captures (P4).</p></div>
+<h2 id="sources">Pour approfondir</h2><p>Cette leçon a été écrite pour l’Unité 4 en s’appuyant sur ces pages (en anglais). Elles offrent d’autres exemples et des exercices en ligne.</p><div class="tw"><table><tr><th>Site</th><th>Pages à lire</th></tr><tr><td><strong>GeeksforGeeks</strong></td><td><a href="https://www.geeksforgeeks.org/software-testing/software-testing-functional-testing/" lang="en">Functional Testing</a><br><a href="https://www.geeksforgeeks.org/software-engineering/performance-testing-software-testing/" lang="en">Performance Testing</a></td></tr><tr><td><strong>W3Schools</strong></td><td><a href="https://www.w3schools.com/htmlcss/htmlcss_forms_validation.asp" lang="en">Forms and Validation</a></td></tr></table></div><nav class="suite" aria-label="Continuer"><a class="go" href="Immersion_LO3.html"><small>Point suivant</small>Immersion SportConnect, tests</a><a href="Parcours_LO3.html"><small>Vue d’ensemble</small>Le plan de LO3</a></nav><section class="send" id="envoi"><h3>Envoyer mes réponses</h3>
+<p>Tes réponses sont gardées dans ce navigateur pendant que tu travailles. Complète ton nom, puis envoie.</p>
+<label for="nomEleve">Nom, prénom</label><input type="text" id="nomEleve" autocomplete="name">
+<div class="btns"><button type="button" id="btnMail">Envoyer à Mme Mbi</button><button type="button" id="btnCopy" class="ghost">Copier mes réponses</button></div>
+<p id="sendMsg" role="status"></p></section>
+</main></div>
+<footer>École Schulz Genève · Unit 4 — Database Design &amp; Development · Cohorte BI1 · 2026-2027</footer>
+<script>
+(function () {
+  /* ADRESSE DE RÉCEPTION DES RÉPONSES : à changer ici si besoin */
+  var DEST = "t.mbi@ecole-schulz.ch";
+  var page = document.body.getAttribute("data-page");
+  var champs = [].slice.call(document.querySelectorAll("[data-q]"));
+  var nom = document.getElementById("nomEleve");
+  function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  champs.forEach(function (c) {
+    var k = "u4:" + page + ":" + c.getAttribute("data-q");
+    if (lire(k)) c.value = lire(k);
+    c.addEventListener("input", function () { ecrire(k, c.value); });
+  });
+  if (nom) {
+    nom.value = lire("u4:nom") || "";
+    nom.addEventListener("input", function () { ecrire("u4:nom", nom.value); });
+    var msg = document.getElementById("sendMsg");
+    var texte = function () {
+      return "Réponses de " + nom.value.trim() + " — Unit 4 · " + page + "\n\n" + champs.map(function (c, i) {
+        var l = document.querySelector('label[for="' + c.id + '"]');
+        return (i + 1) + ") " + (l ? l.textContent.trim().replace(/\s+/g, " ") : c.id) + "\n" + (c.value.trim() || "(non répondu)");
+      }).join("\n\n");
+    };
+    var copier = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { msg.textContent = "Copie impossible : sélectionne tes réponses à la main."; });
+      else msg.textContent = "Copie impossible dans ce navigateur : sélectionne tes réponses à la main.";
+    };
+    var pret = function () { if (nom.value.trim()) return true; msg.textContent = "Indique ton nom avant d'envoyer."; nom.focus(); return false; };
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      if (pret()) copier(texte(), function () { msg.textContent = "Réponses copiées."; });
+    });
+    document.getElementById("btnMail").addEventListener("click", function () {
+      if (!pret()) return;
+      var sujet = "?subject=" + encodeURIComponent("Unit 4 · " + page + " · " + nom.value.trim()) + "&body=";
+      var corps = encodeURIComponent(texte());
+      if (corps.length > 1700) {
+        copier(texte(), function () {
+          msg.textContent = "Réponses trop longues pour un envoi direct : elles sont copiées, colle-les dans le mail qui s'ouvre.";
+          location.href = "mailto:" + DEST + sujet + encodeURIComponent("Colle ici tes réponses (Ctrl+V)");
+        });
+      } else { msg.textContent = "Ta messagerie s'ouvre avec tes réponses."; location.href = "mailto:" + DEST + sujet + corps; }
+    });
+  }
+  var liens = [].slice.call(document.querySelectorAll(".toc a"));
+  function spy() {
+    var cur = liens[0];
+    liens.forEach(function (a) { var s = document.getElementById(a.getAttribute("href").slice(1)); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    liens.forEach(function (a) { a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); if (liens.length) spy();
+})();
+</script><script>
+(function(){
+  [].slice.call(document.querySelectorAll('.anim')).forEach(function(a){
+    var cap=JSON.parse(a.getAttribute('data-cap')),n=cap.length,k=1,tm=null,p=a.querySelector('.cap'),no=a.querySelector('.bt span'),b=a.querySelectorAll('.bt button');
+    var els=[].slice.call(a.querySelectorAll('[data-s],[data-mv],[data-hl]'));
+    function dans(v,k){return v.split(' ').some(function(r){var x=r.split('-');return k>=+x[0]&&(x.length<2||x[1]===''||k<=+x[1])&&(x.length>1||k===+x[0])})}
+    function voir(){els.forEach(function(e){var s=e.getAttribute('data-s'),m=e.getAttribute('data-mv'),h=e.getAttribute('data-hl');
+      if(s)e.classList.toggle('off',!dans(s,k)); if(h)e.classList.toggle('hot',dans(h,k));
+      if(m){var t='';m.split(' ').forEach(function(x){var y=x.split(':');if(k>=+y[0])t='translate('+y[1].split(',').join('px,')+'px)'});e.style.transform=t}});
+      p.textContent=cap[k-1];no.textContent=k+' / '+n;b[0].disabled=k===1;b[1].disabled=k===n}
+    function stop(){clearInterval(tm);tm=null;b[2].textContent='Lecture'}
+    b[0].addEventListener('click',function(){stop();if(k>1){k--;voir()}});b[1].addEventListener('click',function(){stop();if(k<n){k++;voir()}});
+    b[2].addEventListener('click',function(){if(tm){stop();return}if(k===n){k=1;voir()}b[2].textContent='Pause';tm=setInterval(function(){if(k<n){k++;voir()}if(k===n)stop()},4200)});voir()});
+  var qs=[].slice.call(document.querySelectorAll('.qz')),sc=document.querySelector('.score'),bon=0,fait=0;
+  qs.forEach(function(q){var bs=[].slice.call(q.querySelectorAll('.ch button')),r=+q.getAttribute('data-r'),ex=q.querySelector('.ex');
+    bs.forEach(function(x,i){x.addEventListener('click',function(){bs.forEach(function(y,j){y.disabled=true;if(j===r)y.classList.add('ok')});if(i!==r)x.classList.add('ko');else bon++;fait++;
+      ex.innerHTML='<strong>'+(i===r?'Juste. ':'Pas tout à fait. ')+'</strong>'+ex.getAttribute('data-t');
+      sc.textContent=fait<qs.length?bon+' bonne'+(bon>1?'s':'')+' réponse'+(bon>1?'s':'')+' sur '+fait+'.':'Résultat : '+bon+' sur '+qs.length+'. '+(bon===qs.length?'Tu peux passer aux exercices.':'Relis les explications, puis recharge la page pour recommencer.')})})});
+  var pg=document.body.getAttribute('data-page'),ns=[].slice.call(document.querySelectorAll('[data-note]'));
+  ns.forEach(function(t){var c='u4:notes:'+pg+':'+t.getAttribute('data-note');try{t.value=localStorage.getItem(c)||''}catch(e){}if(t.value)t.parentNode.open=true;t.addEventListener('input',function(){try{localStorage.setItem(c,t.value)}catch(e){}})});
+  var dl=document.getElementById('dlnotes');if(dl)dl.addEventListener('click',function(){var s='Mes notes : '+document.querySelector('h1').textContent+'\n\n'+ns.map(function(t){return t.getAttribute('data-titre')+'\n'+(t.value.trim()||'(vide)')}).join('\n\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download='notes_'+pg.replace(/[^\w.]+/g,'_')+'.txt';a.click()});
+})();
+</script>
+</body>
+</html>
