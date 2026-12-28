@@ -3,12 +3,12 @@
 Site de cours de l'Unité 4 (Pearson BTEC HND Computing, A/618/7400), École Schulz Genève, cohorte BI1, 2026-2027.
 
 - `index.html` : accueil
-- `Parcours_LO1.html` : le plan de LO1
-- `Point_1_1.html` à `Point_1_8.html` : un cours par point du référentiel (1.5 a quatre pages)
+- `Parcours_LO1.html` à `Parcours_LO4.html` : le plan de chaque LO
+- `Point_1_1.html` à `Point_4_3.html` : un cours par point du référentiel (1.5 a quatre pages, 2.3 en a deux, 2.9 en a trois)
 - `Immersion_LO1.html` : premier épisode de SportConnect
 - `Du_Besoin_A_La_Base.html` : l'exercice suivi, du besoin à CREATE DATABASE
 - `Outil_De_Dessin.html`, `modeles/` : draw.io et trois modèles
-- `LO1_…` à `LO4_…` : leçons, exercices et ateliers. Trois anciennes leçons de LO1 renvoient vers les points
+- `LO1_…` à `LO4_…` : leçons, exercices et ateliers. Les anciennes leçons renvoient vers les points
 - `Essential_Content_Couverture.html` : les 28 points du référentiel et la leçon qui couvre chacun
 - `app_gescom/` et `app_gescom.zip` : application PHP de l'application guidée
 - `bibliotheque_mysql.sql`, `grande_bibliotheque_mysql.sql`, `gescom_mysql.sql` : bases d'exercice (MySQL 8 ou MariaDB)
